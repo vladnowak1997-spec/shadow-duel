@@ -1,29 +1,41 @@
 import { createHash } from 'node:crypto';
+import { brotliDecompressSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const partNames = Array.from({ length: 6 }, (_, i) =>
-  `payload-v42-${String(i).padStart(2, '0')}.b64`
-);
+const partNames = [
+  'payload-v43-00.b64',
+  'payload-v43-01.b64',
+  'payload-v43-02.b64',
+  'payload-v43-03a.b64',
+  'payload-v43-03b.b64',
+  'payload-v43-03c.b64',
+  'payload-v43-03d.b64',
+  'payload-v43-04.b64',
+  'payload-v43-05.b64',
+  'payload-v43-06.b64',
+  'payload-v43-07.b64',
+];
 const encoded = partNames
   .map((name) => readFileSync(path.join(root, name), 'utf8').trim())
   .join('');
-if (encoded.length !== 58380 || !/^[A-Za-z0-9+/=]+$/.test(encoded)) {
-  throw new Error('SHADOW DUEL 4.2 source bundle is missing or malformed.');
+if (encoded.length !== 59992 || !/^[A-Za-z0-9+/=]+$/.test(encoded)) {
+  throw new Error('SHADOW DUEL 4.3 source bundle is missing or malformed.');
 }
 
-const archive = Buffer.from(encoded, 'base64');
-const digest = createHash('sha256').update(archive).digest('hex');
-if (digest !== '9faa511e625de0238ba9ced79305c96a0418f1792d018e76e3148aa68a9bd9d7') {
-  throw new Error(`SHADOW DUEL 4.2 bundle checksum mismatch: ${digest}`);
+const compressed = Buffer.from(encoded, 'base64');
+const digest = createHash('sha256').update(compressed).digest('hex');
+if (digest !== 'a67775b40030589ed55dfda76b873787290602eebc0207d715ae4dbac1877b66') {
+  throw new Error(`SHADOW DUEL 4.3 bundle checksum mismatch: ${digest}`);
 }
 
-const archivePath = path.join(root, 'source-v42.tgz');
+const archive = brotliDecompressSync(compressed);
+const archivePath = path.join(root, 'source-v43.tar');
 writeFileSync(archivePath, archive);
-execFileSync('tar', ['-xzf', archivePath, '-C', root], { stdio: 'inherit' });
+execFileSync('tar', ['-xf', archivePath, '-C', root], { stdio: 'inherit' });
 unlinkSync(archivePath);
 for (const name of partNames) unlinkSync(path.join(root, name));
-console.log('SHADOW DUEL 4.2 source extracted and checksum verified.');
+console.log('SHADOW DUEL 4.3 source extracted and checksum verified.');
