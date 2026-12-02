@@ -1,0 +1,19 @@
+{
+  "name": "shadow-duel-online",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SHADOW DUEL Combat 5.0: live 3D fighter roster, realtime armory preview, articulated fighters and online combat",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

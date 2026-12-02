@@ -58,3 +58,27 @@ execFileSync('tar', ['-xf', archivePath, '-C', root], { stdio: 'inherit' });
 unlinkSync(archivePath);
 for (const name of partNames) unlinkSync(path.join(root, name));
 console.log('SHADOW DUEL 4.4 source extracted and checksum verified.');
+
+
+// Extract the 5.0 runtime after the legacy 4.4 payload is verified. This keeps
+// the existing Render build command compatible while installing only 5.0.
+const runtimePartNames = Array.from(
+  { length: 9 },
+  (_, index) => path.join(root, 'runtime-v5', `part-${String(index).padStart(2, '0')}.b64`)
+);
+const runtimeEncoded = runtimePartNames.map((file) => readFileSync(file, 'utf8').trim()).join('');
+if (runtimeEncoded.length !== 69088 || !/^[A-Za-z0-9+/=]+$/.test(runtimeEncoded)) {
+  throw new Error('SHADOW DUEL 5.0 runtime segments are missing or malformed.');
+}
+const runtimeCompressed = Buffer.from(runtimeEncoded, 'base64');
+const runtimeDigest = createHash('sha256').update(runtimeCompressed).digest('hex');
+if (runtimeDigest !== 'd96b57f9b8da3644abe3f194551e60a4d6e3f9f6d38b5ed906a2707a6e5153f7') {
+  throw new Error(`SHADOW DUEL 5.0 runtime checksum mismatch: ${runtimeDigest}`);
+}
+const runtimeArchive = brotliDecompressSync(runtimeCompressed);
+const runtimeArchivePath = path.join(root, 'source-v50.tar');
+writeFileSync(runtimeArchivePath, runtimeArchive);
+execFileSync('tar', ['-xf', runtimeArchivePath, '-C', root], { stdio: 'inherit' });
+unlinkSync(runtimeArchivePath);
+for (const file of runtimePartNames) unlinkSync(file);
+console.log('SHADOW DUEL 5.0 source extracted and checksum verified.');
