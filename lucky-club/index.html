@@ -343,7 +343,7 @@ body {
 .mode-dot { background: #23a273; box-shadow: none; }
 .balance-card { border-left-color: #dfe1ed; }
 .balance-label, .control-label, .section-kicker, .machine-kicker, .eyebrow { color: #596078; font-size: 11px; }
-.balance-card strong { color: #222641; font-size: 25px; }
+.balance-card strong { color: #111111 !important; font-size: 25px; }
 .balance-unit { color: #687087; font-size: 11px; }
 .top-up-button { border-color: #5b48ad; color: #fff; background: linear-gradient(135deg, #7059c8, #5842ad); box-shadow: 0 6px 16px rgba(89, 66, 173, .18); font-size: 14px; }
 .top-up-amount { color: #eee9ff; font-size: 11px; }
@@ -646,7 +646,6 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
             <span class="jackpot-star">✦</span>
           </div>
 
-          <p class="machine-description" id="machine-description">Три барабана, одна линия выплат. Совпадение двух или трёх символов приносит выплату.</p>
 
           <div class="result-message" id="result-message" aria-live="polite">Выберите ставку и нажмите «Крутить»</div>
 
@@ -1649,7 +1648,6 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     machineTitle: document.getElementById('machine-title'),
     machineBadge: document.getElementById('machine-badge'),
     machineBanner: document.getElementById('machine-banner'),
-    machineDescription: document.getElementById('machine-description'),
     machineFootnote: document.getElementById('machine-footnote'),
     paytable: document.getElementById('paytable-body'),
     machineRules: document.getElementById('machine-rules'),
@@ -1915,7 +1913,6 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     elements.rouletteControls.hidden = !isRouletteMode;
     elements.spinCountBlock.hidden = isTableMode;
     elements.spin.querySelector('small').textContent = isBlackjackMode ? 'DEAL' : (isRouletteMode ? 'SPIN' : 'SPIN');
-    elements.machineDescription.textContent = machine.description;
     createMachineBanner(selectedMachine);
     createPaytable(selectedMachine);
 
