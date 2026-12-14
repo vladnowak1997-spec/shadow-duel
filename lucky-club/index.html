@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f2f3fa">
+  <meta name="theme-color" content="#10101d">
   <meta name="description" content="LUCKY CLUB — бесплатное онлайн-казино с шестью игровыми автоматами и виртуальными кредитами.">
   <title>LUCKY CLUB — Arcade Slots</title>
   <style>
@@ -485,7 +485,130 @@ h1 span { color: #6a53bd; }
   .reset-button { font-size: 10px; }
 }
 
-</style>
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="LUCKY CLUB — главная">
+        <span class="brand-mark">L</span>
+        <span class="brand-copy"><strong>LUCKY CLUB</strong><small>ARCADE SLOTS</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="mode-pill"><span class="mode-dot"></span> DEMO MODE</span>
+        <div class="balance-card" aria-live="polite">
+          <span class="balance-label">ВАШ БАЛАНС</span>
+          <strong id="balance">1 000</strong>
+          <span class="balance-unit">виртуальных кредитов</span>
+        </div>
+        <button class="top-up-button" id="top-up-button" type="button">
+          <span class="plus-icon">＋</span> Пополнить <span class="top-up-amount">+1 000</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro-row">
+        <div>
+          <p class="eyebrow">ВИРТУАЛЬНОЕ КАЗИНО · БЕЗ ДЕНЕГ</p>
+          <h1>Выбери свой <span>автомат.</span></h1>
+          <p class="intro-text">Пять игровых режимов и классический слот. Один баланс, разные механики.</p>
+        </div>
+        <div class="demo-note"><span class="note-icon">ⓘ</span><span>Кредиты не имеют денежной стоимости и не выводятся</span></div>
+      </section>
+
+      <nav class="machine-selector" id="machine-selector" aria-label="Выбор игрового автомата" role="tablist"></nav>
+
+      <div class="game-layout">
+        <section class="machine-card" aria-label="Игровой автомат">
+          <div class="machine-heading">
+            <div>
+              <span class="machine-kicker" id="machine-kicker">CLASSIC SLOT</span>
+              <h2 id="machine-title">LUCKY SPIN</h2>
+            </div>
+            <span class="rtp-pill" id="machine-badge">VIRTUAL PLAY</span>
+          </div>
+
+          <div class="jackpot-strip" id="machine-banner">
+            <span class="jackpot-star">✦</span>
+            <span>ТРИ СЕМЁРКИ</span>
+            <strong>×100</strong>
+            <span class="jackpot-star">✦</span>
+          </div>
+
+          <p class="machine-description" id="machine-description">Три барабана, одна линия выплат. Совпадение двух или трёх символов приносит выплату.</p>
+
+          <div class="result-message" id="result-message" aria-live="polite">Выберите ставку и нажмите «Крутить»</div>
+
+          <div class="reel-frame" id="reel-frame" aria-live="polite" aria-busy="false">
+            <div class="reel-light reel-light-left"></div>
+            <div class="slot-board" id="machine-stage" aria-label="Игровое поле"></div>
+            <div class="reel-light reel-light-right"></div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="bet-block">
+              <div class="control-label-row"><span class="control-label">ВАША СТАВКА</span><span class="bet-value" id="bet-value">20 <small>CR</small></span></div>
+              <div class="bet-options" role="group" aria-label="Выбор ставки">
+                <button class="bet-option" type="button" data-bet="10">10</button>
+                <button class="bet-option active" type="button" data-bet="20">20</button>
+                <button class="bet-option" type="button" data-bet="50">50</button>
+                <button class="bet-option" type="button" data-bet="100">100</button>
+              </div>
+            </div>
+            <div class="spin-actions">
+              <div class="spin-count-block">
+                <span class="control-label">КОЛИЧЕСТВО ВРАЩЕНИЙ</span>
+                <div class="spin-count-options" role="group" aria-label="Количество вращений">
+                  <button class="spin-count-option active" type="button" data-spin-count="1" aria-pressed="true">1</button>
+                  <button class="spin-count-option" type="button" data-spin-count="2" aria-pressed="false">2</button>
+                  <button class="spin-count-option" type="button" data-spin-count="5" aria-pressed="false">5</button>
+                  <button class="spin-count-option" type="button" data-spin-count="10" aria-pressed="false">10</button>
+                </div>
+              </div>
+              <button class="spin-button" id="spin-button" type="button">
+                <span class="spin-icon">↻</span><span>КРУТИТЬ ×1</span><small>SPIN</small>
+              </button>
+            </div>
+          </div>
+          <div class="machine-footnote" id="machine-footnote"><span>3 БАРАБАНА</span><span>•</span><span>1 ЛИНИЯ ВЫПЛАТЫ</span><span>•</span><span>ВИРТУАЛЬНЫЕ КРЕДИТЫ</span></div>
+        </section>
+
+        <aside class="side-column">
+          <section class="side-card paytable-card">
+            <div class="side-card-heading"><div><span class="section-kicker">ПРАВИЛА И МНОЖИТЕЛИ</span><h3>Таблица выплат</h3></div><span class="heading-icon">♧</span></div>
+            <div class="dynamic-paytable" id="paytable-body"></div>
+            <p class="paytable-note" id="machine-rules">Выплата рассчитывается от размера ставки.</p>
+          </section>
+
+          <section class="side-card stats-card">
+            <div class="side-card-heading"><div><span class="section-kicker">ВАША ИГРА</span><h3>Общая статистика</h3></div><span class="heading-icon">▥</span></div>
+            <div class="stats-grid">
+              <div class="stat-item"><span>Вращений</span><strong id="stat-spins">0</strong></div>
+              <div class="stat-item"><span>Выигрышей</span><strong id="stat-wins">0</strong></div>
+              <div class="stat-item"><span>Поставлено</span><strong id="stat-bet">0</strong></div>
+              <div class="stat-item"><span>Выплачено</span><strong id="stat-payout">0</strong></div>
+            </div>
+            <div class="net-row"><span>Общий результат</span><strong id="stat-net">0 CR</strong></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="history-card">
+        <div class="history-heading"><div><span class="section-kicker">ПОСЛЕДНИЕ РЕЗУЛЬТАТЫ</span><h3>История игры</h3></div><button class="reset-button" id="reset-button" type="button">Сбросить прогресс</button></div>
+        <div class="history-list" id="history-list"><div class="empty-history">Здесь появятся результаты ваших игр</div></div>
+      </section>
+
+      <footer class="footer-note">
+        <span>LUCKY CLUB · ARCADE SLOTS</span>
+        <span>Демонстрационная игра. Только виртуальные кредиты — без депозитов, покупок и вывода средств.</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
 (function (root, factory) {
   const api = factory();
@@ -627,7 +750,7 @@ h1 span { color: #6a53bd; }
   });
 });
 
-</script>
+  </script>
   <script>
 (function (root, factory) {
   const api = factory();
@@ -874,7 +997,6 @@ h1 span { color: #6a53bd; }
     }
     return multiplier;
   }
-
   function evaluateFruit(grid, bet) {
     validateBet(bet);
     validateGrid(grid, 5, 6, FRUIT_SYMBOLS, 'FRUIT PARTY');
@@ -997,7 +1119,8 @@ h1 span { color: #6a53bd; }
         return sum + p ** 3 * (1 - p) * symbol.payouts[0] + p ** 4 * (1 - p) * symbol.payouts[1] + p ** 5 * symbol.payouts[2];
       }, 0);
       return { value: Math.round(result * 10000) / 100, approximate: false };
-    }    if (machineId === 'fruit') {
+    }
+    if (machineId === 'fruit') {
       const total = FRUIT_SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
       const result = FRUIT_SYMBOLS.reduce((sum, symbol) => {
         const p = symbol.weight / total;
@@ -1076,7 +1199,7 @@ h1 span { color: #6a53bd; }
   });
 });
 
-</script>
+  </script>
   <script>
 (function attachBatchHelpers(root, factory) {
   const api = factory();
@@ -1105,7 +1228,7 @@ h1 span { color: #6a53bd; }
   return Object.freeze({ ALLOWED_COUNTS, planBatch });
 });
 
-</script>
+  </script>
   <script>
 (() => {
   'use strict';
@@ -1713,129 +1836,6 @@ h1 span { color: #6a53bd; }
   render();
 })();
 
-</script>
-</head>
-<body>
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
-
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="LUCKY CLUB — главная">
-        <span class="brand-mark">L</span>
-        <span class="brand-copy"><strong>LUCKY CLUB</strong><small>ARCADE SLOTS</small></span>
-      </a>
-      <div class="topbar-right">
-        <span class="mode-pill"><span class="mode-dot"></span> DEMO MODE</span>
-        <div class="balance-card" aria-live="polite">
-          <span class="balance-label">ВАШ БАЛАНС</span>
-          <strong id="balance">1 000</strong>
-          <span class="balance-unit">виртуальных кредитов</span>
-        </div>
-        <button class="top-up-button" id="top-up-button" type="button">
-          <span class="plus-icon">＋</span> Пополнить <span class="top-up-amount">+1 000</span>
-        </button>
-      </div>
-    </header>
-
-    <main id="top">
-      <section class="intro-row">
-        <div>
-          <p class="eyebrow">ВИРТУАЛЬНОЕ КАЗИНО · БЕЗ ДЕНЕГ</p>
-          <h1>Выбери свой <span>автомат.</span></h1>
-          <p class="intro-text">Пять игровых режимов и классический слот. Один баланс, разные механики.</p>
-        </div>
-        <div class="demo-note"><span class="note-icon">ⓘ</span><span>Кредиты не имеют денежной стоимости и не выводятся</span></div>
-      </section>
-
-      <nav class="machine-selector" id="machine-selector" aria-label="Выбор игрового автомата" role="tablist"></nav>
-
-      <div class="game-layout">
-        <section class="machine-card" aria-label="Игровой автомат">
-          <div class="machine-heading">
-            <div>
-              <span class="machine-kicker" id="machine-kicker">CLASSIC SLOT</span>
-              <h2 id="machine-title">LUCKY SPIN</h2>
-            </div>
-            <span class="rtp-pill" id="machine-badge">VIRTUAL PLAY</span>
-          </div>
-
-          <div class="jackpot-strip" id="machine-banner">
-            <span class="jackpot-star">✦</span>
-            <span>ТРИ СЕМЁРКИ</span>
-            <strong>×100</strong>
-            <span class="jackpot-star">✦</span>
-          </div>
-
-          <p class="machine-description" id="machine-description">Три барабана, одна линия выплат. Совпадение двух или трёх символов приносит выплату.</p>
-
-          <div class="result-message" id="result-message" aria-live="polite">Выберите ставку и нажмите «Крутить»</div>
-
-          <div class="reel-frame" id="reel-frame" aria-live="polite" aria-busy="false">
-            <div class="reel-light reel-light-left"></div>
-            <div class="slot-board" id="machine-stage" aria-label="Игровое поле"></div>
-            <div class="reel-light reel-light-right"></div>
-          </div>
-
-          <div class="controls-panel">
-            <div class="bet-block">
-              <div class="control-label-row"><span class="control-label">ВАША СТАВКА</span><span class="bet-value" id="bet-value">20 <small>CR</small></span></div>
-              <div class="bet-options" role="group" aria-label="Выбор ставки">
-                <button class="bet-option" type="button" data-bet="10">10</button>
-                <button class="bet-option active" type="button" data-bet="20">20</button>
-                <button class="bet-option" type="button" data-bet="50">50</button>
-                <button class="bet-option" type="button" data-bet="100">100</button>
-              </div>
-            </div>
-            <div class="spin-actions">
-              <div class="spin-count-block">
-                <span class="control-label">КОЛИЧЕСТВО ВРАЩЕНИЙ</span>
-                <div class="spin-count-options" role="group" aria-label="Количество вращений">
-                  <button class="spin-count-option active" type="button" data-spin-count="1" aria-pressed="true">1</button>
-                  <button class="spin-count-option" type="button" data-spin-count="2" aria-pressed="false">2</button>
-                  <button class="spin-count-option" type="button" data-spin-count="5" aria-pressed="false">5</button>
-                  <button class="spin-count-option" type="button" data-spin-count="10" aria-pressed="false">10</button>
-                </div>
-              </div>
-              <button class="spin-button" id="spin-button" type="button">
-                <span class="spin-icon">↻</span><span>КРУТИТЬ ×1</span><small>SPIN</small>
-              </button>
-            </div>
-          </div>
-          <div class="machine-footnote" id="machine-footnote"><span>3 БАРАБАНА</span><span>•</span><span>1 ЛИНИЯ ВЫПЛАТЫ</span><span>•</span><span>ВИРТУАЛЬНЫЕ КРЕДИТЫ</span></div>
-        </section>
-
-        <aside class="side-column">
-          <section class="side-card paytable-card">
-            <div class="side-card-heading"><div><span class="section-kicker">ПРАВИЛА И МНОЖИТЕЛИ</span><h3>Таблица выплат</h3></div><span class="heading-icon">♧</span></div>
-            <div class="dynamic-paytable" id="paytable-body"></div>
-            <p class="paytable-note" id="machine-rules">Выплата рассчитывается от размера ставки.</p>
-          </section>
-
-          <section class="side-card stats-card">
-            <div class="side-card-heading"><div><span class="section-kicker">ВАША ИГРА</span><h3>Общая статистика</h3></div><span class="heading-icon">▥</span></div>
-            <div class="stats-grid">
-              <div class="stat-item"><span>Вращений</span><strong id="stat-spins">0</strong></div>
-              <div class="stat-item"><span>Выигрышей</span><strong id="stat-wins">0</strong></div>
-              <div class="stat-item"><span>Поставлено</span><strong id="stat-bet">0</strong></div>
-              <div class="stat-item"><span>Выплачено</span><strong id="stat-payout">0</strong></div>
-            </div>
-            <div class="net-row"><span>Общий результат</span><strong id="stat-net">0 CR</strong></div>
-          </section>
-        </aside>
-      </div>
-
-      <section class="history-card">
-        <div class="history-heading"><div><span class="section-kicker">ПОСЛЕДНИЕ РЕЗУЛЬТАТЫ</span><h3>История игры</h3></div><button class="reset-button" id="reset-button" type="button">Сбросить прогресс</button></div>
-        <div class="history-list" id="history-list"><div class="empty-history">Здесь появятся результаты ваших игр</div></div>
-      </section>
-
-      <footer class="footer-note">
-        <span>LUCKY CLUB · ARCADE SLOTS</span>
-        <span>Демонстрационная игра. Только виртуальные кредиты — без депозитов, покупок и вывода средств.</span>
-      </footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </script>
 </body>
 </html>
