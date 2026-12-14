@@ -12,7 +12,9 @@
       throw new RangeError('Wheel turns must be an integer from 1 to 25.');
     }
     const index = EUROPEAN_WHEEL_ORDER.indexOf(number);
-    return turns * 360 - index * (360 / EUROPEAN_WHEEL_ORDER.length);
+    const sectorAngle = 360 / EUROPEAN_WHEEL_ORDER.length;
+    const alignmentAngle = ((EUROPEAN_WHEEL_ORDER.length - index) % EUROPEAN_WHEEL_ORDER.length) * sectorAngle;
+    return turns * 360 + alignmentAngle;
   }
 
   function getRouletteSpinPlan(number, turns = 6, durationMs = 4600) {
