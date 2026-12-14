@@ -47,6 +47,9 @@ button { font: inherit; }
 .top-up-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 14px; border: 1px solid rgba(177, 153, 255, .35); border-radius: 10px; color: #f3edff; background: linear-gradient(135deg, #6f50cb, #8b69ed); box-shadow: 0 8px 22px rgba(112, 78, 211, .2); font-size: 11px; font-weight: 800; cursor: pointer; transition: transform .24s cubic-bezier(.2,.65,.3,1), filter .24s ease, box-shadow .24s ease; white-space: nowrap; }
 .top-up-button:hover { transform: translateY(-1px); filter: brightness(1.04); }
 .top-up-button:active { transform: translateY(0); }
+.zero-balance-button { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:9px 11px; border:1px solid rgba(210,151,163,.26); border-radius:9px; color:#d9b9c1; background:rgba(121,53,70,.13); font-size:10px; font-weight:700; cursor:pointer; transition:background-color .22s ease,border-color .22s ease,color .22s ease; white-space:nowrap; }
+.zero-balance-button:hover:not(:disabled) { border-color:rgba(210,151,163,.46); color:#f0d8de; background:rgba(121,53,70,.22); }
+.zero-balance-button:disabled { opacity:.42; cursor:not-allowed; }
 .plus-icon { font-size: 17px; line-height: 10px; }
 .top-up-amount { color: #d3c5ff; font: 9px var(--mono); }
 .intro-row { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 42px 0 26px; }
@@ -160,6 +163,7 @@ h1 span { color: var(--purple-bright); }
   .balance-card { min-width: auto; padding-left: 10px; }
   .balance-card strong { font-size: 17px; }
   .top-up-button { padding: 10px; font-size: 0; gap: 4px; }
+  .zero-balance-button { min-height:36px; padding:8px 9px; font-size:9px; }
   .top-up-button .plus-icon { font-size: 17px; }
   .top-up-amount { font-size: 9px; }
   .intro-row { display: block; padding: 31px 0 19px; }
@@ -174,6 +178,7 @@ h1 span { color: var(--purple-bright); }
   .brand-copy small { font-size: 8px; }
   .balance-label { font-size: 7px; }
   .top-up-button { padding: 9px 8px; }
+  .zero-balance-button { padding:7px 7px; font-size:8px; }
   .machine-card { padding: 17px 12px 14px; }
   .machine-heading h2 { font-size: 18px; }
   .reel-frame { padding: 13px 14px; }
@@ -606,6 +611,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
         <button class="top-up-button" id="top-up-button" type="button">
           <span class="plus-icon">＋</span> Пополнить <span class="top-up-amount">+1 000</span>
         </button>
+        <button class="zero-balance-button" id="zero-balance-button" type="button" title="Установить виртуальный баланс в ноль">Обнулить баланс</button>
       </div>
     </header>
 
@@ -1589,6 +1595,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
 
   </script>
   <script src="./roulette-wheel-core.js"></script>
+  <script src="./balance-actions-core.js"></script>
   <script>
 (() => {
   'use strict';
@@ -1616,6 +1623,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
   const elements = {
     balance: document.getElementById('balance'),
     topUp: document.getElementById('top-up-button'),
+    zeroBalance: document.getElementById('zero-balance-button'),
     spin: document.getElementById('spin-button'),
     betValue: document.getElementById('bet-value'),
     betOptions: [...document.querySelectorAll('.bet-option')],
@@ -2398,6 +2406,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     else if (selectedMachine === 'roulette') label.textContent = 'КРУТИТЬ РУЛЕТКУ';
     else label.textContent = `КРУТИТЬ ×${selectedSpinCount}`;
     elements.spin.disabled = isSpinning || (selectedMachine === 'blackjack' && Boolean(state.activeBlackjack));
+    elements.zeroBalance.disabled = isSpinning || Boolean(state.activeBlackjack);
   }
 
   function updateBetControls() {
@@ -2602,6 +2611,17 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     saveState();
     updateBetControls();
   }
+
+  elements.zeroBalance.addEventListener('click', () => {
+    if (isSpinning || state.activeBlackjack) return;
+    const confirmed = window.confirm('Установить виртуальный баланс в 0? Статистика и история останутся без изменений.');
+    if (!confirmed) return;
+    state = window.LuckyClubBalanceActions.resetVirtualBalance(state);
+    saveState();
+    render();
+    setResult('Баланс обнулён. Статистика и история сохранены.', '');
+    showToast('Виртуальный баланс установлен в 0.');
+  });
 
   elements.topUp.addEventListener('click', () => {
     if (isSpinning) return;
