@@ -2308,6 +2308,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
       elements.topUp.disabled = false;
       state.balance = outcome.balance;
       state.lastRoulette = { ...outcome, bet: selectedBet };
+      renderRouletteStage(state.lastRoulette);
       state.stats.spins += 1;
       state.stats.totalBet = SlotGame.roundCredits(state.stats.totalBet + selectedBet);
       state.stats.totalPayout = SlotGame.roundCredits(state.stats.totalPayout + outcome.payout);
