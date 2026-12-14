@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../../lucky-club/roulette-wheel-core.js';
 
-const { EUROPEAN_WHEEL_ORDER, getRouletteWheelStopAngle } = globalThis.LuckyClubRouletteWheelCore;
+const { EUROPEAN_WHEEL_ORDER, getRouletteWheelStopAngle, getRouletteSpinPlan } = globalThis.LuckyClubRouletteWheelCore;
 
 test('European wheel order contains all numbers 0 through 36 exactly once', () => {
   assert.equal(EUROPEAN_WHEEL_ORDER.length, 37);
@@ -27,4 +27,20 @@ test('wheel target calculation rejects invalid outcomes and turn counts', () => 
   assert.throws(() => getRouletteWheelStopAngle(-1), RangeError);
   assert.throws(() => getRouletteWheelStopAngle(37), RangeError);
   assert.throws(() => getRouletteWheelStopAngle(12, 0), RangeError);
+});
+test('spin plan has a real forward wheel rotation and opposite ball travel', () => {
+  const plan = getRouletteSpinPlan(17);
+  assert.equal(plan.durationMs, 4600);
+  assert.equal(plan.wheelStartAngle, 0);
+  assert.ok(plan.wheelEndAngle > 1800);
+  assert.equal(plan.ballStartAngle, 0);
+  assert.equal(plan.ballEndAngle, -2160);
+  assert.equal(plan.number, 17);
+});
+
+test('spin plan supports reduced motion without changing the winning pocket', () => {
+  const plan = getRouletteSpinPlan(0, 6, 160);
+  assert.equal(plan.durationMs, 160);
+  assert.equal(plan.wheelEndAngle, 2160);
+  assert.equal(plan.ballEndAngle, -2160);
 });
