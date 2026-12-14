@@ -28,6 +28,19 @@ export function summarizeUser(row) {
   };
 }
 
+export function summarizePublicUser(row) {
+  const summary = summarizeUser(row);
+  return {
+    username: summary.username,
+    balance: summary.balance,
+    spins: summary.spins,
+    wins: summary.wins,
+    totalBet: summary.totalBet,
+    totalPayout: summary.totalPayout,
+    net: summary.net
+  };
+}
+
 export function normalizePagination(limitValue, offsetValue) {
   const rawLimit = Number(limitValue);
   const rawOffset = Number(offsetValue);
