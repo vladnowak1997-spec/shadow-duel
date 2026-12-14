@@ -1,3 +1,4 @@
+import './casino-motion.mjs';
 import { shouldShowZeroBalanceChoices, ZERO_BALANCE_CHOICES } from './zero-balance-core.js';
 
 (() => {
