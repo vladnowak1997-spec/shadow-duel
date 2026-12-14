@@ -1762,6 +1762,9 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     } catch {
       showToast('Не удалось сохранить прогресс в этом браузере.');
     }
+    window.dispatchEvent(new CustomEvent('lucky-club-state-saved', {
+      detail: { ...state, machineId: selectedMachine, selectedBet, selectedSpinCount }
+    }));
   }
 
   function showToast(message) {
@@ -2564,8 +2567,29 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
   if (TABLE_GAME_IDS.has(selectedMachine)) renderSelectedTableGame();
   else renderStage(lastMachineResult ? lastMachineResult.grid : initialGrid(selectedMachine));
   render();
+  window.LuckyClub = {
+    getState() {
+      return { ...state, machineId: selectedMachine, selectedBet, selectedSpinCount };
+    },
+    applyState(remote) {
+      if (!remote || typeof remote !== 'object') return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(remote));
+      state = readStoredState();
+      selectedMachine = machineById.has(state.machineId) ? state.machineId : 'classic';
+      selectedBet = state.selectedBet;
+      selectedSpinCount = state.selectedSpinCount || 1;
+      renderMachineInfo();
+      if (TABLE_GAME_IDS.has(selectedMachine)) renderSelectedTableGame();
+      else {
+        const previous = state.history.find((item) => item.machineId === selectedMachine);
+        renderStage(previous ? previous.grid : initialGrid(selectedMachine));
+      }
+      render();
+    }
+  };
 })();
 
   </script>
+  <script src="./auth.js"></script>
 </body>
 </html>
