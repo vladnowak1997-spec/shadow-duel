@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import '../lucky-club/roulette-wheel-core.js';
+import '../../lucky-club/roulette-wheel-core.js';
 
 const { EUROPEAN_WHEEL_ORDER, getRouletteWheelStopAngle } = globalThis.LuckyClubRouletteWheelCore;
 
