@@ -572,6 +572,8 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
   .playing-card { width: 56px; height: 80px; }
 }
 
+  .admin-link { color: #b7a3ff; font: 700 12px ISOCPEUR, sans-serif; text-decoration: none; padding: 8px 10px; border: 1px solid rgba(177,153,255,.22); border-radius: 9px; white-space: nowrap; }
+  .admin-link:hover { color: #fff; border-color: #9a7bff; background: rgba(154,123,255,.12); }
   </style>
 </head>
 <body>
@@ -586,6 +588,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
       </a>
       <div class="topbar-right">
         <span class="mode-pill"><span class="mode-dot"></span> DEMO MODE</span>
+        <a class="admin-link" href="./admin.html">Панель пользователей</a>
         <div class="balance-card" aria-live="polite">
           <span class="balance-label">ВАШ БАЛАНС</span>
           <strong id="balance">1 000</strong>
@@ -2107,6 +2110,9 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     saveState();
     render();
     renderBlackjack();
+    window.dispatchEvent(new CustomEvent('lucky-club-turn-complete', {
+      detail: { ...state, machineId: selectedMachine, selectedBet, selectedSpinCount }
+    }));
   }
 
   function startBlackjackRound() {
@@ -2194,6 +2200,9 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
       saveState();
       render();
       renderMachineInfo();
+      window.dispatchEvent(new CustomEvent('lucky-club-turn-complete', {
+        detail: { ...state, machineId: selectedMachine, selectedBet, selectedSpinCount }
+      }));
     }, SPIN_DURATION_MS);
   }
 
@@ -2413,6 +2422,9 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     render();
     batchRemaining = 0;
     spinTimer = null;
+    window.dispatchEvent(new CustomEvent('lucky-club-turn-complete', {
+      detail: { ...state, machineId: selectedMachine, selectedBet, selectedSpinCount }
+    }));
   }
 
   function runSpinStep() {
@@ -2528,6 +2540,9 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     selectedBet = Number(button.dataset.bet);
     saveState();
     updateBetControls();
+    window.dispatchEvent(new CustomEvent('lucky-club-state-loaded', {
+      detail: { ...state, machineId: selectedMachine, selectedBet, selectedSpinCount }
+    }));
   }));
 
   elements.spinCountOptions.forEach((button) => button.addEventListener('click', () => {
@@ -2585,11 +2600,15 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
         renderStage(previous ? previous.grid : initialGrid(selectedMachine));
       }
       render();
+      window.dispatchEvent(new CustomEvent('lucky-club-state-loaded', {
+        detail: { ...state, machineId: selectedMachine, selectedBet, selectedSpinCount }
+      }));
     }
   };
 })();
 
   </script>
   <script src="./auth.js"></script>
+  <script type="module" src="./zero-balance.js"></script>
 </body>
 </html>
