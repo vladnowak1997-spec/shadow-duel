@@ -258,14 +258,6 @@ function initializeCasinoMotion() {
     observer.observe(reelFrame, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   }
 
-  const spinButton = document.querySelector('#spin-button');
-  if (spinButton && machineCard) {
-    spinButton.addEventListener('click', () => {
-      if (spinButton.disabled) return;
-      machineCard.classList.add('motion-spinning');
-    }, { capture: true });
-  }
-
   window.addEventListener('lucky-club-turn-complete', (event) => {
     if (machineCard) machineCard.classList.remove('motion-spinning');
     const detail = event.detail || {};
