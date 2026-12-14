@@ -1,22 +1,1841 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10101d">
-<title>LUCKY CLUB — загрузка</title>
-<style>
-html,body{margin:0;min-height:100%;background:#10101d;color:#f4f2ff;font:16px system-ui;display:grid;place-items:center}
-main{text-align:center;padding:32px}span{color:#b49bff;font-weight:800;letter-spacing:.16em}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f3fa">
+  <meta name="description" content="LUCKY CLUB — бесплатное онлайн-казино с шестью игровыми автоматами и виртуальными кредитами.">
+  <title>LUCKY CLUB — Arcade Slots</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #10101d;
+  --panel: rgba(26, 26, 44, 0.88);
+  --panel-light: rgba(34, 34, 55, 0.9);
+  --line: rgba(190, 188, 255, 0.11);
+  --muted: #9291ac;
+  --text: #f4f2ff;
+  --purple: #9a7bff;
+  --purple-bright: #b49bff;
+  --gold: #ffd27a;
+  --mint: #69e0ba;
+  --mono: 'DM Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --sans: 'Manrope', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--bg); }
+body { margin: 0; min-height: 100vh; color: var(--text); font-family: var(--sans); background: radial-gradient(ellipse at 50% -20%, #2a2051 0%, transparent 48%), linear-gradient(145deg, #10101d 0%, #131323 52%, #10101b 100%); overflow-x: hidden; }
+button { font: inherit; }
+.ambient { position: fixed; width: 360px; height: 360px; border-radius: 50%; filter: blur(120px); opacity: .13; pointer-events: none; z-index: 0; }
+.ambient-one { background: #7548ff; top: 240px; left: -220px; }
+.ambient-two { background: #e2a94d; right: -250px; top: 520px; }
+.page-shell { position: relative; z-index: 1; width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+.topbar { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(204, 196, 255, .09); }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
+.brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; color: #171222; font-size: 24px; font-weight: 800; background: linear-gradient(140deg, #e2d3ff, #9c79ff 74%); box-shadow: 0 5px 24px #9876ff3b; }
+.brand-copy { display: grid; gap: 2px; }
+.brand-copy strong { font-size: 14px; letter-spacing: .15em; }
+.brand-copy small { color: #8f89ad; font: 9px var(--mono); letter-spacing: .2em; }
+.topbar-right { display: flex; align-items: center; gap: 15px; }
+.mode-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid rgba(105, 224, 186, .19); border-radius: 30px; color: #9debd0; background: rgba(60, 160, 128, .08); font: 9px var(--mono); letter-spacing: .12em; white-space: nowrap; }
+.mode-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 9px var(--mint); }
+.balance-card { min-width: 120px; display: grid; gap: 1px; padding-left: 15px; border-left: 1px solid var(--line); }
+.balance-label, .control-label, .section-kicker, .machine-kicker, .eyebrow { color: #9490b1; font: 9px var(--mono); letter-spacing: .14em; }
+.balance-card strong { font-size: 20px; font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.balance-unit { color: #777590; font-size: 9px; }
+.top-up-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 14px; border: 1px solid rgba(177, 153, 255, .35); border-radius: 10px; color: #f3edff; background: linear-gradient(135deg, #6f50cb, #8b69ed); box-shadow: 0 8px 22px rgba(112, 78, 211, .2); font-size: 11px; font-weight: 800; cursor: pointer; transition: transform .18s ease, filter .18s ease; white-space: nowrap; }
+.top-up-button:hover { transform: translateY(-1px); filter: brightness(1.12); }
+.top-up-button:active { transform: translateY(0); }
+.plus-icon { font-size: 17px; line-height: 10px; }
+.top-up-amount { color: #d3c5ff; font: 9px var(--mono); }
+.intro-row { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 42px 0 26px; }
+.eyebrow { margin: 0 0 10px; color: #b19dff; }
+h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.1; letter-spacing: -.045em; }
+h1 span { color: var(--purple-bright); }
+.intro-text { margin: 10px 0 0; color: #a5a2bb; font-size: 12px; }
+.demo-note { display: inline-flex; align-items: center; gap: 9px; max-width: 300px; padding: 10px 12px; border: 1px solid rgba(255, 210, 122, .16); border-radius: 9px; color: #c8b998; background: rgba(255, 210, 122, .045); font-size: 10px; line-height: 1.5; }
+.note-icon { color: var(--gold); font-size: 15px; }
+.game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; align-items: start; gap: 18px; }
+.machine-card, .side-card, .history-card { border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, rgba(33, 32, 55, .96), rgba(24, 24, 40, .96)); box-shadow: 0 18px 55px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .025); }
+.machine-card { padding: 23px 25px 18px; overflow: hidden; }
+.machine-heading { display: flex; justify-content: space-between; align-items: center; }
+.machine-kicker { color: #9991c2; font-size: 8px; }
+.machine-heading h2 { margin: 4px 0 0; font-size: 20px; letter-spacing: .16em; }
+.rtp-pill { padding: 7px 10px; border: 1px solid rgba(105, 224, 186, .18); border-radius: 7px; color: #9acbbd; background: rgba(105, 224, 186, .055); font: 9px var(--mono); }
+.rtp-pill strong { margin-left: 4px; color: #a9f1d6; }
+.jackpot-strip { width: min(400px, 100%); display: flex; align-items: center; justify-content: center; gap: 13px; margin: 20px auto 14px; padding: 9px; border: 1px solid rgba(255, 210, 122, .16); border-radius: 8px; color: #d4bb86; background: linear-gradient(90deg, rgba(132, 94, 41, .08), rgba(255, 210, 122, .08), rgba(132, 94, 41, .08)); font: 9px var(--mono); letter-spacing: .12em; }
+.jackpot-strip strong { color: var(--gold); font-size: 12px; }
+.jackpot-star { color: #ffda89; font-size: 12px; }
+.reel-frame { position: relative; width: min(480px, 100%); margin: 0 auto; padding: 17px 21px; border: 1px solid #64528e; border-radius: 15px; background: linear-gradient(145deg, #151421, #211b35 50%, #151421); box-shadow: inset 0 0 25px rgba(154, 123, 255, .1), 0 0 0 5px rgba(154, 123, 255, .035), 0 12px 34px rgba(0, 0, 0, .28); overflow: hidden; }
+.reel-frame::before { content: ''; position: absolute; inset: 5px; border: 1px solid rgba(213, 195, 255, .1); border-radius: 10px; pointer-events: none; }
+.reels { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.reel { position: relative; height: 142px; display: grid; place-items: center; border: 1px solid rgba(213, 200, 255, .14); border-radius: 9px; background: linear-gradient(180deg, #f1edff 0%, #fff 45%, #e4def9 100%); box-shadow: inset 0 0 18px rgba(104, 80, 167, .1), 0 7px 13px rgba(0, 0, 0, .22); overflow: hidden; }
+.reel::before, .reel::after { content: ''; position: absolute; left: 0; right: 0; height: 12px; z-index: 2; background: linear-gradient(180deg, rgba(30, 24, 49, .14), transparent); }
+.reel::before { top: 0; }
+.reel::after { bottom: 0; transform: rotate(180deg); }
+.reel-symbol { position: relative; z-index: 1; display: block; font-size: clamp(52px, 6.5vw, 72px); line-height: 1; filter: drop-shadow(0 4px 2px rgba(35, 24, 66, .16)); }
+.reel.spinning .reel-symbol { animation: reelBlur .13s linear infinite; filter: blur(2px); }
+.reel.winner { box-shadow: inset 0 0 0 2px rgba(255, 207, 105, .75), 0 0 22px rgba(255, 207, 105, .23); }
+.payline { position: absolute; z-index: 3; top: 50%; left: 14px; right: 14px; height: 1px; background: rgba(255, 206, 104, .3); box-shadow: 0 0 8px rgba(255, 206, 104, .35); pointer-events: none; }
+.reel-light { position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: #d0b8ff; box-shadow: 0 0 10px 3px #9d7cff; }
+.reel-light-left { left: 8px; }
+.reel-light-right { right: 8px; }
+.result-message { min-height: 35px; display: grid; place-items: center; padding: 10px 0 4px; color: #a9a5c2; font-size: 11px; text-align: center; }
+.result-message.win { color: #ffe0a0; font-weight: 800; }
+.result-message.loss { color: #a09bb7; }
+.controls-panel { width: min(480px, 100%); display: grid; grid-template-columns: 1fr 1.06fr; align-items: end; gap: 14px; margin: 10px auto 0; }
+.bet-block { min-width: 0; }
+.control-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+.control-label { font-size: 8px; }
+.bet-value { color: var(--gold); font: 15px var(--mono); }
+.bet-value small { color: #928ba6; font-size: 8px; }
+.bet-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.bet-option { padding: 9px 3px; border: 1px solid rgba(185, 177, 228, .13); border-radius: 7px; color: #aaa6c2; background: rgba(255, 255, 255, .025); font: 10px var(--mono); cursor: pointer; transition: .16s ease; }
+.bet-option:hover { border-color: rgba(177, 153, 255, .55); color: #e2d8ff; }
+.bet-option.active { border-color: rgba(177, 153, 255, .75); color: #f0eaff; background: rgba(154, 123, 255, .2); box-shadow: inset 0 0 12px rgba(154, 123, 255, .08); }
+.spin-button { position: relative; min-height: 47px; display: flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid rgba(255, 214, 142, .48); border-radius: 9px; color: #332516; background: linear-gradient(180deg, #ffe2a0, #efb957); box-shadow: 0 7px 22px rgba(223, 164, 72, .19), inset 0 1px rgba(255, 255, 255, .65); font-size: 12px; font-weight: 900; letter-spacing: .1em; cursor: pointer; transition: transform .18s ease, filter .18s ease; }
+.spin-button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+.spin-button:active:not(:disabled) { transform: translateY(0); }
+.spin-button:disabled { opacity: .6; cursor: wait; }
+.spin-icon { font-size: 20px; line-height: 1; }
+.spin-button small { align-self: center; margin-left: -4px; color: rgba(55, 38, 18, .62); font: 8px var(--mono); }
+.machine-footnote { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 17px; color: #706c89; font: 8px var(--mono); letter-spacing: .1em; }
+.side-column { display: grid; gap: 15px; }
+.side-card { padding: 18px 18px 16px; }
+.side-card-heading, .history-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.section-kicker { display: block; font-size: 8px; color: #9189b4; }
+.side-card h3, .history-card h3 { margin: 4px 0 0; font-size: 15px; letter-spacing: -.02em; }
+.heading-icon { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(177, 153, 255, .18); border-radius: 9px; color: #b5a1ff; background: rgba(154, 123, 255, .08); font-size: 16px; }
+.paytable-head, .paytable-row { display: grid; grid-template-columns: 1.4fr .7fr .75fr; align-items: center; gap: 6px; }
+.paytable-head { margin-top: 20px; padding: 0 0 8px; border-bottom: 1px solid var(--line); color: #77738f; font: 8px var(--mono); letter-spacing: .08em; }
+.paytable-head span:not(:first-child), .paytable-row strong { text-align: center; }
+.paytable-row { min-height: 38px; border-bottom: 1px solid rgba(190, 188, 255, .06); color: #c8c4d9; font-size: 10px; }
+.symbol-name { display: flex; align-items: center; gap: 8px; }
+.symbol-name i { width: 23px; font-size: 17px; font-style: normal; text-align: center; }
+.paytable-row strong { color: #b8b1d0; font: 10px var(--mono); }
+.paytable-row .triple-value { color: #cbb9ff; }
+.paytable-row .jackpot-value { color: var(--gold); }
+.paytable-note { margin: 12px 0 0; color: #77738e; font-size: 9px; line-height: 1.6; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 17px; }
+.stat-item { display: grid; gap: 5px; padding: 10px; border: 1px solid rgba(190, 188, 255, .07); border-radius: 8px; background: rgba(255, 255, 255, .018); }
+.stat-item span { color: #85809d; font-size: 9px; }
+.stat-item strong { color: #e6e1f5; font: 14px var(--mono); font-variant-numeric: tabular-nums; }
+.net-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); color: #9a95b0; font-size: 10px; }
+.net-row strong { color: #b5f1d5; font: 12px var(--mono); }
+.net-row strong.negative { color: #e7a0a8; }
+.history-card { margin-top: 18px; padding: 18px 21px 15px; }
+.reset-button { padding: 7px 9px; border: 1px solid rgba(190, 188, 255, .12); border-radius: 7px; color: #918ca9; background: transparent; font-size: 9px; cursor: pointer; }
+.reset-button:hover { color: #e8dfff; border-color: rgba(177, 153, 255, .4); }
+.history-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 15px; }
+.empty-history { grid-column: 1 / -1; padding: 15px 0 9px; color: #77738d; font-size: 10px; text-align: center; }
+.history-item { min-width: 0; padding: 10px; border: 1px solid rgba(190, 188, 255, .08); border-radius: 8px; background: rgba(255, 255, 255, .018); }
+.history-reels { display: flex; justify-content: center; gap: 6px; font-size: 18px; }
+.history-meta { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-top: 8px; color: #8d89a5; font: 8px var(--mono); }
+.history-result { margin-top: 5px; color: #aca7c1; font: 9px var(--mono); text-align: right; }
+.history-result.positive { color: #9ee5c7; }
+.footer-note { display: flex; justify-content: space-between; gap: 18px; padding: 20px 2px 28px; color: #65627d; font-size: 9px; }
+.footer-note span:first-child { font: 8px var(--mono); letter-spacing: .12em; white-space: nowrap; }
+.toast { position: fixed; z-index: 10; right: 22px; bottom: 22px; max-width: min(340px, calc(100% - 44px)); padding: 12px 15px; border: 1px solid rgba(177, 153, 255, .28); border-radius: 9px; color: #e8e1ff; background: #27223d; box-shadow: 0 12px 35px rgba(0, 0, 0, .3); font-size: 11px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.toast.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes reelBlur { 0% { transform: translateY(-13px); opacity: .65; } 50% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(13px); opacity: .65; } }
+
+@media (max-width: 900px) {
+  .game-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 13px; }
+  .machine-card { padding: 19px 17px 16px; }
+  .side-card { padding: 16px 14px; }
+  .reel { height: 120px; }
+  .history-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .page-shell { width: min(100% - 28px, 560px); }
+  .topbar { min-height: 76px; gap: 10px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-copy strong { font-size: 12px; }
+  .mode-pill { display: none; }
+  .topbar-right { gap: 10px; }
+  .balance-card { min-width: auto; padding-left: 10px; }
+  .balance-card strong { font-size: 17px; }
+  .top-up-button { padding: 10px; font-size: 0; gap: 4px; }
+  .top-up-button .plus-icon { font-size: 17px; }
+  .top-up-amount { font-size: 9px; }
+  .intro-row { display: block; padding: 31px 0 19px; }
+  .demo-note { margin-top: 15px; }
+  .game-layout { grid-template-columns: 1fr; }
+  .side-column { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .reel { height: 126px; }
+  .history-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-note { flex-direction: column; gap: 7px; }
+}
+@media (max-width: 440px) {
+  .brand-copy small { font-size: 8px; }
+  .balance-label { font-size: 7px; }
+  .top-up-button { padding: 9px 8px; }
+  .machine-card { padding: 17px 12px 14px; }
+  .machine-heading h2 { font-size: 18px; }
+  .reel-frame { padding: 13px 14px; }
+  .reels { gap: 8px; }
+  .reel { height: 106px; }
+  .reel-symbol { font-size: 50px; }
+  .controls-panel { grid-template-columns: 1fr; gap: 11px; }
+  .spin-button { min-height: 49px; }
+  .machine-footnote { font-size: 7px; gap: 6px; }
+  .side-column { grid-template-columns: 1fr; }
+  .history-card { padding: 16px 13px 13px; }
+  .history-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reset-button { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Multi-machine arcade selector and dynamic game boards */
+.machine-selector {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+.machine-tab {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 10px;
+  border: 1px solid rgba(190, 188, 255, .11);
+  border-radius: 11px;
+  color: #aaa6c2;
+  background: rgba(28, 27, 47, .76);
+  text-align: left;
+  cursor: pointer;
+  transition: .16s ease;
+}
+.machine-tab:hover:not(:disabled) { border-color: rgba(177, 153, 255, .5); background: rgba(54, 46, 82, .78); }
+.machine-tab.active { border-color: rgba(177, 153, 255, .72); color: #f0eaff; background: linear-gradient(140deg, rgba(110, 82, 172, .28), rgba(52, 43, 80, .7)); box-shadow: inset 0 0 20px rgba(154, 123, 255, .08); }
+.machine-tab:disabled { opacity: .58; cursor: wait; }
+.machine-tab-icon { flex: 0 0 27px; display: grid; place-items: center; font-size: 21px; }
+.machine-tab-copy { min-width: 0; display: grid; gap: 4px; }
+.machine-tab-copy strong { overflow: hidden; color: inherit; font: 9px var(--mono); letter-spacing: .04em; text-overflow: ellipsis; white-space: nowrap; }
+.machine-tab-copy small { overflow: hidden; color: #79758f; font: 7px var(--mono); letter-spacing: .04em; text-overflow: ellipsis; white-space: nowrap; }
+.machine-description { max-width: 570px; margin: 0 auto 14px; color: #9c97b2; font-size: 10px; line-height: 1.55; text-align: center; }
+.machine-card { min-width: 0; }
+.reel-frame { width: min(100%, 620px); min-height: 178px; display: flex; align-items: center; justify-content: center; padding: 19px 24px; }
+.slot-board {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 9px);
+  align-content: center;
+}
+.slot-cell {
+  min-width: 0;
+  aspect-ratio: 1.15 / 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(213, 200, 255, .17);
+  border-radius: 8px;
+  color: #251d38;
+  background: linear-gradient(180deg, #f1edff 0%, #fff 48%, #e5def8 100%);
+  box-shadow: inset 0 0 15px rgba(104, 80, 167, .1), 0 5px 11px rgba(0, 0, 0, .19);
+  font-size: clamp(19px, 3vw, 38px);
+  line-height: 1;
+  user-select: none;
+}
+.board-classic .slot-cell { aspect-ratio: 1.05 / 1; min-height: 115px; font-size: clamp(48px, 6vw, 68px); }
+.board-neon .slot-cell { aspect-ratio: 1.24 / 1; font-size: clamp(25px, 3.4vw, 43px); }
+.board-crystals .slot-cell { aspect-ratio: 1 / 1; font-size: clamp(22px, 2.8vw, 36px); }
+.board-fruit .slot-cell { aspect-ratio: 1.08 / 1; font-size: clamp(19px, 2.5vw, 32px); }
+.board-sevens .slot-cell, .board-wheel .slot-cell { aspect-ratio: 1.1 / 1; min-height: 66px; font-size: clamp(31px, 4vw, 49px); }
+.slot-cell.is-winning { border-color: rgba(255, 209, 111, .96); box-shadow: inset 0 0 0 2px rgba(255, 207, 105, .58), 0 0 19px rgba(255, 207, 105, .34); animation: winnerPulse .8s ease-in-out infinite alternate; }
+.slot-board.is-spinning .slot-cell { filter: blur(1.5px); animation: reelBlur .14s linear infinite; }
+.machine-footnote { margin-top: 15px; }
+.dynamic-paytable { display: grid; gap: 0; margin-top: 15px; }
+.dynamic-paytable-row { display: grid; grid-template-columns: minmax(84px, .82fr) minmax(0, 1.5fr); align-items: center; gap: 8px; min-height: 36px; border-bottom: 1px solid rgba(190, 188, 255, .065); }
+.dynamic-paytable-symbol { color: #d6d0e8; font-size: 10px; white-space: nowrap; }
+.dynamic-paytable-values { color: #aaa4c2; font: 9px var(--mono); line-height: 1.45; text-align: right; }
+.paytable-note { overflow-wrap: anywhere; }
+.history-machine { margin-bottom: 7px; color: #a89ed0; font: 8px var(--mono); letter-spacing: .03em; }
+.history-reels { flex-wrap: wrap; min-height: 24px; gap: 3px; font-size: 15px; }
+.history-item { overflow: hidden; }
+
+@keyframes winnerPulse { from { filter: brightness(1); } to { filter: brightness(1.17); } }
+
+@media (max-width: 1120px) {
+  .machine-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .machine-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reel-frame { padding: 16px 19px; }
+  .board-classic .slot-cell { min-height: 102px; }
+}
+@media (max-width: 700px) {
+  .machine-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .machine-tab { padding: 10px 8px; }
+  .machine-tab-copy strong { font-size: 8px; }
+  .machine-tab-copy small { font-size: 6px; }
+  .machine-description { font-size: 9px; }
+  .reel-frame { min-height: 150px; padding: 14px 16px; }
+  .board-classic .slot-cell { min-height: 105px; }
+  .board-crystals .slot-cell { font-size: clamp(20px, 5vw, 31px); }
+  .board-fruit .slot-cell { font-size: clamp(18px, 4.4vw, 27px); }
+  .board-sevens .slot-cell, .board-wheel .slot-cell { min-height: 63px; }
+}
+@media (max-width: 440px) {
+  .machine-selector { gap: 6px; }
+  .machine-tab { gap: 6px; padding: 9px 6px; }
+  .machine-tab-icon { flex-basis: 23px; font-size: 18px; }
+  .machine-tab-copy strong { font-size: 7px; }
+  .machine-tab-copy small { font-size: 5px; }
+  .reel-frame { padding: 12px 13px; }
+  .slot-board { gap: 4px; }
+  .slot-cell { border-radius: 5px; }
+  .board-classic .slot-cell { min-height: 92px; font-size: 48px; }
+  .board-neon .slot-cell { font-size: 22px; }
+  .board-crystals .slot-cell { font-size: 20px; }
+  .board-fruit .slot-cell { font-size: 16px; }
+  .board-sevens .slot-cell, .board-wheel .slot-cell { min-height: 55px; font-size: 30px; }
+  .dynamic-paytable-row { grid-template-columns: minmax(78px, .8fr) minmax(0, 1.6fr); }
+  .dynamic-paytable-symbol { font-size: 9px; }
+  .dynamic-paytable-values { font-size: 8px; }
+}
+
+/* Readability refresh: soft light arcade theme */
+:root {
+  color-scheme: light;
+  --bg: #f2f3fa;
+  --panel: #ffffff;
+  --panel-light: #f7f7fc;
+  --line: #dedfed;
+  --muted: #555c73;
+  --text: #20243a;
+  --purple: #7057c8;
+  --purple-bright: #5942ad;
+  --gold: #9b6814;
+  --mint: #16845e;
+}
+html { background: #f2f3fa; }
+body {
+  color: #20243a;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(201, 190, 246, .42), transparent 38%),
+    radial-gradient(ellipse at 94% 18%, rgba(255, 226, 184, .34), transparent 32%),
+    linear-gradient(145deg, #f7f7fc 0%, #eff1f8 55%, #f5f3fa 100%);
+}
+.ambient { opacity: .08; filter: blur(130px); }
+.page-shell { width: min(1320px, calc(100% - 52px)); }
+.topbar { border-bottom-color: #dfe1ed; }
+.brand-mark { color: #fff; background: linear-gradient(140deg, #8b75dc, #5e49b2 78%); box-shadow: 0 5px 18px rgba(94, 73, 178, .2); }
+.brand-copy strong { color: #242741; font-size: 16px; }
+.brand-copy small { color: #656b83; font-size: 11px; }
+.mode-pill { border-color: #b8e0d0; color: #146c4e; background: #e9f7f0; font-size: 11px; }
+.mode-dot { background: #23a273; box-shadow: none; }
+.balance-card { border-left-color: #dfe1ed; }
+.balance-label, .control-label, .section-kicker, .machine-kicker, .eyebrow { color: #596078; font-size: 11px; }
+.balance-card strong { color: #222641; font-size: 25px; }
+.balance-unit { color: #687087; font-size: 11px; }
+.top-up-button { border-color: #5b48ad; color: #fff; background: linear-gradient(135deg, #7059c8, #5842ad); box-shadow: 0 6px 16px rgba(89, 66, 173, .18); font-size: 14px; }
+.top-up-amount { color: #eee9ff; font-size: 11px; }
+.intro-row { padding-top: 36px; }
+.eyebrow { color: #6652b5; }
+h1 { color: #222641; font-size: clamp(34px, 4vw, 48px); }
+h1 span { color: #6a53bd; }
+.intro-text { color: #565e76; font-size: 15px; line-height: 1.55; }
+.demo-note { border-color: #ead9b9; color: #654c22; background: #fff8e9; font-size: 13px; }
+.note-icon { color: #9b6814; }
+.machine-card, .side-card, .history-card {
+  border-color: #dfe1ed;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 12px 34px rgba(42, 47, 79, .075), inset 0 1px rgba(255,255,255,.9);
+}
+.machine-card { padding: 26px 28px 22px; }
+.machine-kicker { color: #5f5a87; font-size: 11px; }
+.machine-heading h2 { color: #262a46; font-size: 24px; letter-spacing: .1em; }
+.rtp-pill { border-color: #b8e0d0; color: #176b4f; background: #eaf7f1; font-size: 11px; }
+.rtp-pill strong { color: #126244; }
+.jackpot-strip { border-color: #e8d4ad; color: #75551d; background: linear-gradient(90deg, #fffaf0, #fff2d7, #fffaf0); font-size: 11px; }
+.jackpot-strip strong, .jackpot-star { color: #936214; }
+.machine-description { max-width: 700px; margin-bottom: 17px; color: #515970; font-size: 14px; line-height: 1.6; }
+.result-message {
+  min-height: 58px;
+  width: min(680px, 100%);
+  margin: 0 auto 14px;
+  padding: 12px 18px;
+  border: 1px solid #d9dced;
+  border-radius: 12px;
+  color: #38405a;
+  background: #f4f5fb;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.45;
+  text-align: center;
+}
+.result-message.win { border-color: #a8d7bf; color: #116543; background: #eaf7ef; }
+.result-message.loss { border-color: #ebc1c5; color: #9b3542; background: #fff0f1; }
+.reel-frame {
+  border-color: #b8b5d4;
+  background: linear-gradient(145deg, #e5e4f0, #f0eff7 50%, #e5e4f0);
+  box-shadow: inset 0 0 25px rgba(104, 85, 171, .09), 0 0 0 5px rgba(104, 85, 171, .055), 0 10px 24px rgba(36, 40, 67, .12);
+}
+.reel-frame::before { border-color: rgba(91, 78, 149, .14); }
+.reel-light { background: #8b72da; box-shadow: 0 0 9px 3px rgba(139, 114, 218, .35); }
+.reel { box-shadow: inset 0 0 18px rgba(88, 73, 146, .1), 0 6px 12px rgba(34, 38, 64, .14); }
+.slot-cell { box-shadow: inset 0 0 15px rgba(104, 80, 167, .08), 0 4px 10px rgba(34, 38, 64, .12); }
+.controls-panel { width: min(680px, 100%); grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: end; gap: 18px; margin-top: 18px; }
+.control-label-row { margin-bottom: 10px; }
+.control-label { color: #565e76; font-size: 12px; font-weight: 800; }
+.bet-value { color: #765314; font-size: 20px; }
+.bet-value small { color: #6c7288; font-size: 12px; }
+.bet-options { gap: 7px; }
+.bet-option, .spin-count-option {
+  min-height: 42px;
+  border: 1px solid #d6d9e8;
+  border-radius: 9px;
+  color: #333a54;
+  background: #f7f8fc;
+  font: 700 14px var(--mono);
+}
+.bet-option:hover, .spin-count-option:hover { border-color: #9483d2; color: #4d3b9b; background: #f0edfb; }
+.bet-option.active, .spin-count-option.active { border-color: #7761c6; color: #493695; background: #e9e4fb; box-shadow: inset 0 0 0 1px rgba(119, 97, 198, .13); }
+.spin-actions { min-width: 0; display: grid; gap: 10px; }
+.spin-count-block { display: grid; gap: 7px; }
+.spin-count-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.spin-count-option { min-height: 36px; cursor: pointer; }
+.spin-count-option:disabled { opacity: .55; cursor: wait; }
+.spin-button { min-height: 54px; border-color: #d2a348; color: #36250b; background: linear-gradient(180deg, #ffe3a6, #f3c36b); box-shadow: 0 6px 16px rgba(178, 126, 39, .17), inset 0 1px rgba(255,255,255,.75); font-size: 15px; }
+.spin-button small { color: rgba(55, 38, 18, .72); font-size: 10px; }
+.machine-footnote { color: #626a81; font-size: 10px; }
+.side-card { padding: 20px; }
+.section-kicker { color: #636b82; font-size: 10px; }
+.side-card h3, .history-card h3 { color: #252a45; font-size: 18px; }
+.heading-icon { border-color: #d8d2ef; color: #6651b5; background: #f2effb; }
+.dynamic-paytable-row { min-height: 42px; border-bottom-color: #ececf4; }
+.dynamic-paytable-symbol { color: #333a54; font-size: 13px; }
+.dynamic-paytable-values { color: #4e5670; font: 12px/1.5 var(--mono); }
+.paytable-note { color: #596179; font-size: 12px; line-height: 1.65; }
+.stats-grid { gap: 9px; }
+.stat-item { border-color: #e4e6f0; background: #f7f8fc; }
+.stat-item span { color: #596179; font-size: 12px; }
+.stat-item strong { color: #242944; font: 17px var(--mono); }
+.net-row { border-top-color: #e2e4ef; color: #4c546d; font-size: 13px; }
+.net-row strong { color: #14704f; font: 700 15px var(--mono); }
+.net-row strong.negative { color: #a33a49; }
+.history-card { padding: 22px; }
+.reset-button { border-color: #d9dceb; color: #535b73; background: #f8f8fc; font-size: 12px; }
+.reset-button:hover { color: #493695; border-color: #a99bdc; }
+.history-item { border-color: #e2e4ef; background: #f9f9fd; }
+.history-machine { color: #5b4c9d; font: 10px var(--mono); }
+.history-reels { color: #2b304b; font-size: 18px; }
+.history-meta { color: #596179; font: 10px var(--mono); }
+.history-result { color: #596179; font: 11px var(--mono); }
+.history-result.positive { color: #14704f; }
+.empty-history { color: #636b82; font-size: 13px; }
+.footer-note { color: #5d657c; font-size: 11px; line-height: 1.5; }
+.footer-note span:first-child { color: #596179; font: 10px var(--mono); }
+.toast { border-color: #c8c0e6; color: #262541; background: #fff; box-shadow: 0 12px 35px rgba(42, 47, 79, .16); font-size: 13px; }
+.machine-tab { border-color: #dfe1ed; color: #414861; background: #fff; }
+.machine-tab:hover:not(:disabled) { border-color: #a99bdc; color: #493695; background: #f5f2fd; }
+.machine-tab.active { border-color: #9685d2; color: #3f3287; background: linear-gradient(140deg, #eeeafb, #f8f7fd); box-shadow: inset 0 0 0 1px rgba(119, 97, 198, .09); }
+.machine-tab-copy strong { font: 700 11px var(--mono); }
+.machine-tab-copy small { color: #646b82; font: 9px var(--mono); }
+.dynamic-paytable-symbol { white-space: normal; }
+.history-machine { color: #5b4c9d; }
+
+@media (max-width: 900px) {
+  .page-shell { width: min(100% - 36px, 1180px); }
+  .machine-card { padding: 22px 20px; }
+}
+@media (max-width: 700px) {
+  .page-shell { width: min(100% - 24px, 560px); }
+  .topbar { min-height: 82px; }
+  .brand-copy strong { font-size: 13px; }
+  .brand-copy small { font-size: 9px; }
+  .balance-card strong { font-size: 20px; }
+  .balance-label { font-size: 9px; }
+  .balance-unit { font-size: 9px; }
+  .intro-row { padding: 28px 0 18px; }
+  .intro-text { font-size: 14px; }
+  .machine-card { padding: 20px 15px; }
+  .machine-heading h2 { font-size: 20px; }
+  .machine-description { font-size: 13px; }
+  .result-message { min-height: 56px; padding: 11px 12px; font-size: 14px; }
+  .controls-panel { grid-template-columns: 1fr; }
+  .bet-option { min-height: 44px; font-size: 14px; }
+  .spin-count-option { min-height: 40px; font-size: 14px; }
+  .spin-button { min-height: 56px; }
+  .machine-tab-copy strong { font-size: 9px; }
+  .machine-tab-copy small { font-size: 7px; }
+  .dynamic-paytable-symbol { font-size: 12px; }
+  .dynamic-paytable-values { font-size: 11px; }
+  .side-card { padding: 17px 15px; }
+  .stat-item span { font-size: 11px; }
+  .stat-item strong { font-size: 15px; }
+}
+@media (max-width: 440px) {
+  .page-shell { width: min(100% - 20px, 420px); }
+  .machine-heading h2 { font-size: 18px; }
+  .result-message { font-size: 13px; }
+  .control-label { font-size: 11px; }
+  .bet-option { min-height: 42px; }
+  .spin-count-option { min-height: 38px; }
+  .history-card { padding: 16px 12px; }
+  .history-card h3 { font-size: 16px; }
+  .reset-button { font-size: 10px; }
+}
+
 </style>
+  <script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  } else {
+    root.SlotGame = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const INITIAL_BALANCE = 1000;
+  const TOP_UP_AMOUNT = 1000;
+  const SYMBOLS = Object.freeze([
+    Object.freeze({ id: 'cherry', icon: '🍒', name: 'Вишня', weight: 40, pairMultiplier: 0.5, tripleMultiplier: 3 }),
+    Object.freeze({ id: 'lemon', icon: '🍋', name: 'Лимон', weight: 30, pairMultiplier: 1, tripleMultiplier: 5 }),
+    Object.freeze({ id: 'bell', icon: '🔔', name: 'Колокол', weight: 18, pairMultiplier: 1.25, tripleMultiplier: 10 }),
+    Object.freeze({ id: 'diamond', icon: '💎', name: 'Алмаз', weight: 9, pairMultiplier: 2, tripleMultiplier: 30 }),
+    Object.freeze({ id: 'seven', icon: '7️⃣', name: 'Семёрка', weight: 3, pairMultiplier: 5, tripleMultiplier: 100 })
+  ]);
+
+  const SYMBOL_BY_ID = new Map(SYMBOLS.map((symbol) => [symbol.id, symbol]));
+
+  function roundCredits(value) {
+    return Math.round((value + Number.EPSILON) * 100) / 100;
+  }
+
+  function validateAmount(value, name) {
+    if (!Number.isFinite(value) || value <= 0) {
+      throw new RangeError(`${name} должно быть положительным числом.`);
+    }
+  }
+
+  function pickSymbol(rng) {
+    const random = rng();
+    if (!Number.isFinite(random) || random < 0 || random >= 1) {
+      throw new RangeError('Случайное значение должно быть в диапазоне от 0 до 1, не включая 1.');
+    }
+
+    const totalWeight = SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
+    let threshold = random * totalWeight;
+
+    for (const symbol of SYMBOLS) {
+      threshold -= symbol.weight;
+      if (threshold < 0) return symbol.id;
+    }
+
+    return SYMBOLS[SYMBOLS.length - 1].id;
+  }
+
+  function evaluateSpin(reels, bet) {
+    validateAmount(bet, 'Ставка');
+    if (!Array.isArray(reels) || reels.length !== 3 || reels.some((id) => !SYMBOL_BY_ID.has(id))) {
+      throw new TypeError('Комбинация должна содержать три известных символа.');
+    }
+
+    const counts = new Map();
+    for (const id of reels) counts.set(id, (counts.get(id) || 0) + 1);
+
+    let winningSymbol = null;
+    let matchCount = 0;
+    for (const [id, count] of counts) {
+      if (count > matchCount) {
+        winningSymbol = id;
+        matchCount = count;
+      }
+    }
+
+    if (matchCount < 2) {
+      return { payout: 0, multiplier: 0, matchCount: 0, symbol: null };
+    }
+
+    const symbol = SYMBOL_BY_ID.get(winningSymbol);
+    const multiplier = matchCount === 3 ? symbol.tripleMultiplier : symbol.pairMultiplier;
+    return {
+      payout: roundCredits(bet * multiplier),
+      multiplier,
+      matchCount,
+      symbol: winningSymbol
+    };
+  }
+
+  function spin(balance, bet, rng) {
+    if (!Number.isFinite(balance) || balance < 0) {
+      throw new RangeError('Баланс должен быть неотрицательным числом.');
+    }
+    validateAmount(bet, 'Ставка');
+    if (bet > balance) {
+      throw new RangeError('Недостаточно кредитов для этой ставки.');
+    }
+
+    const random = typeof rng === 'function' ? rng : Math.random;
+    const reels = [pickSymbol(random), pickSymbol(random), pickSymbol(random)];
+    const evaluation = evaluateSpin(reels, bet);
+    const nextBalance = roundCredits(balance - bet + evaluation.payout);
+
+    return {
+      balance: nextBalance,
+      bet: roundCredits(bet),
+      reels,
+      payout: evaluation.payout,
+      net: roundCredits(evaluation.payout - bet),
+      multiplier: evaluation.multiplier,
+      matchCount: evaluation.matchCount,
+      symbol: evaluation.symbol
+    };
+  }
+
+  function getTheoreticalRtp() {
+    const totalWeight = SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
+    const returnRate = SYMBOLS.reduce((sum, symbol) => {
+      const probability = symbol.weight / totalWeight;
+      const pairProbability = 3 * probability * probability * (1 - probability);
+      const tripleProbability = probability * probability * probability;
+      return sum + pairProbability * symbol.pairMultiplier + tripleProbability * symbol.tripleMultiplier;
+    }, 0);
+    return Math.round(returnRate * 1000000) / 10000;
+  }
+
+  function topUp(balance, amount) {
+    if (!Number.isFinite(balance) || balance < 0) {
+      throw new RangeError('Баланс должен быть неотрицательным числом.');
+    }
+    const refill = amount === undefined ? TOP_UP_AMOUNT : amount;
+    validateAmount(refill, 'Пополнение');
+    return roundCredits(balance + refill);
+  }
+
+  return Object.freeze({
+    INITIAL_BALANCE,
+    TOP_UP_AMOUNT,
+    SYMBOLS,
+    pickSymbol,
+    evaluateSpin,
+    getTheoreticalRtp,
+    spin,
+    topUp,
+    roundCredits
+  });
+});
+
+</script>
+  <script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.SlotMachines = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const MACHINE_LIST = [
+    { id: 'neon', title: 'NEON LINES', name: 'Неоновые линии', kicker: '5 × 3 · 5 ЛИНИЙ', description: 'Пять линий выплат. Комбинация считается слева направо; ставка делится поровну между линиями.', columns: 5, rows: 3, icon: '🌃', accent: 'violet' },
+    { id: 'crystals', title: 'CRYSTAL CASCADE', name: 'Кристальный каскад', kicker: '5 × 5 · КАСКАДЫ', description: 'Собирайте группы из пяти и более соседних кристаллов. Выигравшие группы исчезают, символы падают вниз, запускаются новые каскады.', columns: 5, rows: 5, icon: '💎', accent: 'cyan' },
+    { id: 'fruit', title: 'FRUIT PARTY', name: 'Фруктовая вечеринка', kicker: '6 × 5 · СБОР СИМВОЛОВ', description: 'Считаются все одинаковые фрукты на поле — соседство не требуется. Чем больше символов одного вида, тем выше выплата.', columns: 6, rows: 5, icon: '🍉', accent: 'orange' },
+    { id: 'sevens', title: 'LUCKY SEVENS', name: 'Счастливые семёрки', kicker: '3 × 3 · WILD И SCATTER', description: 'Центральная линия оплачивается с учётом Wild. Три и более семёрки в любом месте поля дают отдельный Scatter-бонус.', columns: 3, rows: 3, icon: '7️⃣', accent: 'gold' },
+    { id: 'wheel', title: 'FORTUNE WHEEL', name: 'Колесо фортуны', kicker: '3 × 3 · БОНУСНОЕ КОЛЕСО', description: 'Три горизонтальные линии. Три и более монеты запускают бонусное колесо с множителями от ×2 до ×25.', columns: 3, rows: 3, icon: '🎡', accent: 'pink' }
+  ];
+
+  const NEON_SYMBOLS = [
+    { id: 'cherry', icon: '🍒', name: 'Вишня', weight: 30, payouts: [8, 20, 80] },
+    { id: 'lemon', icon: '🍋', name: 'Лимон', weight: 25, payouts: [10, 25, 80] },
+    { id: 'bell', icon: '🔔', name: 'Колокол', weight: 18, payouts: [15, 40, 120] },
+    { id: 'diamond', icon: '💎', name: 'Алмаз', weight: 12, payouts: [20, 60, 180] },
+    { id: 'star', icon: '⭐', name: 'Звезда', weight: 9, payouts: [30, 100, 300] },
+    { id: 'seven', icon: '7️⃣', name: 'Семёрка', weight: 6, payouts: [50, 200, 1000] }
+  ];
+
+  const CRYSTAL_SYMBOLS = [
+    { id: 'amethyst', icon: '🟣', name: 'Аметист', weight: 34, factor: 0.4 },
+    { id: 'emerald', icon: '🟢', name: 'Изумруд', weight: 28, factor: 0.65 },
+    { id: 'sapphire', icon: '🔷', name: 'Сапфир', weight: 20, factor: 1 },
+    { id: 'ruby', icon: '🔴', name: 'Рубин', weight: 12, factor: 2 },
+    { id: 'diamond', icon: '💎', name: 'Алмаз', weight: 6, factor: 3.5 }
+  ];
+
+  const FRUIT_SYMBOLS = [
+    { id: 'watermelon', icon: '🍉', name: 'Арбуз', weight: 30, thresholds: [[10, 0.28], [12, 0.66], [14, 1.54], [16, 2.89], [18, 5.78]] },
+    { id: 'grapes', icon: '🍇', name: 'Виноград', weight: 25, thresholds: [[9, 0.39], [11, 0.96], [13, 2.31], [15, 4.81], [17, 9.62]] },
+    { id: 'orange', icon: '🍊', name: 'Апельсин', weight: 20, thresholds: [[8, 0.47], [10, 1.24], [12, 2.89], [14, 6.74], [16, 13.48]] },
+    { id: 'plum', icon: '🍑', name: 'Персик', weight: 15, thresholds: [[7, 0.77], [9, 1.92], [11, 4.81], [13, 9.62], [15, 19.25]] },
+    { id: 'apple', icon: '🍎', name: 'Яблоко', weight: 10, thresholds: [[6, 1.35], [8, 3.85], [10, 9.62], [12, 23.1], [14, 48.12]] }
+  ];
+
+  const SEVEN_SYMBOLS = [
+    { id: 'bell', icon: '🔔', name: 'Колокол', weight: 38, multiplier: 5 },
+    { id: 'horseshoe', icon: '🍀', name: 'Клевер', weight: 25, multiplier: 10 },
+    { id: 'crown', icon: '👑', name: 'Корона', weight: 17, multiplier: 20 },
+    { id: 'star', icon: '⭐', name: 'Звезда', weight: 10, multiplier: 35 },
+    { id: 'seven', icon: '7️⃣', name: 'Семёрка', weight: 7, multiplier: 100 },
+    { id: 'wild', icon: '🃏', name: 'Wild', weight: 3, multiplier: 250 }
+  ];
+
+  const WHEEL_SYMBOLS = [
+    { id: 'coin', icon: '🪙', name: 'Монета', weight: 8, multiplier: 0 },
+    { id: 'lemon', icon: '🍋', name: 'Лимон', weight: 30, multiplier: 3 },
+    { id: 'bell', icon: '🔔', name: 'Колокол', weight: 24, multiplier: 6 },
+    { id: 'horseshoe', icon: '🍀', name: 'Клевер', weight: 18, multiplier: 9 },
+    { id: 'diamond', icon: '💎', name: 'Алмаз', weight: 12, multiplier: 24 },
+    { id: 'seven', icon: '7️⃣', name: 'Семёрка', weight: 8, multiplier: 60 }
+  ];
+
+  const SYMBOL_SETS = {
+    neon: NEON_SYMBOLS,
+    crystals: CRYSTAL_SYMBOLS,
+    fruit: FRUIT_SYMBOLS,
+    sevens: SEVEN_SYMBOLS,
+    wheel: WHEEL_SYMBOLS
+  };
+  const SYMBOL_MAPS = Object.fromEntries(Object.entries(SYMBOL_SETS).map(([id, list]) => [id, new Map(list.map((item) => [item.id, item]))]));
+  const MACHINES = Object.freeze(MACHINE_LIST.map((machine) => Object.freeze({ ...machine })));
+  const MACHINE_MAP = new Map(MACHINES.map((machine) => [machine.id, machine]));
+
+  const NEON_LINES = [
+    { id: 'top', label: 'Верхняя', rows: [0, 0, 0, 0, 0] },
+    { id: 'middle', label: 'Центральная', rows: [1, 1, 1, 1, 1] },
+    { id: 'bottom', label: 'Нижняя', rows: [2, 2, 2, 2, 2] },
+    { id: 'v-down', label: 'V', rows: [0, 1, 2, 1, 0] },
+    { id: 'v-up', label: 'Λ', rows: [2, 1, 0, 1, 2] }
+  ];
+  const SEVEN_SCATTER_MULTIPLIERS = Object.freeze({ 3: 2, 4: 5, 5: 20, 6: 50, 7: 100, 8: 150, 9: 250 });
+  const WHEEL_PRIZES = [
+    { multiplier: 6, weight: 45 },
+    { multiplier: 12, weight: 30 },
+    { multiplier: 24, weight: 15 },
+    { multiplier: 60, weight: 8 },
+    { multiplier: 300, weight: 2 }
+  ];
+
+  function roundCredits(value) {
+    return Math.round((value + Number.EPSILON) * 100) / 100;
+  }
+
+  function validateBet(bet, balance) {
+    if (!Number.isFinite(bet) || bet <= 0) throw new RangeError('Ставка должна быть положительным числом.');
+    if (balance !== undefined && (!Number.isFinite(balance) || balance < 0)) throw new RangeError('Баланс должен быть неотрицательным числом.');
+    if (balance !== undefined && bet > balance) throw new RangeError('Недостаточно кредитов для этой ставки.');
+  }
+
+  function nextRandom(rng) {
+    const value = rng();
+    if (!Number.isFinite(value) || value < 0 || value >= 1) {
+      throw new RangeError('Случайное значение должно быть в диапазоне от 0 до 1, не включая 1.');
+    }
+    return value;
+  }
+
+  function pickWeighted(symbols, rng) {
+    const total = symbols.reduce((sum, symbol) => sum + symbol.weight, 0);
+    let threshold = nextRandom(rng) * total;
+    for (const symbol of symbols) {
+      threshold -= symbol.weight;
+      if (threshold < 0) return symbol.id;
+    }
+    return symbols[symbols.length - 1].id;
+  }
+
+  function makeGrid(rows, columns, symbols, rng) {
+    return Array.from({ length: rows }, () => Array.from({ length: columns }, () => pickWeighted(symbols, rng)));
+  }
+
+  function validateGrid(grid, rows, columns, symbols, label) {
+    const known = new Set(symbols.map((symbol) => symbol.id));
+    if (!Array.isArray(grid) || grid.length !== rows || grid.some((row) => !Array.isArray(row) || row.length !== columns || row.some((id) => !known.has(id)))) {
+      throw new TypeError(`${label}: поле имеет неверный размер или содержит неизвестный символ.`);
+    }
+  }
+
+  function evaluateNeon(grid, bet) {
+    validateBet(bet);
+    validateGrid(grid, 3, 5, NEON_SYMBOLS, 'NEON LINES');
+    const wins = [];
+    const lineBet = bet / NEON_LINES.length;
+
+    for (const line of NEON_LINES) {
+      const first = grid[line.rows[0]][0];
+      let count = 1;
+      while (count < 5 && grid[line.rows[count]][count] === first) count += 1;
+      if (count < 3) continue;
+      const symbol = SYMBOL_MAPS.neon.get(first);
+      const multiplier = symbol.payouts[count - 3];
+      wins.push({ line: line.id, label: line.label, symbol: first, count, multiplier, cells: line.rows.map((row, col) => [row, col]).slice(0, count), payout: roundCredits(lineBet * multiplier) });
+    }
+
+    const payout = roundCredits(wins.reduce((sum, win) => sum + win.payout, 0));
+    return { wins, payout, net: roundCredits(payout - bet), detail: wins.length ? `Выигрышных линий: ${wins.length}` : 'Совпадений на линиях нет.' };
+  }
+
+  function findCrystalClusters(grid) {
+    validateGrid(grid, 5, 5, CRYSTAL_SYMBOLS, 'CRYSTAL CASCADE');
+    const visited = Array.from({ length: 5 }, () => Array(5).fill(false));
+    const clusters = [];
+    const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+    for (let row = 0; row < 5; row += 1) {
+      for (let col = 0; col < 5; col += 1) {
+        if (visited[row][col]) continue;
+        const symbol = grid[row][col];
+        const stack = [[row, col]];
+        const cells = [];
+        visited[row][col] = true;
+        while (stack.length) {
+          const [r, c] = stack.pop();
+          cells.push([r, c]);
+          for (const [dr, dc] of directions) {
+            const nr = r + dr;
+            const nc = c + dc;
+            if (nr < 0 || nr >= 5 || nc < 0 || nc >= 5 || visited[nr][nc] || grid[nr][nc] !== symbol) continue;
+            visited[nr][nc] = true;
+            stack.push([nr, nc]);
+          }
+        }
+        if (cells.length >= 5) clusters.push({ symbol, size: cells.length, cells });
+      }
+    }
+    return clusters;
+  }
+
+  function crystalSizeMultiplier(size) {
+    if (size < 5) return 0;
+    const table = [0, 0, 0, 0, 0, 0.7, 0.9, 1.2, 1.6, 2.1, 2.8, 3.6, 4.5, 5.5, 6.7, 8, 9.5, 11, 12.5, 14, 15];
+    const rawMultiplier = table[size] || 15 + (size - 20) * 1.5;
+    return Math.min(25, roundCredits(rawMultiplier * 1.2));
+  }
+
+  function evaluateCrystalGrid(grid, bet) {
+    validateBet(bet);
+    const clusters = findCrystalClusters(grid);
+    const wins = clusters.map((cluster) => {
+      const symbol = SYMBOL_MAPS.crystals.get(cluster.symbol);
+      const multiplier = roundCredits(crystalSizeMultiplier(cluster.size) * symbol.factor);
+      return { ...cluster, name: symbol.name, icon: symbol.icon, multiplier, payout: roundCredits(bet * multiplier) };
+    });
+    const payout = roundCredits(Math.min(bet * 100, wins.reduce((sum, win) => sum + win.payout, 0)));
+    return { clusters, wins, payout, net: roundCredits(payout - bet) };
+  }
+
+  function collapseCrystalGrid(grid, clusters, rng) {
+    const removed = new Set(clusters.flatMap((cluster) => cluster.cells.map(([r, c]) => `${r}:${c}`)));
+    const next = Array.from({ length: 5 }, () => Array(5).fill(null));
+    for (let col = 0; col < 5; col += 1) {
+      const survivors = [];
+      for (let row = 4; row >= 0; row -= 1) {
+        if (!removed.has(`${row}:${col}`)) survivors.push(grid[row][col]);
+      }
+      for (let row = 4, i = 0; row >= 0; row -= 1, i += 1) {
+        next[row][col] = i < survivors.length ? survivors[i] : pickWeighted(CRYSTAL_SYMBOLS, rng);
+      }
+    }
+    return next;
+  }
+
+  function spinCrystals(bet, rng, balance) {
+    validateBet(bet, balance);
+    let grid = makeGrid(5, 5, CRYSTAL_SYMBOLS, rng);
+    let totalPayout = 0;
+    let totalClusters = 0;
+    let cascadeCount = 0;
+    const cascadeWins = [];
+
+    for (let step = 0; step < 8; step += 1) {
+      const evaluation = evaluateCrystalGrid(grid, bet);
+      if (!evaluation.clusters.length) break;
+      cascadeCount += 1;
+      totalClusters += evaluation.clusters.length;
+      totalPayout = roundCredits(Math.min(bet * 100, totalPayout + evaluation.payout));
+      cascadeWins.push(...evaluation.wins.map((win) => ({ ...win, cascade: cascadeCount })));
+      if (totalPayout >= bet * 100) break;
+      grid = collapseCrystalGrid(grid, evaluation.clusters, rng);
+    }
+
+    return {
+      grid,
+      payout: roundCredits(totalPayout),
+      net: roundCredits(totalPayout - bet),
+      cascades: cascadeCount,
+      clusterCount: totalClusters,
+      wins: cascadeWins,
+      detail: cascadeCount ? `Каскадов: ${cascadeCount} · групп: ${totalClusters}` : 'Групп из пяти кристаллов не собрано.'
+    };
+  }
+
+  function fruitMultiplier(symbol, count) {
+    let multiplier = 0;
+    for (const [minimum, value] of symbol.thresholds) {
+      if (count >= minimum) multiplier = value;
+    }
+    return multiplier;
+  }
+
+  function evaluateFruit(grid, bet) {
+    validateBet(bet);
+    validateGrid(grid, 5, 6, FRUIT_SYMBOLS, 'FRUIT PARTY');
+    const counts = Object.fromEntries(FRUIT_SYMBOLS.map((symbol) => [symbol.id, 0]));
+    for (const row of grid) for (const id of row) counts[id] += 1;
+    const wins = [];
+    for (const symbol of FRUIT_SYMBOLS) {
+      const count = counts[symbol.id];
+      const multiplier = fruitMultiplier(symbol, count);
+      if (multiplier > 0) wins.push({ symbol: symbol.id, name: symbol.name, icon: symbol.icon, count, multiplier, payout: roundCredits(bet * multiplier) });
+    }
+    const payout = roundCredits(Math.min(bet * 100, wins.reduce((sum, win) => sum + win.payout, 0)));
+    return { counts, wins, payout, net: roundCredits(payout - bet) };
+  }
+
+  function getLineSymbol(line) {
+    const nonWild = line.filter((symbol) => symbol !== 'wild');
+    if (!nonWild.length) return { symbol: 'wild', count: 3 };
+    const counts = new Map();
+    for (const id of nonWild) counts.set(id, (counts.get(id) || 0) + 1);
+    let selected = null;
+    let maxCount = 0;
+    for (const [id, count] of counts) {
+      if (count > maxCount) { selected = id; maxCount = count; }
+    }
+    return maxCount + line.length - nonWild.length >= 3 ? { symbol: selected, count: 3 } : null;
+  }
+
+  function evaluateSevens(grid, bet) {
+    validateBet(bet);
+    validateGrid(grid, 3, 3, SEVEN_SYMBOLS, 'LUCKY SEVENS');
+    const center = getLineSymbol(grid[1]);
+    let lineMultiplier = 0;
+    let lineSymbol = null;
+    if (center) {
+      lineSymbol = center.symbol;
+      if (center.symbol === 'wild') lineMultiplier = 50;
+      else lineMultiplier = SYMBOL_MAPS.sevens.get(center.symbol).multiplier;
+    }
+    const linePayout = roundCredits(bet * lineMultiplier);
+    const scatterCount = grid.flat().filter((id) => id === 'seven').length;
+    const scatterMultiplier = SEVEN_SCATTER_MULTIPLIERS[scatterCount] || 0;
+    const scatterPayout = roundCredits(bet * scatterMultiplier);
+    const payout = roundCredits(Math.min(bet * 300, linePayout + scatterPayout));
+    return { lineSymbol, lineMultiplier, linePayout, scatterCount, scatterMultiplier, scatterPayout, payout, net: roundCredits(payout - bet) };
+  }
+
+  function pickWheelPrize(rng) {
+    const total = WHEEL_PRIZES.reduce((sum, prize) => sum + prize.weight, 0);
+    let threshold = nextRandom(rng) * total;
+    for (const prize of WHEEL_PRIZES) {
+      threshold -= prize.weight;
+      if (threshold < 0) return prize.multiplier;
+    }
+    return WHEEL_PRIZES[WHEEL_PRIZES.length - 1].multiplier;
+  }
+
+  function evaluateWheel(grid, bet, bonusRandom) {
+    validateBet(bet);
+    validateGrid(grid, 3, 3, WHEEL_SYMBOLS, 'FORTUNE WHEEL');
+    const lineWins = [];
+    const lineBet = bet / 3;
+    for (let row = 0; row < 3; row += 1) {
+      const ids = grid[row];
+      if (ids[0] !== ids[1] || ids[1] !== ids[2] || ids[0] === 'coin') continue;
+      const symbol = SYMBOL_MAPS.wheel.get(ids[0]);
+      const multiplier = symbol.multiplier;
+      lineWins.push({ row, symbol: ids[0], multiplier, payout: roundCredits(lineBet * multiplier) });
+    }
+    const linePayout = roundCredits(lineWins.reduce((sum, win) => sum + win.payout, 0));
+    const coinCount = grid.flat().filter((id) => id === 'coin').length;
+    const bonusTriggered = coinCount >= 3;
+    const bonusMultiplier = bonusTriggered ? pickWheelPrize(typeof bonusRandom === 'function' ? bonusRandom : Math.random) : 0;
+    const bonusPayout = roundCredits(bet * bonusMultiplier);
+    const payout = roundCredits(Math.min(bet * 340, linePayout + bonusPayout));
+    return { lineWins, linePayout, coinCount, bonusTriggered, bonusMultiplier, bonusPayout, payout, net: roundCredits(payout - bet) };
+  }
+
+  function spinMachine(machineId, bet, rng, balance) {
+    const machine = MACHINE_MAP.get(machineId);
+    if (!machine) throw new RangeError('Неизвестный автомат.');
+    validateBet(bet, balance);
+    const random = typeof rng === 'function' ? rng : Math.random;
+    let grid;
+    let result;
+
+    if (machineId === 'neon') {
+      grid = makeGrid(3, 5, NEON_SYMBOLS, random);
+      result = evaluateNeon(grid, bet);
+    } else if (machineId === 'crystals') {
+      return spinCrystals(bet, random, balance);
+    } else if (machineId === 'fruit') {
+      grid = makeGrid(5, 6, FRUIT_SYMBOLS, random);
+      result = evaluateFruit(grid, bet);
+    } else if (machineId === 'sevens') {
+      grid = makeGrid(3, 3, SEVEN_SYMBOLS, random);
+      result = evaluateSevens(grid, bet);
+    } else {
+      grid = makeGrid(3, 3, WHEEL_SYMBOLS, random);
+      result = evaluateWheel(grid, bet, random);
+    }
+
+    return { grid, payout: result.payout, net: result.net, ...result };
+  }
+
+
+  function combination(n, k) {
+    if (k < 0 || k > n) return 0;
+    let value = 1;
+    for (let i = 1; i <= Math.min(k, n - k); i += 1) value = value * (n - i + 1) / i;
+    return value;
+  }
+
+  function getRtpInfo(machineId) {
+    if (machineId === 'crystals') return { value: 89.9, approximate: true, sampleSize: 250000 };
+    if (machineId === 'neon') {
+      const total = NEON_SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
+      const result = NEON_SYMBOLS.reduce((sum, symbol) => {
+        const p = symbol.weight / total;
+        return sum + p ** 3 * (1 - p) * symbol.payouts[0] + p ** 4 * (1 - p) * symbol.payouts[1] + p ** 5 * symbol.payouts[2];
+      }, 0);
+      return { value: Math.round(result * 10000) / 100, approximate: false };
+    }    if (machineId === 'fruit') {
+      const total = FRUIT_SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
+      const result = FRUIT_SYMBOLS.reduce((sum, symbol) => {
+        const p = symbol.weight / total;
+        let expected = 0;
+        for (let count = 0; count <= 30; count += 1) {
+          const probability = combination(30, count) * p ** count * (1 - p) ** (30 - count);
+          expected += probability * fruitMultiplier(symbol, count);
+        }
+        return sum + expected;
+      }, 0);
+      return { value: Math.round(result * 10000) / 100, approximate: false };
+    }
+    if (machineId === 'sevens') {
+      const total = SEVEN_SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
+      const wildProbability = SEVEN_SYMBOLS.find((symbol) => symbol.id === 'wild').weight / total;
+      const lineReturn = SEVEN_SYMBOLS.filter((symbol) => symbol.id !== 'wild').reduce((sum, symbol) => {
+        const p = symbol.weight / total;
+        const probability = p ** 3 + 3 * p ** 2 * wildProbability + 3 * p * wildProbability ** 2;
+        return sum + probability * symbol.multiplier;
+      }, 0) + wildProbability ** 3 * SYMBOL_MAPS.sevens.get('wild').multiplier;
+      const sevenProbability = SYMBOL_MAPS.sevens.get('seven').weight / total;
+      let scatterReturn = 0;
+      for (let count = 0; count <= 9; count += 1) {
+        const probability = combination(9, count) * sevenProbability ** count * (1 - sevenProbability) ** (9 - count);
+        scatterReturn += probability * (SEVEN_SCATTER_MULTIPLIERS[count] || 0);
+      }
+      return { value: Math.round((lineReturn + scatterReturn) * 10000) / 100, approximate: false };
+    }
+    if (machineId === 'wheel') {
+      const total = WHEEL_SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
+      const lineReturn = WHEEL_SYMBOLS.reduce((sum, symbol) => sum + (symbol.weight / total) ** 3 * symbol.multiplier, 0);
+      const coinProbability = SYMBOL_MAPS.wheel.get('coin').weight / total;
+      let bonusProbability = 0;
+      for (let count = 3; count <= 9; count += 1) bonusProbability += combination(9, count) * coinProbability ** count * (1 - coinProbability) ** (9 - count);
+      const prizeAverage = WHEEL_PRIZES.reduce((sum, prize) => sum + prize.weight / 100 * prize.multiplier, 0);
+      return { value: Math.round((lineReturn + bonusProbability * prizeAverage) * 10000) / 100, approximate: false };
+    }
+    return null;
+  }
+
+  function getSymbolList(machineId) {
+    if (!SYMBOL_SETS[machineId]) throw new RangeError('Неизвестный автомат.');
+    return SYMBOL_SETS[machineId].map((symbol) => ({ ...symbol }));
+  }
+
+  function getMachine(id) {
+    const machine = MACHINE_MAP.get(id);
+    return machine ? { ...machine } : null;
+  }
+
+  function getPaytable(id) {
+    if (id === 'neon') return NEON_SYMBOLS.map((symbol) => ({ icon: symbol.icon, name: symbol.name, values: symbol.payouts.map((value, index) => `${index + 3}: ×${value}`) }));
+    if (id === 'crystals') return CRYSTAL_SYMBOLS.map((symbol) => ({ icon: symbol.icon, name: symbol.name, values: [`×${symbol.factor} к множителю группы`] }));
+    if (id === 'fruit') return FRUIT_SYMBOLS.map((symbol) => ({ icon: symbol.icon, name: symbol.name, values: symbol.thresholds.map(([count, value]) => `${count}+: ×${value}`) }));
+    if (id === 'sevens') return SEVEN_SYMBOLS.map((symbol) => ({ icon: symbol.icon, name: symbol.name, values: [`×${symbol.multiplier} за линию`] }));
+    if (id === 'wheel') return WHEEL_SYMBOLS.map((symbol) => ({ icon: symbol.icon, name: symbol.name, values: [`×${symbol.multiplier} за линию`] }));
+    return [];
+  }
+
+  return Object.freeze({
+    MACHINES,
+    NEON_LINES: NEON_LINES.map((line) => ({ ...line, rows: [...line.rows] })),
+    WHEEL_PRIZES: WHEEL_PRIZES.map((prize) => ({ ...prize })),
+    getMachine,
+    getSymbolList,
+    getPaytable,
+    getRtpInfo,
+    evaluateNeon,
+    findCrystalClusters,
+    evaluateCrystalGrid,
+    evaluateFruit,
+    evaluateSevens,
+    evaluateWheel,
+    spinMachine,
+    roundCredits
+  });
+});
+
+</script>
+  <script>
+(function attachBatchHelpers(root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.SlotBatch = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function createBatchHelpers() {
+  'use strict';
+
+  const ALLOWED_COUNTS = Object.freeze([1, 2, 5, 10]);
+
+  function planBatch(balance, bet, requested) {
+    if (!Number.isFinite(balance) || balance < 0) throw new Error('Баланс должен быть неотрицательным числом.');
+    if (!Number.isFinite(bet) || bet <= 0) throw new Error('Ставка должна быть больше нуля.');
+    if (!ALLOWED_COUNTS.includes(requested)) throw new Error('Количество вращений должно быть 1, 2, 5 или 10.');
+
+    const affordable = Math.min(requested, Math.floor((balance + Number.EPSILON) / bet));
+    if (affordable < 1) throw new Error('Недостаточно кредитов для выбранной ставки.');
+
+    return {
+      requested,
+      affordable,
+      totalCost: Math.round(affordable * bet * 100) / 100
+    };
+  }
+
+  return Object.freeze({ ALLOWED_COUNTS, planBatch });
+});
+
+</script>
+  <script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'lucky-club-demo-v2';
+  const LEGACY_STORAGE_KEY = 'lucky-club-demo-v1';
+  const SPIN_DURATION_MS = 1050;
+  const SPIN_FRAME_MS = 80;
+  const CLASSIC_MACHINE = {
+    id: 'classic', title: 'LUCKY SPIN', name: 'Классический слот', kicker: 'CLASSIC SLOT',
+    description: 'Три барабана и одна линия выплат. Две одинаковые картинки дают небольшую выплату, три — увеличенную.',
+    columns: 3, rows: 1, icon: '🎰', accent: 'gold'
+  };
+  const BET_OPTIONS = [10, 20, 50, 100];
+  const machines = [CLASSIC_MACHINE, ...SlotMachines.MACHINES];
+  const machineById = new Map(machines.map((machine) => [machine.id, machine]));
+  const classicSymbolById = new Map(SlotGame.SYMBOLS.map((symbol) => [symbol.id, symbol]));
+
+  const elements = {
+    balance: document.getElementById('balance'),
+    topUp: document.getElementById('top-up-button'),
+    spin: document.getElementById('spin-button'),
+    betValue: document.getElementById('bet-value'),
+    betOptions: [...document.querySelectorAll('.bet-option')],
+    spinCountOptions: [...document.querySelectorAll('.spin-count-option')],
+    result: document.getElementById('result-message'),
+    stage: document.getElementById('machine-stage'),
+    reelFrame: document.getElementById('reel-frame'),
+    selector: document.getElementById('machine-selector'),
+    machineKicker: document.getElementById('machine-kicker'),
+    machineTitle: document.getElementById('machine-title'),
+    machineBadge: document.getElementById('machine-badge'),
+    machineBanner: document.getElementById('machine-banner'),
+    machineDescription: document.getElementById('machine-description'),
+    machineFootnote: document.getElementById('machine-footnote'),
+    paytable: document.getElementById('paytable-body'),
+    machineRules: document.getElementById('machine-rules'),
+    statSpins: document.getElementById('stat-spins'),
+    statWins: document.getElementById('stat-wins'),
+    statBet: document.getElementById('stat-bet'),
+    statPayout: document.getElementById('stat-payout'),
+    statNet: document.getElementById('stat-net'),
+    history: document.getElementById('history-list'),
+    reset: document.getElementById('reset-button'),
+    toast: document.getElementById('toast')
+  };
+
+  function freshState(machineId = 'classic') {
+    return {
+      balance: SlotGame.INITIAL_BALANCE,
+      machineId,
+      selectedBet: 20,
+      selectedSpinCount: 1,
+      stats: { spins: 0, wins: 0, totalBet: 0, totalPayout: 0 },
+      history: []
+    };
+  }
+
+  function normalizeHistoryItem(item) {
+    if (!item || typeof item !== 'object' || !Number.isFinite(item.bet) || !Number.isFinite(item.payout) || !Number.isFinite(item.net) || typeof item.time !== 'string') return null;
+    const machineId = machineById.has(item.machineId) ? item.machineId : 'classic';
+    const grid = Array.isArray(item.grid) ? item.grid : (Array.isArray(item.reels) ? [item.reels] : null);
+    if (!grid || !grid.length || grid.some((row) => !Array.isArray(row) || !row.length || row.some((id) => typeof id !== 'string'))) return null;
+    if (machineId === 'classic' && (grid.length !== 1 || grid[0].length !== 3 || grid[0].some((id) => !classicSymbolById.has(id)))) return null;
+    return {
+      machineId,
+      grid: grid.map((row) => [...row]),
+      bet: item.bet,
+      payout: item.payout,
+      net: item.net,
+      time: item.time,
+      summary: typeof item.summary === 'string' ? item.summary : ''
+    };
+  }
+
+  function readStoredState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (!raw) return freshState();
+      const saved = JSON.parse(raw);
+      if (!saved || !Number.isFinite(saved.balance) || saved.balance < 0) return freshState();
+      const stats = saved.stats || {};
+      const machineId = machineById.has(saved.machineId) ? saved.machineId : 'classic';
+      const selectedBet = BET_OPTIONS.includes(saved.selectedBet) ? saved.selectedBet : 20;
+      return {
+        balance: SlotGame.roundCredits(saved.balance),
+        machineId,
+        selectedBet,
+        selectedSpinCount: [1, 2, 5, 10].includes(saved.selectedSpinCount) ? saved.selectedSpinCount : 1,
+        stats: {
+          spins: Number.isFinite(stats.spins) && stats.spins >= 0 ? stats.spins : 0,
+          wins: Number.isFinite(stats.wins) && stats.wins >= 0 ? stats.wins : 0,
+          totalBet: Number.isFinite(stats.totalBet) && stats.totalBet >= 0 ? stats.totalBet : 0,
+          totalPayout: Number.isFinite(stats.totalPayout) && stats.totalPayout >= 0 ? stats.totalPayout : 0
+        },
+        history: Array.isArray(saved.history) ? saved.history.map(normalizeHistoryItem).filter(Boolean).slice(0, 20) : []
+      };
+    } catch {
+      return freshState();
+    }
+  }
+
+  let state = readStoredState();
+  let selectedBet = state.selectedBet;
+  let selectedSpinCount = state.selectedSpinCount || 1;
+  let selectedMachine = state.machineId;
+  let isSpinning = false;
+  let batchRemaining = 0;
+  let batchRequested = 0;
+  let batchCompleted = 0;
+  let batchWins = 0;
+  let batchNet = 0;
+  let batchLastOutcome = null;
+  let toastTimer = null;
+  let spinTimer = null;
+  let spinInterval = null;
+  let currentGrid = null;
+
+  function secureRandom() {
+    if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+      const value = new Uint32Array(1);
+      window.crypto.getRandomValues(value);
+      return value[0] / 0x100000000;
+    }
+    return Math.random();
+  }
+
+  function formatCredits(value) {
+    return new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(value);
+  }
+
+  function saveState() {
+    state.machineId = selectedMachine;
+    state.selectedBet = selectedBet;
+    state.selectedSpinCount = selectedSpinCount;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      showToast('Не удалось сохранить прогресс в этом браузере.');
+    }
+  }
+
+  function showToast(message) {
+    elements.toast.textContent = message;
+    elements.toast.classList.add('visible');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => elements.toast.classList.remove('visible'), 2600);
+  }
+
+  function iconFor(machineId, symbolId) {
+    if (machineId === 'classic') return classicSymbolById.get(symbolId)?.icon || '❔';
+    return SlotMachines.getSymbolList(machineId).find((symbol) => symbol.id === symbolId)?.icon || '❔';
+  }
+
+  function nameFor(machineId, symbolId) {
+    if (machineId === 'classic') return classicSymbolById.get(symbolId)?.name || symbolId;
+    return SlotMachines.getSymbolList(machineId).find((symbol) => symbol.id === symbolId)?.name || symbolId;
+  }
+
+  function initialGrid(machineId) {
+    if (machineId === 'classic') return [['cherry', 'lemon', 'bell']];
+    const machine = SlotMachines.getMachine(machineId);
+    const symbols = SlotMachines.getSymbolList(machineId);
+    return Array.from({ length: machine.rows }, (_, row) => Array.from({ length: machine.columns }, (_, col) => symbols[(row * 2 + col) % symbols.length].id));
+  }
+
+  function createSelector() {
+    elements.selector.replaceChildren();
+    for (const machine of machines) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'machine-tab';
+      button.dataset.machine = machine.id;
+      button.setAttribute('role', 'tab');
+      button.innerHTML = `<span class="machine-tab-icon">${machine.icon}</span><span class="machine-tab-copy"><strong>${machine.title}</strong><small>${machine.kicker}</small></span>`;
+      button.addEventListener('click', () => selectMachine(machine.id));
+      elements.selector.append(button);
+    }
+  }
+
+  function createMachineBanner(machineId) {
+    const banners = {
+      classic: ['✦', 'ТРИ СЕМЁРКИ', '×100', '✦'],
+      neon: ['✦', 'ПЯТЬ ЛИНИЙ ВЫПЛАТЫ', 'ДО ×1000', '✦'],
+      crystals: ['◆', 'КАСКАДЫ КРИСТАЛЛОВ', 'ДО ×100', '◆'],
+      fruit: ['✦', 'СОБЕРИ БОЛЬШЕ ФРУКТОВ', 'ДО ×100', '✦'],
+      sevens: ['7️⃣', 'SCATTER: ТРИ СЕМЁРКИ', 'ДО ×300', '7️⃣'],
+      wheel: ['✦', 'БОНУСНОЕ КОЛЕСО', 'ДО ×340', '✦']
+    };
+    const labels = banners[machineId];
+    elements.machineBanner.replaceChildren();
+    for (const [index, label] of labels.entries()) {
+      const part = document.createElement(index === 2 ? 'strong' : 'span');
+      part.textContent = label;
+      if (index === 0 || index === 3) part.className = 'jackpot-star';
+      elements.machineBanner.append(part);
+    }
+  }
+
+  function createPaytable(machineId) {
+    elements.paytable.replaceChildren();
+    const entries = machineId === 'classic'
+      ? SlotGame.SYMBOLS.map((symbol) => ({ icon: symbol.icon, name: symbol.name, values: [`Пара ×${symbol.pairMultiplier}`, `Тройка ×${symbol.tripleMultiplier}`] }))
+      : SlotMachines.getPaytable(machineId);
+
+    for (const item of entries) {
+      const row = document.createElement('div');
+      row.className = 'dynamic-paytable-row';
+      const label = document.createElement('span');
+      label.className = 'dynamic-paytable-symbol';
+      label.textContent = `${item.icon} ${item.name}`;
+      const values = document.createElement('span');
+      values.className = 'dynamic-paytable-values';
+      values.textContent = item.values.map((value) => value.replace(/\./g, ',')).join(' · ');
+      row.append(label, values);
+      elements.paytable.append(row);
+    }
+
+    const notes = {
+      classic: 'Все выплаты рассчитываются от общей ставки. Теоретический RTP по заданным весам символов — 89,98%.',
+      neon: 'Ставка делится на пять линий. Учитывается только непрерывная комбинация слева направо. Множитель умножается на ставку одной линии.',
+      crystals: 'Группа должна включать минимум 5 кристаллов, соединённых по вертикали или горизонтали. База за размер группы: 5 — ×0,84; 6 — ×1,08; 7 — ×1,44; 8 — ×1,92; 9 — ×2,52; 10 — ×3,36; 11 — ×4,32; 12 — ×5,4; 13 — ×6,6; 14 — ×8,04; 15 — ×9,6; 16 — ×11,4; 17 — ×13,2; 18 — ×15; 19 — ×16,8; 20 — ×18; 21+ — до ×25. База умножается на коэффициент кристалла из таблицы. До 8 каскадов, максимум выплаты — ×100 ставки.',
+      fruit: 'Символы считаются по всему полю 6×5, соседство не важно. Для каждого фрукта действует собственный порог и множитель. Выплаты за разные виды фруктов суммируются; максимум — ×100 ставки за вращение.',
+      sevens: 'Wild заменяет символ для центральной линии. Scatter: 3 семёрки — ×2, 4 — ×5, 5 — ×20, 6 — ×50, 7 — ×100, 8 — ×150, 9 — ×250. Линейная и Scatter-выплата складываются; максимум за вращение — ×300 ставки.',
+      wheel: 'Три монеты в любом месте поля запускают колесо. Вероятности: ×6 — 45%, ×12 — 30%, ×24 — 15%, ×60 — 8%, ×300 — 2%. Бонус складывается с выигрышами по линиям; максимальная выплата ограничена ×340 ставки.'
+    };
+    elements.machineRules.textContent = notes[machineId];
+  }
+
+  function renderMachineInfo() {
+    const machine = machineById.get(selectedMachine);
+    elements.machineKicker.textContent = machine.kicker;
+    elements.machineTitle.textContent = machine.title;
+    const rtpInfo = selectedMachine === 'classic' ? { value: SlotGame.getTheoreticalRtp(), approximate: false } : SlotMachines.getRtpInfo(selectedMachine);
+    elements.machineBadge.textContent = rtpInfo ? `RTP ${rtpInfo.approximate ? '≈' : ''}${rtpInfo.value.toFixed(2).replace('.', ',')}%` : 'VIRTUAL PLAY';
+    elements.machineDescription.textContent = machine.description;
+    createMachineBanner(selectedMachine);
+    createPaytable(selectedMachine);
+
+    const footnotes = {
+      classic: ['3 БАРАБАНА', '1 ЛИНИЯ', 'ПАРЫ И ТРОЙКИ'],
+      neon: ['5 БАРАБАНОВ', '5 ЛИНИЙ', 'СЛЕВА НАПРАВО'],
+      crystals: ['25 ЯЧЕЕК', 'ГРУППЫ 5+', 'ДО 8 КАСКАДОВ'],
+      fruit: ['30 ЯЧЕЕК', 'ПОДСЧЁТ СИМВОЛОВ', 'БЕЗ ЛИНИЙ'],
+      sevens: ['9 ЯЧЕЕК', 'WILD + SCATTER', 'ЦЕНТРАЛЬНАЯ ЛИНИЯ'],
+      wheel: ['9 ЯЧЕЕК', '3 ЛИНИИ', 'БОНУСНОЕ КОЛЕСО']
+    };
+    elements.machineFootnote.replaceChildren();
+    footnotes[selectedMachine].forEach((label, index) => {
+      const span = document.createElement('span');
+      span.textContent = label;
+      elements.machineFootnote.append(span);
+      if (index !== 2) {
+        const dot = document.createElement('span');
+        dot.textContent = '•';
+        elements.machineFootnote.append(dot);
+      }
+    });
+    for (const button of elements.selector.querySelectorAll('.machine-tab')) {
+      const active = button.dataset.machine === selectedMachine;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', String(active));
+      button.disabled = isSpinning;
+    }
+  }
+
+  function renderBalance() {
+    elements.balance.textContent = formatCredits(state.balance);
+  }
+
+  function renderStats() {
+    const net = SlotGame.roundCredits(state.stats.totalPayout - state.stats.totalBet);
+    elements.statSpins.textContent = formatCredits(state.stats.spins);
+    elements.statWins.textContent = formatCredits(state.stats.wins);
+    elements.statBet.textContent = formatCredits(state.stats.totalBet);
+    elements.statPayout.textContent = formatCredits(state.stats.totalPayout);
+    elements.statNet.textContent = `${net > 0 ? '+' : ''}${formatCredits(net)} CR`;
+    elements.statNet.classList.toggle('negative', net < 0);
+  }
+
+  function renderHistory() {
+    elements.history.replaceChildren();
+    if (state.history.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-history';
+      empty.textContent = 'Здесь появятся результаты ваших игр';
+      elements.history.append(empty);
+      return;
+    }
+
+    for (const item of state.history.slice(0, 12)) {
+      const card = document.createElement('article');
+      card.className = 'history-item';
+      const machine = machineById.get(item.machineId);
+      const header = document.createElement('div');
+      header.className = 'history-machine';
+      header.textContent = `${machine.icon} ${machine.title}`;
+      const reels = document.createElement('div');
+      reels.className = 'history-reels';
+      const flattened = item.grid.flat();
+      const preview = item.machineId === 'classic' ? flattened : flattened.slice(0, 5);
+      for (const id of preview) {
+        const symbol = document.createElement('span');
+        symbol.textContent = iconFor(item.machineId, id);
+        reels.append(symbol);
+      }
+      const meta = document.createElement('div');
+      meta.className = 'history-meta';
+      const time = document.createElement('span');
+      time.textContent = item.time;
+      const bet = document.createElement('span');
+      bet.textContent = `−${formatCredits(item.bet)}`;
+      meta.append(time, bet);
+      const result = document.createElement('div');
+      result.className = `history-result${item.net > 0 ? ' positive' : ''}`;
+      result.textContent = `${item.net > 0 ? '+' : ''}${formatCredits(item.net)} CR`;
+      card.append(header, reels, meta, result);
+      elements.history.append(card);
+    }
+  }
+
+  function render() {
+    renderBalance();
+    renderStats();
+    renderHistory();
+    updateBetControls();
+  }
+
+  function winningCells(machineId, outcome, grid) {
+    const result = new Set();
+    if (machineId === 'neon') {
+      for (const win of outcome.wins) for (const [row, col] of win.cells) result.add(`${row}:${col}`);
+    } else if (machineId === 'crystals') {
+      const symbols = new Set((outcome.wins || []).map((win) => win.symbol));
+      grid.forEach((row, r) => row.forEach((id, c) => { if (symbols.has(id)) result.add(`${r}:${c}`); }));
+    } else if (machineId === 'fruit') {
+      const symbols = new Set((outcome.wins || []).map((win) => win.symbol));
+      grid.forEach((row, r) => row.forEach((id, c) => { if (symbols.has(id)) result.add(`${r}:${c}`); }));
+    } else if (machineId === 'sevens') {
+      if (outcome.linePayout > 0) for (let col = 0; col < 3; col += 1) result.add(`1:${col}`);
+      if (outcome.scatterCount >= 3) grid.forEach((row, r) => row.forEach((id, c) => { if (id === 'seven') result.add(`${r}:${c}`); }));
+    } else if (machineId === 'wheel') {
+      for (const win of outcome.lineWins) for (let col = 0; col < 3; col += 1) result.add(`${win.row}:${col}`);
+      if (outcome.bonusTriggered) grid.forEach((row, r) => row.forEach((id, c) => { if (id === 'coin') result.add(`${r}:${c}`); }));
+    } else if (machineId === 'classic' && outcome.symbol) {
+      grid[0].forEach((id, c) => { if (id === outcome.symbol) result.add(`0:${c}`); });
+    }
+    return result;
+  }
+
+  function renderStage(grid, highlighted = new Set(), spinning = false) {
+    currentGrid = grid.map((row) => [...row]);
+    const machine = machineById.get(selectedMachine);
+    elements.stage.style.setProperty('--cols', machine.columns);
+    elements.stage.style.setProperty('--rows', machine.rows);
+    elements.stage.className = `slot-board board-${selectedMachine}${spinning ? ' is-spinning' : ''}`;
+    elements.stage.replaceChildren();
+    grid.forEach((row, r) => row.forEach((id, c) => {
+      const cell = document.createElement('div');
+      cell.className = `slot-cell${highlighted.has(`${r}:${c}`) ? ' is-winning' : ''}${spinning ? ' is-blurring' : ''}`;
+      cell.dataset.row = String(r);
+      cell.dataset.col = String(c);
+      cell.textContent = iconFor(selectedMachine, id);
+      cell.title = nameFor(selectedMachine, id);
+      elements.stage.append(cell);
+    }));
+    elements.reelFrame.setAttribute('aria-busy', String(spinning));
+  }
+
+  function setResult(message, kind) {
+    elements.result.textContent = message;
+    elements.result.className = `result-message${kind ? ` ${kind}` : ''}`;
+  }
+
+  function updateSpinButtonLabel() {
+    const label = elements.spin.querySelector('span:nth-child(2)');
+    if (label) label.textContent = isSpinning
+      ? `ВРАЩЕНИЕ ${batchCompleted + 1}/${batchRequested}`
+      : `КРУТИТЬ ×${selectedSpinCount}`;
+  }
+
+  function updateBetControls() {
+    elements.betValue.innerHTML = `${formatCredits(selectedBet)} <small>CR</small>`;
+    for (const button of elements.betOptions) {
+      const active = Number(button.dataset.bet) === selectedBet;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+      button.disabled = isSpinning;
+    }
+    for (const button of elements.spinCountOptions) {
+      const active = Number(button.dataset.spinCount) === selectedSpinCount;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+      button.disabled = isSpinning;
+    }
+    updateSpinButtonLabel();
+  }
+
+  function randomPreviewGrid() {
+    const symbols = selectedMachine === 'classic' ? SlotGame.SYMBOLS : SlotMachines.getSymbolList(selectedMachine);
+    const machine = machineById.get(selectedMachine);
+    return Array.from({ length: machine.rows }, () => Array.from({ length: machine.columns }, () => {
+      const index = Math.floor(secureRandom() * symbols.length);
+      return symbols[index].id;
+    }));
+  }
+
+  function buildOutcome() {
+    if (selectedMachine === 'classic') {
+      const classic = SlotGame.spin(state.balance, selectedBet, secureRandom);
+      return { ...classic, grid: [classic.reels] };
+    }
+    return SlotMachines.spinMachine(selectedMachine, selectedBet, secureRandom, state.balance);
+  }
+
+  function outcomeMessage(outcome) {
+    const details = [];
+    if (selectedMachine === 'neon' && outcome.wins.length) details.push(`Линий: ${outcome.wins.length}`);
+    if (selectedMachine === 'crystals' && outcome.cascades) details.push(`Каскадов: ${outcome.cascades}`);
+    if (selectedMachine === 'fruit' && outcome.wins.length) details.push(`Групп фруктов: ${outcome.wins.length}`);
+    if (selectedMachine === 'sevens' && outcome.scatterCount >= 3) details.push(`SCATTER ×${outcome.scatterMultiplier}`);
+    if (selectedMachine === 'wheel' && outcome.bonusTriggered) details.push(`КОЛЕСО ×${outcome.bonusMultiplier}`);
+
+    if (outcome.payout > 0 && outcome.net > 0) return `ВЫИГРЫШ +${formatCredits(outcome.net)} CR · ВЫПЛАТА ${formatCredits(outcome.payout)} CR${details.length ? ` · ${details.join(' · ')}` : ''}`;
+    if (outcome.net === 0) return `НИЧЬЯ · ВОЗВРАТ ${formatCredits(outcome.payout)} CR${details.length ? ` · ${details.join(' · ')}` : ''}`;
+    if (outcome.net < 0 && outcome.payout > 0) return `ПРОИГРЫШ −${formatCredits(Math.abs(outcome.net))} CR · ВЫПЛАТА ${formatCredits(outcome.payout)} CR${details.length ? ` · ${details.join(' · ')}` : ''}`;
+    if (outcome.net < 0) return `ПРОИГРЫШ −${formatCredits(Math.abs(outcome.net))} CR · ВЫПЛАТЫ НЕТ`;
+    return `ВЫПЛАТА ${formatCredits(outcome.payout)} CR${details.length ? ` · ${details.join(' · ')}` : ''}`;
+  }
+
+  function finishSpin(outcome) {
+    if (selectedMachine === 'classic') {
+      state.balance = outcome.balance;
+    } else {
+      state.balance = SlotGame.roundCredits(state.balance - selectedBet + outcome.payout);
+    }
+    state.stats.spins += 1;
+    state.stats.totalBet = SlotGame.roundCredits(state.stats.totalBet + selectedBet);
+    state.stats.totalPayout = SlotGame.roundCredits(state.stats.totalPayout + outcome.payout);
+    if (outcome.payout > 0) state.stats.wins += 1;
+
+    const savedGrid = outcome.grid.map((row) => [...row]);
+    const summary = outcomeMessage(outcome);
+    state.history.unshift({
+      machineId: selectedMachine,
+      grid: savedGrid,
+      bet: selectedBet,
+      payout: outcome.payout,
+      net: outcome.net,
+      time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+      summary
+    });
+    state.history = state.history.slice(0, 20);
+    renderStage(savedGrid, winningCells(selectedMachine, outcome, savedGrid));
+    setResult(summary, outcome.net > 0 ? 'win' : (outcome.payout === 0 ? 'loss' : ''));
+    saveState();
+    render();
+  }
+
+  function completeBatch(message = '') {
+    isSpinning = false;
+    elements.spin.disabled = false;
+    elements.topUp.disabled = false;
+    elements.spin.querySelector('span:nth-child(2)').textContent = `КРУТИТЬ ×${selectedSpinCount}`;
+    renderMachineInfo();
+    updateBetControls();
+
+    if (batchRequested > 1) {
+      const netLabel = `${batchNet > 0 ? '+' : (batchNet < 0 ? '−' : '')}${formatCredits(Math.abs(batchNet))} CR`;
+      const stopReason = message || (batchCompleted < batchRequested ? 'Баланс не позволил завершить серию' : 'Все вращения завершены');
+      const summary = `СЕРИЯ ЗАВЕРШЕНА · ВЫПОЛНЕНО ${batchCompleted} ИЗ ${batchRequested} · ВЫПЛАТ ${batchWins} · ИТОГ ${netLabel} · ${stopReason}`;
+      setResult(summary, batchNet > 0 ? 'win' : (batchNet < 0 ? 'loss' : ''));
+    } else if (batchLastOutcome) {
+      setResult(outcomeMessage(batchLastOutcome), batchLastOutcome.net > 0 ? 'win' : (batchLastOutcome.net < 0 ? 'loss' : ''));
+    }
+    saveState();
+    render();
+    batchRemaining = 0;
+    spinTimer = null;
+  }
+
+  function runSpinStep() {
+    let outcome;
+    try {
+      outcome = buildOutcome();
+    } catch (error) {
+      const message = batchCompleted > 0 ? `Остановлено: ${error.message}` : error.message;
+      completeBatch(message);
+      showToast(message);
+      return;
+    }
+
+    elements.spin.disabled = true;
+    elements.topUp.disabled = true;
+    elements.spin.querySelector('span:nth-child(2)').textContent = `ВРАЩЕНИЕ ${batchCompleted + 1}/${batchRequested}`;
+    setResult(`ВРАЩЕНИЕ ${batchCompleted + 1} ИЗ ${batchRequested} · БАРАБАНЫ ВРАЩАЮТСЯ`, '');
+    renderMachineInfo();
+    renderStage(randomPreviewGrid(), new Set(), true);
+
+    spinInterval = window.setInterval(() => renderStage(randomPreviewGrid(), new Set(), true), SPIN_FRAME_MS);
+    spinTimer = window.setTimeout(() => {
+      window.clearInterval(spinInterval);
+      spinInterval = null;
+      renderStage(outcome.grid, new Set(), false);
+      finishSpin(outcome);
+      batchCompleted += 1;
+      batchRemaining -= 1;
+      batchLastOutcome = outcome;
+      batchNet = SlotGame.roundCredits(batchNet + outcome.net);
+      if (outcome.payout > 0) batchWins += 1;
+
+      if (batchRemaining > 0 && state.balance >= selectedBet) {
+        setResult(`${outcomeMessage(outcome)} · СЛЕДУЮЩЕЕ ВРАЩЕНИЕ ${batchCompleted + 1}/${batchRequested}`, outcome.net > 0 ? 'win' : (outcome.net < 0 ? 'loss' : ''));
+        updateSpinButtonLabel();
+        spinTimer = window.setTimeout(runSpinStep, 280);
+      } else {
+        const stopMessage = batchRemaining > 0 ? 'Недостаточно кредитов для продолжения' : '';
+        completeBatch(stopMessage);
+      }
+    }, SPIN_DURATION_MS);
+  }
+
+  function startSpin() {
+    if (isSpinning) return;
+    let plan;
+    try {
+      plan = SlotBatch.planBatch(state.balance, selectedBet, selectedSpinCount);
+    } catch (error) {
+      setResult(error.message, 'loss');
+      showToast(error.message);
+      return;
+    }
+
+    batchRequested = selectedSpinCount;
+    batchRemaining = plan.affordable;
+    batchCompleted = 0;
+    batchWins = 0;
+    batchNet = 0;
+    batchLastOutcome = null;
+    if (plan.affordable < plan.requested) {
+      showToast(`Баланс позволяет выполнить только ${plan.affordable} из ${plan.requested} вращений.`);
+    }
+
+    isSpinning = true;
+    elements.spin.disabled = true;
+    elements.topUp.disabled = true;
+    renderMachineInfo();
+    updateBetControls();
+    runSpinStep();
+  }
+
+  function selectMachine(machineId) {
+    if (isSpinning || !machineById.has(machineId)) return;
+    selectedMachine = machineId;
+    const previous = state.history.find((item) => item.machineId === machineId);
+    renderMachineInfo();
+    renderStage(previous ? previous.grid : initialGrid(machineId));
+    setResult('Выберите ставку и нажмите «Крутить»', '');
+    saveState();
+  }
+
+  elements.topUp.addEventListener('click', () => {
+    if (isSpinning) return;
+    state.balance = SlotGame.topUp(state.balance);
+    saveState();
+    renderBalance();
+    showToast(`Баланс пополнен на ${formatCredits(SlotGame.TOP_UP_AMOUNT)} кредитов.`);
+  });
+
+  elements.betOptions.forEach((button) => button.addEventListener('click', () => {
+    if (isSpinning) return;
+    selectedBet = Number(button.dataset.bet);
+    saveState();
+    updateBetControls();
+  }));
+
+  elements.spinCountOptions.forEach((button) => button.addEventListener('click', () => {
+    if (isSpinning) return;
+    selectedSpinCount = Number(button.dataset.spinCount);
+    saveState();
+    updateBetControls();
+  }));
+
+  elements.spin.addEventListener('click', startSpin);
+
+  elements.reset.addEventListener('click', () => {
+    if (isSpinning) return;
+    const confirmed = window.confirm('Сбросить баланс, статистику и историю всех автоматов?');
+    if (!confirmed) return;
+    state = freshState(selectedMachine);
+    selectedBet = 20;
+    selectedSpinCount = 1;
+    renderMachineInfo();
+    renderStage(initialGrid(selectedMachine));
+    setResult('Прогресс сброшен. Начальный баланс — 1 000 кредитов.', '');
+    saveState();
+    render();
+    showToast('Прогресс сброшен. Начальный баланс — 1 000 кредитов.');
+  });
+
+  createSelector();
+  renderMachineInfo();
+  const lastMachineResult = state.history.find((item) => item.machineId === selectedMachine);
+  renderStage(lastMachineResult ? lastMachineResult.grid : initialGrid(selectedMachine));
+  render();
+})();
+
+</script>
 </head>
-<body><main><span>LUCKY CLUB</span><p>Загрузка игрового зала…</p></main>
-<script>
-(async()=>{try{
-const b=atob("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");
-const bytes=Uint8Array.from(b,c=>c.charCodeAt(0));
-const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-const html=await new Response(stream).text();
-document.open();document.write(html);document.close();
-}catch(e){document.body.innerHTML="<main><span>LUCKY CLUB</span><p>Не удалось загрузить игру. Обновите браузер.</p></main>";console.error(e);}})();
-</script></body></html>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="LUCKY CLUB — главная">
+        <span class="brand-mark">L</span>
+        <span class="brand-copy"><strong>LUCKY CLUB</strong><small>ARCADE SLOTS</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="mode-pill"><span class="mode-dot"></span> DEMO MODE</span>
+        <div class="balance-card" aria-live="polite">
+          <span class="balance-label">ВАШ БАЛАНС</span>
+          <strong id="balance">1 000</strong>
+          <span class="balance-unit">виртуальных кредитов</span>
+        </div>
+        <button class="top-up-button" id="top-up-button" type="button">
+          <span class="plus-icon">＋</span> Пополнить <span class="top-up-amount">+1 000</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro-row">
+        <div>
+          <p class="eyebrow">ВИРТУАЛЬНОЕ КАЗИНО · БЕЗ ДЕНЕГ</p>
+          <h1>Выбери свой <span>автомат.</span></h1>
+          <p class="intro-text">Пять игровых режимов и классический слот. Один баланс, разные механики.</p>
+        </div>
+        <div class="demo-note"><span class="note-icon">ⓘ</span><span>Кредиты не имеют денежной стоимости и не выводятся</span></div>
+      </section>
+
+      <nav class="machine-selector" id="machine-selector" aria-label="Выбор игрового автомата" role="tablist"></nav>
+
+      <div class="game-layout">
+        <section class="machine-card" aria-label="Игровой автомат">
+          <div class="machine-heading">
+            <div>
+              <span class="machine-kicker" id="machine-kicker">CLASSIC SLOT</span>
+              <h2 id="machine-title">LUCKY SPIN</h2>
+            </div>
+            <span class="rtp-pill" id="machine-badge">VIRTUAL PLAY</span>
+          </div>
+
+          <div class="jackpot-strip" id="machine-banner">
+            <span class="jackpot-star">✦</span>
+            <span>ТРИ СЕМЁРКИ</span>
+            <strong>×100</strong>
+            <span class="jackpot-star">✦</span>
+          </div>
+
+          <p class="machine-description" id="machine-description">Три барабана, одна линия выплат. Совпадение двух или трёх символов приносит выплату.</p>
+
+          <div class="result-message" id="result-message" aria-live="polite">Выберите ставку и нажмите «Крутить»</div>
+
+          <div class="reel-frame" id="reel-frame" aria-live="polite" aria-busy="false">
+            <div class="reel-light reel-light-left"></div>
+            <div class="slot-board" id="machine-stage" aria-label="Игровое поле"></div>
+            <div class="reel-light reel-light-right"></div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="bet-block">
+              <div class="control-label-row"><span class="control-label">ВАША СТАВКА</span><span class="bet-value" id="bet-value">20 <small>CR</small></span></div>
+              <div class="bet-options" role="group" aria-label="Выбор ставки">
+                <button class="bet-option" type="button" data-bet="10">10</button>
+                <button class="bet-option active" type="button" data-bet="20">20</button>
+                <button class="bet-option" type="button" data-bet="50">50</button>
+                <button class="bet-option" type="button" data-bet="100">100</button>
+              </div>
+            </div>
+            <div class="spin-actions">
+              <div class="spin-count-block">
+                <span class="control-label">КОЛИЧЕСТВО ВРАЩЕНИЙ</span>
+                <div class="spin-count-options" role="group" aria-label="Количество вращений">
+                  <button class="spin-count-option active" type="button" data-spin-count="1" aria-pressed="true">1</button>
+                  <button class="spin-count-option" type="button" data-spin-count="2" aria-pressed="false">2</button>
+                  <button class="spin-count-option" type="button" data-spin-count="5" aria-pressed="false">5</button>
+                  <button class="spin-count-option" type="button" data-spin-count="10" aria-pressed="false">10</button>
+                </div>
+              </div>
+              <button class="spin-button" id="spin-button" type="button">
+                <span class="spin-icon">↻</span><span>КРУТИТЬ ×1</span><small>SPIN</small>
+              </button>
+            </div>
+          </div>
+          <div class="machine-footnote" id="machine-footnote"><span>3 БАРАБАНА</span><span>•</span><span>1 ЛИНИЯ ВЫПЛАТЫ</span><span>•</span><span>ВИРТУАЛЬНЫЕ КРЕДИТЫ</span></div>
+        </section>
+
+        <aside class="side-column">
+          <section class="side-card paytable-card">
+            <div class="side-card-heading"><div><span class="section-kicker">ПРАВИЛА И МНОЖИТЕЛИ</span><h3>Таблица выплат</h3></div><span class="heading-icon">♧</span></div>
+            <div class="dynamic-paytable" id="paytable-body"></div>
+            <p class="paytable-note" id="machine-rules">Выплата рассчитывается от размера ставки.</p>
+          </section>
+
+          <section class="side-card stats-card">
+            <div class="side-card-heading"><div><span class="section-kicker">ВАША ИГРА</span><h3>Общая статистика</h3></div><span class="heading-icon">▥</span></div>
+            <div class="stats-grid">
+              <div class="stat-item"><span>Вращений</span><strong id="stat-spins">0</strong></div>
+              <div class="stat-item"><span>Выигрышей</span><strong id="stat-wins">0</strong></div>
+              <div class="stat-item"><span>Поставлено</span><strong id="stat-bet">0</strong></div>
+              <div class="stat-item"><span>Выплачено</span><strong id="stat-payout">0</strong></div>
+            </div>
+            <div class="net-row"><span>Общий результат</span><strong id="stat-net">0 CR</strong></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="history-card">
+        <div class="history-heading"><div><span class="section-kicker">ПОСЛЕДНИЕ РЕЗУЛЬТАТЫ</span><h3>История игры</h3></div><button class="reset-button" id="reset-button" type="button">Сбросить прогресс</button></div>
+        <div class="history-list" id="history-list"><div class="empty-history">Здесь появятся результаты ваших игр</div></div>
+      </section>
+
+      <footer class="footer-note">
+        <span>LUCKY CLUB · ARCADE SLOTS</span>
+        <span>Демонстрационная игра. Только виртуальные кредиты — без депозитов, покупок и вывода средств.</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
