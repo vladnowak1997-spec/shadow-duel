@@ -86,6 +86,10 @@ function initializeCasinoMotion() {
 
   function animatePayoutCounter(element, amount) {
     const target = Math.max(0, Number(amount) || 0);
+    if (reducedMotion) {
+      element.textContent = '+' + formatCredits(target) + ' CR';
+      return;
+    }
     const duration = 880;
     let startedAt = 0;
     function frame(timestamp) {
@@ -188,18 +192,22 @@ function initializeCasinoMotion() {
     const amount = document.createElement('span');
     amount.textContent = '+0 CR';
     const caption = document.createElement('small');
-    caption.textContent = 'ВИРТУАЛЬНАЯ ВЫПЛАТА';
+    caption.textContent = 'ЧИСТЫЙ ПРИРОСТ БАЛАНСА';
 
     banner.append(heading, amount, caption);
     machineCard.append(banner);
-    animatePayoutCounter(amount, record.payout);
+    animatePayoutCounter(amount, record.net);
 
-    window.setTimeout(() => {
-      banner.classList.add('is-leaving');
-      banner.animate([{ opacity: 1, transform: 'translate(-50%,0) scale(1)' }, { opacity: 0, transform: 'translate(-50%,-8px) scale(.97)' }], {
-        duration: 260, easing: 'ease-in', fill: 'forwards'
-      }).onfinish = () => banner.remove();
-    }, tier === 'mega' ? 3100 : (tier === 'big' ? 2600 : 2100));
+    if (reducedMotion) {
+      window.setTimeout(() => banner.remove(), 1500);
+    } else {
+      window.setTimeout(() => {
+        banner.classList.add('is-leaving');
+        banner.animate([{ opacity: 1, transform: 'translate(-50%,0) scale(1)' }, { opacity: 0, transform: 'translate(-50%,-8px) scale(.97)' }], {
+          duration: 260, easing: 'ease-in', fill: 'forwards'
+        }).onfinish = () => banner.remove();
+      }, tier === 'mega' ? 3100 : (tier === 'big' ? 2600 : 2100));
+    }
   }
 
   function playWinEffects(record, machineId) {
