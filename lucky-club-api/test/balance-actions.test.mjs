@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import '../lucky-club/balance-actions-core.js';
+import '../../lucky-club/balance-actions-core.js';
 
 const { resetVirtualBalance } = globalThis.LuckyClubBalanceActions;
 
