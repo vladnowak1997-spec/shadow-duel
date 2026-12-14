@@ -19,8 +19,8 @@
   --purple-bright: #b49bff;
   --gold: #ffd27a;
   --mint: #69e0ba;
-  --mono: 'DM Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
-  --sans: 'Manrope', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'ISOCPEUR', 'Isocpeur', 'Arial Narrow', Arial, sans-serif;
+  --sans: 'ISOCPEUR', 'Isocpeur', 'Arial Narrow', Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -193,7 +193,7 @@ h1 span { color: var(--purple-bright); }
 /* Multi-machine arcade selector and dynamic game boards */
 .machine-selector {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin: 4px 0 18px;
 }
@@ -485,6 +485,93 @@ h1 span { color: #6a53bd; }
   .reset-button { font-size: 10px; }
 }
 
+
+/* Table games and ISOCPEUR typography */
+html, body, body * {
+  font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Narrow', Arial, sans-serif !important;
+}
+button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Narrow', Arial, sans-serif !important; }
+[hidden] { display: none !important; }
+
+.table-game-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.blackjack-table {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+  color: #27314a;
+}
+.blackjack-hand { display: grid; gap: 8px; }
+.hand-heading { display: flex; align-items: center; justify-content: space-between; color: #37415c; font-size: 15px; }
+.hand-heading strong { font-size: 14px; letter-spacing: .08em; }
+.hand-heading span { min-width: 38px; padding: 3px 9px; border-radius: 7px; color: #55429d; background: #e8e4f8; text-align: center; font-size: 15px; font-weight: 800; }
+.playing-cards { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; min-height: 95px; }
+.playing-card {
+  width: 65px; height: 91px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 7px 8px; border: 1px solid #d9dceb; border-radius: 9px; color: #252a42; background: linear-gradient(145deg,#fff,#f2f3fa);
+  box-shadow: 0 4px 10px rgba(35,40,65,.15); font-size: 17px; font-weight: 800;
+}
+.playing-card strong { font-size: 30px; line-height: 1; }
+.playing-card.red-card { color: #bd354a; }
+.card-corner { align-self: flex-start; line-height: 1; font-size: 14px; }
+.bottom-corner { align-self: flex-end; transform: rotate(180deg); }
+.card-back { justify-content: center; border: 2px solid #b6a8de; color: #fff; background: repeating-linear-gradient(45deg,#6755b0,#6755b0 5px,#7869bd 5px,#7869bd 10px); font-size: 18px; letter-spacing: .12em; }
+.blackjack-table-divider { display: flex; align-items: center; gap: 12px; color: #7866b3; font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+.blackjack-table-divider::before, .blackjack-table-divider::after { content: ''; height: 1px; flex: 1; background: #d8d6e8; }
+.table-empty-state { display: grid; justify-items: center; gap: 9px; max-width: 420px; padding: 15px; color: #515a73; text-align: center; }
+.table-empty-state strong { color: #333a57; font-size: 21px; letter-spacing: .12em; }
+.table-empty-state span { font-size: 15px; font-weight: 700; }
+.table-empty-state small { max-width: 390px; color: #69718a; font-size: 13px; line-height: 1.5; }
+.table-empty-icon { font-size: 38px; }
+.table-extra-controls { width: min(760px,100%); margin: 17px auto 0; padding: 15px; border: 1px solid #e0e2ee; border-radius: 13px; background: #fafaff; }
+.table-action-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 11px; color: #414963; font-size: 13px; }
+.table-action-heading strong { color: #4f4092; letter-spacing: .08em; }
+.table-action-heading span { color: #626b82; text-align: right; }
+.table-action-buttons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.table-action-button, .roulette-bet-button { min-height: 43px; padding: 9px 12px; border: 1px solid #d8dced; border-radius: 9px; color: #39415a; background: #fff; font-size: 14px; font-weight: 800; cursor: pointer; }
+.table-action-button.primary { border-color: #6652b3; color: #fff; background: #6b56b9; }
+.table-action-button:hover:not(:disabled), .roulette-bet-button:hover:not(:disabled) { border-color: #8b79ca; background: #f1eefb; color: #493791; }
+.table-action-button.primary:hover:not(:disabled) { color: #fff; background: #57439f; }
+.table-action-button:disabled, .roulette-bet-button:disabled { opacity: .45; cursor: not-allowed; }
+.roulette-outside-bets { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 7px; margin-bottom: 10px; }
+.roulette-bet-button.selected { outline: 2px solid #6652b3; outline-offset: 1px; color: #493791; background: #ece8fa; }
+.roulette-bet-button.red-bet { color: #b42f43; }
+.roulette-bet-button.black-bet { color: #fff; background: #303449; }
+.roulette-number-board { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 4px; }
+.roulette-number { min-width: 0; min-height: 36px; border: 1px solid rgba(255,255,255,.35); border-radius: 5px; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; }
+.roulette-number.red-number { background: #bf4050; }
+.roulette-number.black-number { background: #303447; }
+.roulette-number.green-number, .roulette-number.zero-number { grid-column: span 12; background: #21845f; }
+.roulette-number.selected { outline: 3px solid #d5a744; outline-offset: 1px; box-shadow: 0 0 0 4px rgba(213,167,68,.17); }
+.roulette-number:hover { filter: brightness(1.13); }
+.roulette-result-stage { width: min(430px,100%); min-height: 180px; display: grid; justify-items: center; align-content: center; gap: 10px; padding: 10px; text-align: center; }
+.roulette-stage-kicker { color: #5f5a87; font-size: 13px; font-weight: 900; letter-spacing: .22em; }
+.roulette-result-number { width: 104px; height: 104px; display: grid; place-items: center; border: 5px solid #d6c69d; border-radius: 50%; color: #fff; font-size: 42px; font-weight: 900; box-shadow: 0 5px 18px rgba(32,36,58,.18),inset 0 0 0 4px rgba(255,255,255,.16); }
+.roulette-result-number.red-number { background: #bf4050; }
+.roulette-result-number.black-number { background: #303447; }
+.roulette-result-number.green-number { background: #21845f; }
+.roulette-result-number.neutral-number { color: #4e5570; background: #e7e8f1; }
+.roulette-result-number.spinning { animation: roulettePulse .35s ease-in-out infinite alternate; }
+.roulette-stage-caption { color: #58617b; font-size: 14px; font-weight: 800; }
+@keyframes roulettePulse { from { transform: rotate(-8deg) scale(.97); } to { transform: rotate(8deg) scale(1.03); } }
+
+@media (max-width: 700px) {
+  .table-action-heading { align-items: flex-start; flex-direction: column; }
+  .table-action-heading span { text-align: left; }
+  .table-action-buttons { grid-template-columns: 1fr; }
+  .roulette-outside-bets { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .roulette-number { min-height: 32px; font-size: 12px; }
+  .playing-card { width: 56px; height: 80px; }
+}
+
   </style>
 </head>
 <body>
@@ -546,6 +633,7 @@ h1 span { color: #6a53bd; }
           <div class="reel-frame" id="reel-frame" aria-live="polite" aria-busy="false">
             <div class="reel-light reel-light-left"></div>
             <div class="slot-board" id="machine-stage" aria-label="Игровое поле"></div>
+            <div class="table-game-stage" id="table-game-stage" hidden></div>
             <div class="reel-light reel-light-right"></div>
           </div>
 
@@ -574,6 +662,28 @@ h1 span { color: #6a53bd; }
               </button>
             </div>
           </div>
+          <section class="blackjack-controls table-extra-controls" id="blackjack-controls" hidden aria-label="Управление блэкджеком">
+            <div class="table-action-heading"><strong>ХОД ИГРОКА</strong><span id="blackjack-turn-status">Возьмите карту или остановитесь</span></div>
+            <div class="table-action-buttons">
+              <button type="button" class="table-action-button primary" id="blackjack-hit">Ещё карту</button>
+              <button type="button" class="table-action-button" id="blackjack-stand">Хватит</button>
+              <button type="button" class="table-action-button" id="blackjack-double">Удвоить ставку</button>
+            </div>
+          </section>
+
+          <section class="roulette-controls table-extra-controls" id="roulette-controls" hidden aria-label="Ставки на рулетке">
+            <div class="table-action-heading"><strong>ВЫБОР СТАВКИ</strong><span id="roulette-selection-label">Число 17 · выплата 35:1</span></div>
+            <div class="roulette-outside-bets" role="group" aria-label="Внешние ставки">
+              <button type="button" data-roulette-type="red" class="roulette-bet-button red-bet">Красное</button>
+              <button type="button" data-roulette-type="black" class="roulette-bet-button black-bet">Чёрное</button>
+              <button type="button" data-roulette-type="even" class="roulette-bet-button">Чётное</button>
+              <button type="button" data-roulette-type="odd" class="roulette-bet-button">Нечётное</button>
+              <button type="button" data-roulette-type="low" class="roulette-bet-button">1–18</button>
+              <button type="button" data-roulette-type="high" class="roulette-bet-button">19–36</button>
+            </div>
+            <div class="roulette-number-board" id="roulette-number-board" aria-label="Выбор числа от 0 до 36"></div>
+          </section>
+
           <div class="machine-footnote" id="machine-footnote"><span>3 БАРАБАНА</span><span>•</span><span>1 ЛИНИЯ ВЫПЛАТЫ</span><span>•</span><span>ВИРТУАЛЬНЫЕ КРЕДИТЫ</span></div>
         </section>
 
@@ -887,8 +997,7 @@ h1 span { color: #6a53bd; }
       let count = 1;
       while (count < 5 && grid[line.rows[count]][count] === first) count += 1;
       if (count < 3) continue;
-      const symbol = SYMBOL_MAPS.neon.get(first);
-      const multiplier = symbol.payouts[count - 3];
+      const symbol = SYMBOL_MAPS.neon.get(first);      const multiplier = symbol.payouts[count - 3];
       wins.push({ line: line.id, label: line.label, symbol: first, count, multiplier, cells: line.rows.map((row, col) => [row, col]).slice(0, count), payout: roundCredits(lineBet * multiplier) });
     }
 
@@ -997,6 +1106,7 @@ h1 span { color: #6a53bd; }
     }
     return multiplier;
   }
+
   function evaluateFruit(grid, bet) {
     validateBet(bet);
     validateGrid(grid, 5, 6, FRUIT_SYMBOLS, 'FRUIT PARTY');
@@ -1230,6 +1340,243 @@ h1 span { color: #6a53bd; }
 
   </script>
   <script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.TableGames = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const SUITS = Object.freeze(['♠', '♥', '♦', '♣']);
+  const RANKS = Object.freeze(['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']);
+  const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+  const ROULETTE_BETS = Object.freeze(['number', 'red', 'black', 'even', 'odd', 'low', 'high']);
+
+  function roundCredits(value) {
+    return Math.round((value + Number.EPSILON) * 100) / 100;
+  }
+
+  function validateBet(balance, bet) {
+    if (!Number.isFinite(balance) || balance < 0) throw new RangeError('Баланс должен быть неотрицательным числом.');
+    if (!Number.isFinite(bet) || bet <= 0) throw new RangeError('Ставка должна быть положительным числом.');
+    if (bet > balance) throw new RangeError('Недостаточно кредитов для этой ставки.');
+  }
+
+  function nextRandom(rng) {
+    const value = rng();
+    if (!Number.isFinite(value) || value < 0 || value >= 1) {
+      throw new RangeError('Случайное значение должно быть в диапазоне от 0 до 1, не включая 1.');
+    }
+    return value;
+  }
+
+  function createDeck() {
+    return SUITS.flatMap((suit) => RANKS.map((rank) => ({ rank, suit })));
+  }
+
+  function shuffleDeck(rng = Math.random) {
+    const deck = createDeck();
+    for (let index = deck.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(nextRandom(rng) * (index + 1));
+      [deck[index], deck[swap]] = [deck[swap], deck[index]];
+    }
+    return deck;
+  }
+
+  function getBlackjackHandValue(cards) {
+    if (!Array.isArray(cards) || cards.length === 0) throw new TypeError('В руке должна быть хотя бы одна карта.');
+    let total = 0;
+    let aces = 0;
+    for (const card of cards) {
+      if (!card || !RANKS.includes(card.rank)) throw new TypeError('Некорректная карта.');
+      if (card.rank === 'A') {
+        total += 11;
+        aces += 1;
+      } else if (['K', 'Q', 'J'].includes(card.rank)) {
+        total += 10;
+      } else {
+        total += Number(card.rank);
+      }
+    }
+    while (total > 21 && aces > 0) {
+      total -= 10;
+      aces -= 1;
+    }
+    return { total, soft: aces > 0 };
+  }
+
+  function isBlackjack(cards) {
+    return cards.length === 2 && getBlackjackHandValue(cards).total === 21;
+  }
+
+  function settleBlackjack(playerCards, dealerCards, bet) {
+    if (!Number.isFinite(bet) || bet <= 0) throw new RangeError('Ставка должна быть положительным числом.');
+    const player = getBlackjackHandValue(playerCards);
+    const dealer = getBlackjackHandValue(dealerCards);
+    let outcome;
+    let payout;
+
+    if (player.total > 21) {
+      outcome = 'loss';
+      payout = 0;
+    } else if (isBlackjack(playerCards) && isBlackjack(dealerCards)) {
+      outcome = 'push';
+      payout = bet;
+    } else if (isBlackjack(playerCards)) {
+      outcome = 'blackjack';
+      payout = bet * 2.5;
+    } else if (isBlackjack(dealerCards)) {
+      outcome = 'loss';
+      payout = 0;
+    } else if (dealer.total > 21 || player.total > dealer.total) {
+      outcome = 'win';
+      payout = bet * 2;
+    } else if (player.total === dealer.total) {
+      outcome = 'push';
+      payout = bet;
+    } else {
+      outcome = 'loss';
+      payout = 0;
+    }
+
+    payout = roundCredits(payout);
+    return { outcome, payout, net: roundCredits(payout - bet), playerTotal: player.total, dealerTotal: dealer.total };
+  }
+
+  function dealBlackjack(balance, bet, rng = Math.random) {
+    validateBet(balance, bet);
+    const deck = shuffleDeck(rng);
+    const round = {
+      deck,
+      player: [deck.pop(), deck.pop()],
+      dealer: [deck.pop(), deck.pop()],
+      bet: roundCredits(bet),
+      status: 'player',
+      settlement: null
+    };
+    return { balance: roundCredits(balance - bet), round };
+  }
+
+  function cloneRound(round) {
+    if (!round || !Array.isArray(round.deck) || !Array.isArray(round.player) || !Array.isArray(round.dealer) || !Number.isFinite(round.bet) || round.bet <= 0 || round.status !== 'player') {
+      throw new TypeError('Раздача больше не принимает действия.');
+    }
+    return {
+      deck: round.deck.map((card) => ({ ...card })),
+      player: round.player.map((card) => ({ ...card })),
+      dealer: round.dealer.map((card) => ({ ...card })),
+      bet: round.bet,
+      status: round.status,
+      settlement: null
+    };
+  }
+
+  function finishBlackjackRound(round, rng = Math.random) {
+    const next = cloneRound(round);
+    const playerValue = getBlackjackHandValue(next.player);
+    if (playerValue.total <= 21 && !isBlackjack(next.player) && !isBlackjack(next.dealer)) {
+      while (getBlackjackHandValue(next.dealer).total < 17 && next.deck.length > 0) {
+        next.dealer.push(next.deck.pop());
+      }
+    }
+    next.settlement = settleBlackjack(next.player, next.dealer, next.bet);
+    next.status = 'settled';
+    return next;
+  }
+
+  function hitBlackjack(round) {
+    const next = cloneRound(round);
+    if (next.deck.length === 0) throw new Error('В колоде не осталось карт.');
+    next.player.push(next.deck.pop());
+    if (getBlackjackHandValue(next.player).total > 21) {
+      next.settlement = settleBlackjack(next.player, next.dealer, next.bet);
+      next.status = 'settled';
+    }
+    return next;
+  }
+
+  function standBlackjack(round, rng = Math.random) {
+    return finishBlackjackRound(round, rng);
+  }
+
+  function doubleBlackjack(round, availableBalance, rng = Math.random) {
+    const next = cloneRound(round);
+    if (next.player.length !== 2) throw new Error('Удвоение доступно только на первых двух картах.');
+    if (!Number.isFinite(availableBalance) || availableBalance < next.bet) throw new RangeError('Недостаточно кредитов для удвоения ставки.');
+    if (next.deck.length === 0) throw new Error('В колоде не осталось карт.');
+    next.bet = roundCredits(next.bet * 2);
+    next.player.push(next.deck.pop());
+    const settled = finishBlackjackRound(next, rng);
+    return { balance: roundCredits(availableBalance - next.bet / 2), round: settled };
+  }
+
+  function rouletteColor(number) {
+    if (number === 0) return 'green';
+    return RED_NUMBERS.has(number) ? 'red' : 'black';
+  }
+
+  function validateRouletteSelection(selection) {
+    if (!selection || !ROULETTE_BETS.includes(selection.type)) throw new RangeError('Тип ставки на рулетке не распознан.');
+    if (selection.type === 'number' && (!Number.isInteger(selection.value) || selection.value < 0 || selection.value > 36)) {
+      throw new RangeError('Выберите число от 0 до 36.');
+    }
+  }
+
+  function isRouletteWin(number, selection) {
+    const color = rouletteColor(number);
+    switch (selection.type) {
+      case 'number': return number === selection.value;
+      case 'red': return color === 'red';
+      case 'black': return color === 'black';
+      case 'even': return number !== 0 && number % 2 === 0;
+      case 'odd': return number !== 0 && number % 2 === 1;
+      case 'low': return number >= 1 && number <= 18;
+      case 'high': return number >= 19 && number <= 36;
+      default: return false;
+    }
+  }
+
+  function spinRoulette(balance, bet, selection, rng = Math.random) {
+    validateBet(balance, bet);
+    validateRouletteSelection(selection);
+    const number = Math.floor(nextRandom(rng) * 37);
+    const color = rouletteColor(number);
+    const won = isRouletteWin(number, selection);
+    const multiplier = selection.type === 'number' ? 36 : 2;
+    const payout = won ? roundCredits(bet * multiplier) : 0;
+    return {
+      number,
+      color,
+      won,
+      selection: { ...selection },
+      multiplier: won ? multiplier : 0,
+      payout,
+      net: roundCredits(payout - bet),
+      balance: roundCredits(balance - bet + payout)
+    };
+  }
+
+  return Object.freeze({
+    SUITS,
+    RANKS,
+    RED_NUMBERS: Object.freeze([...RED_NUMBERS]),
+    ROULETTE_BETS,
+    createDeck,
+    getBlackjackHandValue,
+    isBlackjack,
+    settleBlackjack,
+    dealBlackjack,
+    hitBlackjack,
+    standBlackjack,
+    doubleBlackjack,
+    rouletteColor,
+    spinRoulette,
+    validateRouletteSelection
+  });
+});
+
+  </script>
+  <script>
 (() => {
   'use strict';
 
@@ -1243,7 +1590,12 @@ h1 span { color: #6a53bd; }
     columns: 3, rows: 1, icon: '🎰', accent: 'gold'
   };
   const BET_OPTIONS = [10, 20, 50, 100];
-  const machines = [CLASSIC_MACHINE, ...SlotMachines.MACHINES];
+  const TABLE_GAME_MODES = [
+    { id: 'blackjack', title: 'BLACKJACK', name: 'Блэкджек', kicker: '21 · CARD TABLE', description: 'Наберите сумму ближе к 21, чем дилер, не превышая её. Туз считается за 1 или 11; дилер останавливается на 17.', columns: 0, rows: 0, icon: '🃏', accent: 'green' },
+    { id: 'roulette', title: 'EUROPEAN ROULETTE', name: 'Европейская рулетка', kicker: '0–36 · ONE ZERO', description: 'Выберите число, цвет, чётность или диапазон. Европейская рулетка использует одно зеро и 37 секторов.', columns: 0, rows: 0, icon: '🎡', accent: 'red' }
+  ];
+  const TABLE_GAME_IDS = new Set(TABLE_GAME_MODES.map((mode) => mode.id));
+  const machines = [CLASSIC_MACHINE, ...SlotMachines.MACHINES, ...TABLE_GAME_MODES];
   const machineById = new Map(machines.map((machine) => [machine.id, machine]));
   const classicSymbolById = new Map(SlotGame.SYMBOLS.map((symbol) => [symbol.id, symbol]));
 
@@ -1256,6 +1608,17 @@ h1 span { color: #6a53bd; }
     spinCountOptions: [...document.querySelectorAll('.spin-count-option')],
     result: document.getElementById('result-message'),
     stage: document.getElementById('machine-stage'),
+    tableGameStage: document.getElementById('table-game-stage'),
+    blackjackControls: document.getElementById('blackjack-controls'),
+    blackjackHit: document.getElementById('blackjack-hit'),
+    blackjackStand: document.getElementById('blackjack-stand'),
+    blackjackDouble: document.getElementById('blackjack-double'),
+    blackjackTurnStatus: document.getElementById('blackjack-turn-status'),
+    rouletteControls: document.getElementById('roulette-controls'),
+    rouletteNumberBoard: document.getElementById('roulette-number-board'),
+    rouletteSelectionLabel: document.getElementById('roulette-selection-label'),
+    rouletteTypeButtons: [...document.querySelectorAll('[data-roulette-type]')],
+    spinCountBlock: document.querySelector('.spin-count-block'),
     reelFrame: document.getElementById('reel-frame'),
     selector: document.getElementById('machine-selector'),
     machineKicker: document.getElementById('machine-kicker'),
@@ -1283,7 +1646,11 @@ h1 span { color: #6a53bd; }
       selectedBet: 20,
       selectedSpinCount: 1,
       stats: { spins: 0, wins: 0, totalBet: 0, totalPayout: 0 },
-      history: []
+      history: [],
+      activeBlackjack: null,
+      lastBlackjack: null,
+      rouletteSelection: { type: 'number', value: 17 },
+      lastRoulette: null
     };
   }
 
@@ -1293,6 +1660,8 @@ h1 span { color: #6a53bd; }
     const grid = Array.isArray(item.grid) ? item.grid : (Array.isArray(item.reels) ? [item.reels] : null);
     if (!grid || !grid.length || grid.some((row) => !Array.isArray(row) || !row.length || row.some((id) => typeof id !== 'string'))) return null;
     if (machineId === 'classic' && (grid.length !== 1 || grid[0].length !== 3 || grid[0].some((id) => !classicSymbolById.has(id)))) return null;
+    if (machineId === 'blackjack' && grid[0][0] !== 'blackjack') return null;
+    if (machineId === 'roulette' && !/^roulette-(?:[0-9]|[12][0-9]|3[0-6])$/.test(grid[0][0])) return null;
     return {
       machineId,
       grid: grid.map((row) => [...row]),
@@ -1302,6 +1671,26 @@ h1 span { color: #6a53bd; }
       time: item.time,
       summary: typeof item.summary === 'string' ? item.summary : ''
     };
+  }
+
+  function isValidRouletteSelection(value) {
+    return Boolean(value && typeof value === 'object' && ['number', 'red', 'black', 'even', 'odd', 'low', 'high'].includes(value.type)
+      && (value.type !== 'number' || Number.isInteger(value.value) && value.value >= 0 && value.value <= 36));
+  }
+
+  function isValidBlackjackRound(value) {
+    return Boolean(value && value.status === 'player' && Array.isArray(value.deck) && Array.isArray(value.player) && value.player.length >= 2
+      && Array.isArray(value.dealer) && value.dealer.length === 2 && Number.isFinite(value.bet) && value.bet > 0);
+  }
+
+  function isValidFinishedBlackjackRound(value) {
+    return Boolean(value && value.status === 'settled' && Array.isArray(value.player) && value.player.length >= 2
+      && Array.isArray(value.dealer) && value.dealer.length >= 2 && value.settlement && Number.isFinite(value.bet));
+  }
+
+  function isValidRouletteResult(value) {
+    return Boolean(value && Number.isInteger(value.number) && value.number >= 0 && value.number <= 36
+      && ['red', 'black', 'green'].includes(value.color) && Number.isFinite(value.bet) && Number.isFinite(value.payout));
   }
 
   function readStoredState() {
@@ -1324,7 +1713,11 @@ h1 span { color: #6a53bd; }
           totalBet: Number.isFinite(stats.totalBet) && stats.totalBet >= 0 ? stats.totalBet : 0,
           totalPayout: Number.isFinite(stats.totalPayout) && stats.totalPayout >= 0 ? stats.totalPayout : 0
         },
-        history: Array.isArray(saved.history) ? saved.history.map(normalizeHistoryItem).filter(Boolean).slice(0, 20) : []
+        history: Array.isArray(saved.history) ? saved.history.map(normalizeHistoryItem).filter(Boolean).slice(0, 20) : [],
+        activeBlackjack: isValidBlackjackRound(saved.activeBlackjack) ? saved.activeBlackjack : null,
+        lastBlackjack: isValidFinishedBlackjackRound(saved.lastBlackjack) ? saved.lastBlackjack : null,
+        rouletteSelection: isValidRouletteSelection(saved.rouletteSelection) ? saved.rouletteSelection : { type: 'number', value: 17 },
+        lastRoulette: isValidRouletteResult(saved.lastRoulette) ? saved.lastRoulette : null
       };
     } catch {
       return freshState();
@@ -1380,11 +1773,15 @@ h1 span { color: #6a53bd; }
 
   function iconFor(machineId, symbolId) {
     if (machineId === 'classic') return classicSymbolById.get(symbolId)?.icon || '❔';
+    if (machineId === 'blackjack') return '🃏';
+    if (machineId === 'roulette') return symbolId.replace('roulette-', '');
     return SlotMachines.getSymbolList(machineId).find((symbol) => symbol.id === symbolId)?.icon || '❔';
   }
 
   function nameFor(machineId, symbolId) {
     if (machineId === 'classic') return classicSymbolById.get(symbolId)?.name || symbolId;
+    if (machineId === 'blackjack') return 'Блэкджек';
+    if (machineId === 'roulette') return `Число ${symbolId.replace('roulette-', '')}`;
     return SlotMachines.getSymbolList(machineId).find((symbol) => symbol.id === symbolId)?.name || symbolId;
   }
 
@@ -1416,7 +1813,9 @@ h1 span { color: #6a53bd; }
       crystals: ['◆', 'КАСКАДЫ КРИСТАЛЛОВ', 'ДО ×100', '◆'],
       fruit: ['✦', 'СОБЕРИ БОЛЬШЕ ФРУКТОВ', 'ДО ×100', '✦'],
       sevens: ['7️⃣', 'SCATTER: ТРИ СЕМЁРКИ', 'ДО ×300', '7️⃣'],
-      wheel: ['✦', 'БОНУСНОЕ КОЛЕСО', 'ДО ×340', '✦']
+      wheel: ['✦', 'БОНУСНОЕ КОЛЕСО', 'ДО ×340', '✦'],
+      blackjack: ['♠', 'BLACKJACK', '21', '♠'],
+      roulette: ['●', 'ЕВРОПЕЙСКАЯ РУЛЕТКА', '0–36', '●']
     };
     const labels = banners[machineId];
     elements.machineBanner.replaceChildren();
@@ -1430,9 +1829,23 @@ h1 span { color: #6a53bd; }
 
   function createPaytable(machineId) {
     elements.paytable.replaceChildren();
-    const entries = machineId === 'classic'
+    const tableEntries = {
+      blackjack: [
+        { icon: '🃏', name: 'Обычная победа', values: ['2:1 с возвратом ставки'] },
+        { icon: 'A♠', name: 'Blackjack', values: ['3:2 с возвратом ставки'] },
+        { icon: '↔', name: 'Ничья', values: ['1:1 · возврат ставки'] },
+        { icon: '✕', name: 'Проигрыш', values: ['0'] }
+      ],
+      roulette: [
+        { icon: '17', name: 'Одно число', values: ['35:1 · итоговая выплата 36×'] },
+        { icon: '🔴', name: 'Цвет / чётность', values: ['1:1 · итоговая выплата 2×'] },
+        { icon: '½', name: 'Диапазон 1–18 / 19–36', values: ['1:1 · итоговая выплата 2×'] },
+        { icon: '0', name: 'Зеро', values: ['Зелёный · выигрывает только ставка на 0'] }
+      ]
+    };
+    const entries = TABLE_GAME_IDS.has(machineId) ? tableEntries[machineId] : (machineId === 'classic'
       ? SlotGame.SYMBOLS.map((symbol) => ({ icon: symbol.icon, name: symbol.name, values: [`Пара ×${symbol.pairMultiplier}`, `Тройка ×${symbol.tripleMultiplier}`] }))
-      : SlotMachines.getPaytable(machineId);
+      : SlotMachines.getPaytable(machineId));
 
     for (const item of entries) {
       const row = document.createElement('div');
@@ -1453,7 +1866,9 @@ h1 span { color: #6a53bd; }
       crystals: 'Группа должна включать минимум 5 кристаллов, соединённых по вертикали или горизонтали. База за размер группы: 5 — ×0,84; 6 — ×1,08; 7 — ×1,44; 8 — ×1,92; 9 — ×2,52; 10 — ×3,36; 11 — ×4,32; 12 — ×5,4; 13 — ×6,6; 14 — ×8,04; 15 — ×9,6; 16 — ×11,4; 17 — ×13,2; 18 — ×15; 19 — ×16,8; 20 — ×18; 21+ — до ×25. База умножается на коэффициент кристалла из таблицы. До 8 каскадов, максимум выплаты — ×100 ставки.',
       fruit: 'Символы считаются по всему полю 6×5, соседство не важно. Для каждого фрукта действует собственный порог и множитель. Выплаты за разные виды фруктов суммируются; максимум — ×100 ставки за вращение.',
       sevens: 'Wild заменяет символ для центральной линии. Scatter: 3 семёрки — ×2, 4 — ×5, 5 — ×20, 6 — ×50, 7 — ×100, 8 — ×150, 9 — ×250. Линейная и Scatter-выплата складываются; максимум за вращение — ×300 ставки.',
-      wheel: 'Три монеты в любом месте поля запускают колесо. Вероятности: ×6 — 45%, ×12 — 30%, ×24 — 15%, ×60 — 8%, ×300 — 2%. Бонус складывается с выигрышами по линиям; максимальная выплата ограничена ×340 ставки.'
+      wheel: 'Три монеты в любом месте поля запускают колесо. Вероятности: ×6 — 45%, ×12 — 30%, ×24 — 15%, ×60 — 8%, ×300 — 2%. Бонус складывается с выигрышами по линиям; максимальная выплата ограничена ×340 ставки.',
+      blackjack: 'Стандартная раздача без разделения пар и страховки. Цель — обойти дилера, не превышая 21. Дилер берёт карты до 17 и останавливается на 17. Blackjack на первых двух картах оплачивается 3:2; обычная победа — 1:1; при равенстве ставка возвращается. Удвоение доступно только после первых двух карт.',
+      roulette: 'Европейское колесо содержит числа 0–36. Ставка на одно число оплачивается 35:1 (36× вместе с возвратом ставки); красное/чёрное, чётное/нечётное и диапазоны 1–18/19–36 — 1:1 (2× вместе со ставкой). Ноль зелёный и проигрывает все внешние ставки.'
     };
     elements.machineRules.textContent = notes[machineId];
   }
@@ -1462,8 +1877,17 @@ h1 span { color: #6a53bd; }
     const machine = machineById.get(selectedMachine);
     elements.machineKicker.textContent = machine.kicker;
     elements.machineTitle.textContent = machine.title;
-    const rtpInfo = selectedMachine === 'classic' ? { value: SlotGame.getTheoreticalRtp(), approximate: false } : SlotMachines.getRtpInfo(selectedMachine);
-    elements.machineBadge.textContent = rtpInfo ? `RTP ${rtpInfo.approximate ? '≈' : ''}${rtpInfo.value.toFixed(2).replace('.', ',')}%` : 'VIRTUAL PLAY';
+    const rtpInfo = selectedMachine === 'classic' ? { value: SlotGame.getTheoreticalRtp(), approximate: false } : (TABLE_GAME_IDS.has(selectedMachine) ? null : SlotMachines.getRtpInfo(selectedMachine));
+    elements.machineBadge.textContent = rtpInfo ? `RTP ${rtpInfo.approximate ? '≈' : ''}${rtpInfo.value.toFixed(2).replace('.', ',')}%` : (selectedMachine === 'blackjack' ? 'ДИЛЕР НА 17' : (selectedMachine === 'roulette' ? 'ОДНО ZERO' : 'VIRTUAL PLAY'));
+    const isBlackjackMode = selectedMachine === 'blackjack';
+    const isRouletteMode = selectedMachine === 'roulette';
+    const isTableMode = isBlackjackMode || isRouletteMode;
+    elements.stage.hidden = isTableMode;
+    elements.tableGameStage.hidden = !isTableMode;
+    elements.blackjackControls.hidden = !isBlackjackMode;
+    elements.rouletteControls.hidden = !isRouletteMode;
+    elements.spinCountBlock.hidden = isTableMode;
+    elements.spin.querySelector('small').textContent = isBlackjackMode ? 'DEAL' : (isRouletteMode ? 'SPIN' : 'SPIN');
     elements.machineDescription.textContent = machine.description;
     createMachineBanner(selectedMachine);
     createPaytable(selectedMachine);
@@ -1474,7 +1898,9 @@ h1 span { color: #6a53bd; }
       crystals: ['25 ЯЧЕЕК', 'ГРУППЫ 5+', 'ДО 8 КАСКАДОВ'],
       fruit: ['30 ЯЧЕЕК', 'ПОДСЧЁТ СИМВОЛОВ', 'БЕЗ ЛИНИЙ'],
       sevens: ['9 ЯЧЕЕК', 'WILD + SCATTER', 'ЦЕНТРАЛЬНАЯ ЛИНИЯ'],
-      wheel: ['9 ЯЧЕЕК', '3 ЛИНИИ', 'БОНУСНОЕ КОЛЕСО']
+      wheel: ['9 ЯЧЕЕК', '3 ЛИНИИ', 'БОНУСНОЕ КОЛЕСО'],
+      blackjack: ['52 КАРТЫ', '21 ОЧКО', 'BLACKJACK 3:2'],
+      roulette: ['37 СЕКТОРОВ', 'ОДНО ZERO', 'СТАВКИ 1:1 И 35:1']
     };
     elements.machineFootnote.replaceChildren();
     footnotes[selectedMachine].forEach((label, index) => {
@@ -1493,6 +1919,279 @@ h1 span { color: #6a53bd; }
       button.setAttribute('aria-selected', String(active));
       button.disabled = isSpinning;
     }
+    renderSelectedTableGame();
+  }
+
+  function makeHandTitle(label, value, hidden = false) {
+    const heading = document.createElement('div');
+    heading.className = 'hand-heading';
+    const name = document.createElement('strong');
+    name.textContent = label;
+    const total = document.createElement('span');
+    total.textContent = hidden ? '?' : String(value);
+    heading.append(name, total);
+    return heading;
+  }
+
+  function renderCard(card, faceDown = false) {
+    const node = document.createElement('div');
+    if (faceDown) {
+      node.className = 'playing-card card-back';
+      node.textContent = 'LC';
+      node.setAttribute('aria-label', 'Закрытая карта дилера');
+      return node;
+    }
+    const red = ['♥', '♦'].includes(card.suit);
+    node.className = `playing-card${red ? ' red-card' : ''}`;
+    const top = document.createElement('span');
+    top.className = 'card-corner';
+    top.textContent = `${card.rank}${card.suit}`;
+    const center = document.createElement('strong');
+    center.textContent = card.suit;
+    const bottom = document.createElement('span');
+    bottom.className = 'card-corner bottom-corner';
+    bottom.textContent = `${card.rank}${card.suit}`;
+    node.append(top, center, bottom);
+    return node;
+  }
+
+  function renderHand(container, label, cards, hideSecond = false) {
+    const value = TableGames.getBlackjackHandValue(cards).total;
+    container.replaceChildren();
+    container.append(makeHandTitle(label, value, hideSecond));
+    const row = document.createElement('div');
+    row.className = 'playing-cards';
+    cards.forEach((card, index) => row.append(renderCard(card, hideSecond && index === 1)));
+    container.append(row);
+  }
+
+  function renderBlackjack() {
+    elements.tableGameStage.replaceChildren();
+    const round = state.activeBlackjack || state.lastBlackjack;
+    if (!round) {
+      const empty = document.createElement('div');
+      empty.className = 'table-empty-state';
+      empty.innerHTML = '<div class="table-empty-icon">🃏</div><strong>BLACKJACK</strong><span>Выберите ставку и нажмите «Раздать карты»</span><small>Две карты игроку и две дилеру. Цель — набрать 21 очко или приблизиться к нему.</small>';
+      elements.tableGameStage.append(empty);
+      elements.blackjackTurnStatus.textContent = 'Готовы к новой раздаче';
+      elements.blackjackHit.disabled = true;
+      elements.blackjackStand.disabled = true;
+      elements.blackjackDouble.disabled = true;
+      return;
+    }
+
+    const dealer = document.createElement('section');
+    dealer.className = 'blackjack-hand dealer-hand';
+    const hideDealer = Boolean(state.activeBlackjack);
+    const dealerTotal = hideDealer ? TableGames.getBlackjackHandValue([round.dealer[0]]).total : TableGames.getBlackjackHandValue(round.dealer).total;
+    renderHand(dealer, 'ДИЛЕР', round.dealer, hideDealer);
+    if (hideDealer) dealer.querySelector('.hand-heading span').textContent = `${dealerTotal} + ?`;
+
+    const divider = document.createElement('div');
+    divider.className = 'blackjack-table-divider';
+    divider.innerHTML = '<span>BLACKJACK · 21</span>';
+
+    const player = document.createElement('section');
+    player.className = 'blackjack-hand player-hand';
+    renderHand(player, 'ВАШИ КАРТЫ', round.player, false);
+    elements.tableGameStage.append(dealer, divider, player);
+
+    const active = Boolean(state.activeBlackjack);    const playerTotal = TableGames.getBlackjackHandValue(round.player).total;
+    elements.blackjackTurnStatus.textContent = active
+      ? `Ваш ход · ${playerTotal} очков · ставка ${formatCredits(round.bet)} CR`
+      : `${round.settlement?.outcome === 'blackjack' ? 'BLACKJACK' : 'Раздача завершена'} · ${playerTotal} против ${TableGames.getBlackjackHandValue(round.dealer).total}`;
+    elements.blackjackHit.disabled = !active;
+    elements.blackjackStand.disabled = !active;
+    elements.blackjackDouble.disabled = !active || round.player.length !== 2 || state.balance < round.bet;
+  }
+
+  function rouletteBetTitle(selection) {
+    const labels = { red: 'Красное', black: 'Чёрное', even: 'Чётное', odd: 'Нечётное', low: '1–18', high: '19–36' };
+    return selection.type === 'number' ? `Число ${selection.value} · выплата 35:1` : `${labels[selection.type]} · выплата 1:1`;
+  }
+
+  function renderRouletteBoard() {
+    const selection = state.rouletteSelection;
+    elements.rouletteSelectionLabel.textContent = rouletteBetTitle(selection);
+    elements.rouletteTypeButtons.forEach((button) => {
+      const active = button.dataset.rouletteType === selection.type;
+      button.classList.toggle('selected', active);
+    });
+    elements.rouletteNumberBoard.replaceChildren();
+    const zero = document.createElement('button');
+    zero.type = 'button';
+    zero.className = `roulette-number zero-number${selection.type === 'number' && selection.value === 0 ? ' selected' : ''}`;
+    zero.dataset.rouletteNumber = '0';
+    zero.textContent = '0';
+    zero.addEventListener('click', () => selectRouletteBet({ type: 'number', value: 0 }));
+    elements.rouletteNumberBoard.append(zero);
+
+    const rows = [
+      Array.from({ length: 12 }, (_, index) => 3 + index * 3),
+      Array.from({ length: 12 }, (_, index) => 2 + index * 3),
+      Array.from({ length: 12 }, (_, index) => 1 + index * 3)
+    ];
+    rows.forEach((row) => row.forEach((number) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const color = TableGames.rouletteColor(number);
+      button.className = `roulette-number ${color}-number${selection.type === 'number' && selection.value === number ? ' selected' : ''}`;
+      button.dataset.rouletteNumber = String(number);
+      button.textContent = String(number);
+      button.addEventListener('click', () => selectRouletteBet({ type: 'number', value: number }));
+      elements.rouletteNumberBoard.append(button);
+    }));
+  }
+
+  function renderRouletteStage(result = state.lastRoulette) {
+    elements.tableGameStage.replaceChildren();
+    const wheel = document.createElement('div');
+    wheel.className = 'roulette-result-stage';
+    const title = document.createElement('span');
+    title.className = 'roulette-stage-kicker';
+    title.textContent = 'EUROPEAN ROULETTE';
+    const number = document.createElement('strong');
+    number.className = `roulette-result-number ${result ? `${result.color}-number` : 'neutral-number'}${isSpinning ? ' spinning' : ''}`;
+    number.textContent = result ? String(result.number) : '0';
+    const caption = document.createElement('span');
+    caption.className = 'roulette-stage-caption';
+    caption.textContent = result
+      ? `${result.number === 0 ? 'ЗЕЛЁНОЕ ZERO' : result.color === 'red' ? 'КРАСНОЕ' : 'ЧЁРНОЕ'} · ${result.won ? `ВЫПЛАТА ${formatCredits(result.payout)} CR` : 'ВЫПЛАТЫ НЕТ'}`
+      : 'Выберите ставку на поле ниже';
+    wheel.append(title, number, caption);
+    elements.tableGameStage.append(wheel);
+  }
+
+  function renderSelectedTableGame() {
+    if (selectedMachine === 'blackjack') renderBlackjack();
+    else if (selectedMachine === 'roulette') {
+      renderRouletteBoard();
+      renderRouletteStage();
+    }
+  }
+
+  function selectRouletteBet(selection) {
+    if (isSpinning) return;
+    try {
+      TableGames.validateRouletteSelection(selection);
+      state.rouletteSelection = { ...selection };
+      renderRouletteBoard();
+      saveState();
+    } catch (error) {
+      showToast(error.message);
+    }
+  }
+
+  function settleBlackjackRound(round) {
+    const settlement = round.settlement;
+    if (!settlement) return;
+    state.balance = SlotGame.roundCredits(state.balance + settlement.payout);
+    state.stats.spins += 1;
+    state.stats.totalBet = SlotGame.roundCredits(state.stats.totalBet + round.bet);
+    state.stats.totalPayout = SlotGame.roundCredits(state.stats.totalPayout + settlement.payout);
+    if (settlement.net > 0) state.stats.wins += 1;
+    state.lastBlackjack = round;
+    state.activeBlackjack = null;
+    const labels = { blackjack: 'BLACKJACK', win: 'ВЫИГРЫШ', push: 'НИЧЬЯ · СТАВКА ВОЗВРАЩЕНА', loss: 'ПРОИГРЫШ' };
+    const prefix = labels[settlement.outcome] || 'РЕЗУЛЬТАТ';
+    const summary = `${prefix} · ${settlement.playerTotal} ПРОТИВ ${settlement.dealerTotal} · ${settlement.net > 0 ? '+' : (settlement.net < 0 ? '−' : '')}${formatCredits(Math.abs(settlement.net))} CR · ВЫПЛАТА ${formatCredits(settlement.payout)} CR`;
+    state.history.unshift({
+      machineId: 'blackjack', grid: [['blackjack']], bet: round.bet, payout: settlement.payout, net: settlement.net,
+      time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }), summary
+    });
+    state.history = state.history.slice(0, 20);
+    setResult(summary, settlement.net > 0 ? 'win' : (settlement.net < 0 ? 'loss' : ''));
+    saveState();
+    render();
+    renderBlackjack();
+  }
+
+  function startBlackjackRound() {
+    if (state.activeBlackjack) return;
+    try {
+      const dealt = TableGames.dealBlackjack(state.balance, selectedBet, secureRandom);
+      state.balance = dealt.balance;
+      state.activeBlackjack = dealt.round;
+      state.lastBlackjack = null;
+      if (TableGames.isBlackjack(dealt.round.player) || TableGames.isBlackjack(dealt.round.dealer)) {
+        settleBlackjackRound(TableGames.standBlackjack(dealt.round, secureRandom));
+      } else {
+        setResult('РАЗДАЧА · ВАШ ХОД', '');
+        saveState();
+        render();
+        renderBlackjack();
+      }
+    } catch (error) {
+      setResult(error.message, 'loss');
+      showToast(error.message);
+    }
+  }
+
+  function blackjackHit() {
+    if (!state.activeBlackjack) return;
+    try {
+      const round = TableGames.hitBlackjack(state.activeBlackjack);
+      if (round.settlement) settleBlackjackRound(round);
+      else {
+        state.activeBlackjack = round;
+        saveState();
+        renderBlackjack();
+      }
+    } catch (error) { showToast(error.message); }
+  }
+
+  function blackjackStand() {
+    if (!state.activeBlackjack) return;
+    try { settleBlackjackRound(TableGames.standBlackjack(state.activeBlackjack, secureRandom)); }
+    catch (error) { showToast(error.message); }
+  }
+
+  function blackjackDouble() {
+    if (!state.activeBlackjack) return;
+    try {
+      const result = TableGames.doubleBlackjack(state.activeBlackjack, state.balance, secureRandom);
+      state.balance = result.balance;
+      settleBlackjackRound(result.round);
+    } catch (error) { showToast(error.message); }
+  }
+
+  function rouletteSpin() {
+    if (isSpinning) return;
+    let outcome;
+    try { outcome = TableGames.spinRoulette(state.balance, selectedBet, state.rouletteSelection, secureRandom); }
+    catch (error) {
+      setResult(error.message, 'loss');
+      showToast(error.message);
+      return;
+    }
+    isSpinning = true;
+    elements.topUp.disabled = true;
+    updateBetControls();
+    elements.rouletteNumberBoard.querySelectorAll('button').forEach((button) => { button.disabled = true; });
+    setResult('РУЛЕТКА ВРАЩАЕТСЯ…', '');
+    renderRouletteStage(null);
+    spinTimer = window.setTimeout(() => {
+      isSpinning = false;
+      elements.topUp.disabled = false;
+      state.balance = outcome.balance;
+      state.lastRoulette = { ...outcome, bet: selectedBet };
+      state.stats.spins += 1;
+      state.stats.totalBet = SlotGame.roundCredits(state.stats.totalBet + selectedBet);
+      state.stats.totalPayout = SlotGame.roundCredits(state.stats.totalPayout + outcome.payout);
+      if (outcome.net > 0) state.stats.wins += 1;
+      const selectionTitle = rouletteBetTitle(outcome.selection);
+      const resultLabel = outcome.won ? `ВЫИГРЫШ +${formatCredits(outcome.net)} CR` : `ПРОИГРЫШ −${formatCredits(Math.abs(outcome.net))} CR`;
+      const summary = `${resultLabel} · ${outcome.number} ${outcome.color === 'red' ? 'КРАСНОЕ' : (outcome.color === 'black' ? 'ЧЁРНОЕ' : 'ZERO')} · ${selectionTitle} · ВЫПЛАТА ${formatCredits(outcome.payout)} CR`;
+      state.history.unshift({
+        machineId: 'roulette', grid: [[`roulette-${outcome.number}`]], bet: selectedBet, payout: outcome.payout, net: outcome.net,
+        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }), summary
+      });
+      state.history = state.history.slice(0, 20);
+      setResult(summary, outcome.net > 0 ? 'win' : 'loss');
+      saveState();
+      render();
+      renderMachineInfo();
+    }, SPIN_DURATION_MS);
   }
 
   function renderBalance() {
@@ -1529,7 +2228,7 @@ h1 span { color: #6a53bd; }
       const reels = document.createElement('div');
       reels.className = 'history-reels';
       const flattened = item.grid.flat();
-      const preview = item.machineId === 'classic' ? flattened : flattened.slice(0, 5);
+      const preview = ['classic', 'blackjack', 'roulette'].includes(item.machineId) ? flattened : flattened.slice(0, 5);
       for (const id of preview) {
         const symbol = document.createElement('span');
         symbol.textContent = iconFor(item.machineId, id);
@@ -1605,9 +2304,12 @@ h1 span { color: #6a53bd; }
 
   function updateSpinButtonLabel() {
     const label = elements.spin.querySelector('span:nth-child(2)');
-    if (label) label.textContent = isSpinning
-      ? `ВРАЩЕНИЕ ${batchCompleted + 1}/${batchRequested}`
-      : `КРУТИТЬ ×${selectedSpinCount}`;
+    if (!label) return;
+    if (isSpinning) label.textContent = selectedMachine === 'roulette' ? 'РУЛЕТКА ВРАЩАЕТСЯ' : `ВРАЩЕНИЕ ${batchCompleted + 1}/${batchRequested}`;
+    else if (selectedMachine === 'blackjack') label.textContent = state.activeBlackjack ? 'РАЗДАЧА ИДЁТ' : 'РАЗДАТЬ КАРТЫ';
+    else if (selectedMachine === 'roulette') label.textContent = 'КРУТИТЬ РУЛЕТКУ';
+    else label.textContent = `КРУТИТЬ ×${selectedSpinCount}`;
+    elements.spin.disabled = isSpinning || (selectedMachine === 'blackjack' && Boolean(state.activeBlackjack));
   }
 
   function updateBetControls() {
@@ -1616,7 +2318,7 @@ h1 span { color: #6a53bd; }
       const active = Number(button.dataset.bet) === selectedBet;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
-      button.disabled = isSpinning;
+      button.disabled = isSpinning || (selectedMachine === 'blackjack' && Boolean(state.activeBlackjack));
     }
     for (const button of elements.spinCountOptions) {
       const active = Number(button.dataset.spinCount) === selectedSpinCount;
@@ -1753,6 +2455,14 @@ h1 span { color: #6a53bd; }
 
   function startSpin() {
     if (isSpinning) return;
+    if (selectedMachine === 'blackjack') {
+      startBlackjackRound();
+      return;
+    }
+    if (selectedMachine === 'roulette') {
+      rouletteSpin();
+      return;
+    }
     let plan;
     try {
       plan = SlotBatch.planBatch(state.balance, selectedBet, selectedSpinCount);
@@ -1785,9 +2495,21 @@ h1 span { color: #6a53bd; }
     selectedMachine = machineId;
     const previous = state.history.find((item) => item.machineId === machineId);
     renderMachineInfo();
-    renderStage(previous ? previous.grid : initialGrid(machineId));
-    setResult('Выберите ставку и нажмите «Крутить»', '');
+    if (TABLE_GAME_IDS.has(machineId)) {
+      if (machineId === 'blackjack') {
+        if (state.activeBlackjack) setResult('РАЗДАЧА ПРОДОЛЖАЕТСЯ · ВЫБЕРИТЕ ДЕЙСТВИЕ', '');
+        else if (state.lastBlackjack) setResult(state.lastBlackjack.settlement ? `ПОСЛЕДНЯЯ РАЗДАЧА · ${state.lastBlackjack.settlement.outcome.toUpperCase()}` : 'Выберите ставку и нажмите «Раздать карты»', '');
+        else setResult('Выберите ставку и нажмите «Раздать карты»', '');
+      } else {
+        setResult('Выберите тип ставки или число и нажмите «Крутить рулетку»', '');
+      }
+      renderSelectedTableGame();
+    } else {
+      renderStage(previous ? previous.grid : initialGrid(machineId));
+      setResult('Выберите ставку и нажмите «Крутить»', '');
+    }
     saveState();
+    updateBetControls();
   }
 
   elements.topUp.addEventListener('click', () => {
@@ -1813,6 +2535,12 @@ h1 span { color: #6a53bd; }
   }));
 
   elements.spin.addEventListener('click', startSpin);
+  elements.blackjackHit.addEventListener('click', blackjackHit);
+  elements.blackjackStand.addEventListener('click', blackjackStand);
+  elements.blackjackDouble.addEventListener('click', blackjackDouble);
+  elements.rouletteTypeButtons.forEach((button) => button.addEventListener('click', () => {
+    selectRouletteBet({ type: button.dataset.rouletteType });
+  }));
 
   elements.reset.addEventListener('click', () => {
     if (isSpinning) return;
@@ -1822,7 +2550,8 @@ h1 span { color: #6a53bd; }
     selectedBet = 20;
     selectedSpinCount = 1;
     renderMachineInfo();
-    renderStage(initialGrid(selectedMachine));
+    if (TABLE_GAME_IDS.has(selectedMachine)) renderSelectedTableGame();
+    else renderStage(initialGrid(selectedMachine));
     setResult('Прогресс сброшен. Начальный баланс — 1 000 кредитов.', '');
     saveState();
     render();
@@ -1832,7 +2561,8 @@ h1 span { color: #6a53bd; }
   createSelector();
   renderMachineInfo();
   const lastMachineResult = state.history.find((item) => item.machineId === selectedMachine);
-  renderStage(lastMachineResult ? lastMachineResult.grid : initialGrid(selectedMachine));
+  if (TABLE_GAME_IDS.has(selectedMachine)) renderSelectedTableGame();
+  else renderStage(lastMachineResult ? lastMachineResult.grid : initialGrid(selectedMachine));
   render();
 })();
 
