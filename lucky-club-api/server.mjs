@@ -5,6 +5,7 @@ import {
   INITIAL_BALANCE, TOP_UP_AMOUNT, SESSION_TTL_MS, normalizeUsername, validatePassword,
   hashIp, hashPassword, verifyPassword, hashSessionToken, sanitizeGameState, makePublicUser
 } from './auth-core.mjs';
+import { safeCompareSecret, summarizeUser, normalizePagination } from './admin-core.mjs';
 
 const Pool = pg.Pool;
 const app = express();
@@ -27,7 +28,7 @@ app.use((req, res, next) => {
     res.setHeader('Vary', 'Origin');
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Admin-Key');
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
@@ -271,6 +272,46 @@ app.post('/api/game/state', requireAuth, async (req, res) => {
   } catch (error) {
     console.error('game state save error:', error.message);
     sendError(res, 500, 'SAVE_FAILED', 'Не удалось сохранить игровой прогресс.');
+  }
+});
+
+function requireAdmin(req, res, next) {
+  const expected = process.env.ADMIN_API_KEY;
+  if (typeof expected !== 'string' || expected.length < 32) {
+    return sendError(res, 503, 'ADMIN_NOT_CONFIGURED', 'Административный доступ ещё не настроен.');
+  }
+  const candidate = req.get('x-admin-key') || '';
+  if (!safeCompareSecret(candidate, expected)) {
+    return sendError(res, 401, 'ADMIN_UNAUTHORIZED', 'Неверный ключ администратора.');
+  }
+  next();
+}
+
+app.get('/api/admin/users', requireAdmin, async (req, res) => {
+  if (!checkDependencies(res)) return;
+  const { limit, offset } = normalizePagination(req.query.limit, req.query.offset);
+  try {
+    const [usersResult, countResult] = await Promise.all([
+      pool.query(
+        'SELECT id, username, balance, registered_at, last_login_at, game_state ' +
+        'FROM users ORDER BY registered_at DESC, id DESC LIMIT $1 OFFSET $2',
+        [limit, offset]
+      ),
+      pool.query('SELECT COUNT(*)::int AS total FROM users')
+    ]);
+    const total = Number(countResult.rows[0]?.total || 0);
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      users: usersResult.rows.map(summarizeUser),
+      pagination: {
+        limit, offset, total,
+        hasPrevious: offset > 0,
+        hasNext: offset + usersResult.rows.length < total
+      }
+    });
+  } catch (error) {
+    console.error('admin users list error:', error.message);
+    sendError(res, 500, 'ADMIN_USERS_FAILED', 'Не удалось загрузить список пользователей.');
   }
 });
 
