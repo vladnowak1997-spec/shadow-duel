@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0fa">
+  <title>LUCKY CLUB — панель пользователей</title>
+  <style>
+    :root{font-family:ISOCPEUR,"ISOCP EUR",Arial,sans-serif;color:#27243c;background:#f2f0fa;font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:linear-gradient(140deg,#f7f6fc,#eeebf8 60%,#f4f2fb)}
+    .page{width:min(1480px,calc(100% - 36px));margin:0 auto;padding:28px 0 52px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+    .brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:white;background:linear-gradient(145deg,#7759d7,#a58cff);font-size:23px;font-weight:800}
+    .brand strong{display:block;font-size:17px;letter-spacing:.08em}.brand small{display:block;margin-top:3px;color:#8b879f;font-size:10px;letter-spacing:.18em}
+    .back{color:#7258c7;text-decoration:none;font-weight:700;font-size:14px}
+    .heading{margin:0 0 7px;font-size:clamp(28px,4vw,38px);line-height:1.12}
+    .description{margin:0 0 24px;color:#77738c;font-size:14px;line-height:1.5}
+    .panel{padding:22px;border:1px solid #e1dced;border-radius:20px;background:rgba(255,255,255,.85);box-shadow:0 14px 40px rgba(54,42,97,.06)}
+    .login-panel{max-width:580px}
+    .login-label{display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:#5b5674}
+    .login-row{display:flex;gap:10px}
+    input{width:100%;min-width:0;padding:13px 14px;border:1px solid #d9d4e7;border-radius:11px;outline:none;background:#fff;color:#28243e;font:16px ISOCPEUR,Arial,sans-serif}
+    input:focus{border-color:#9478e4;box-shadow:0 0 0 3px rgba(148,120,228,.14)}
+    button{border:0;border-radius:11px;padding:12px 17px;color:#fff;background:linear-gradient(135deg,#7659d6,#9a7df0);font:800 14px ISOCPEUR,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    .error{min-height:20px;margin:10px 0 0;color:#be444f;font-size:13px}
+    .hint{margin:12px 0 0;color:#8d899f;font-size:11px;line-height:1.5}
+    .dashboard[hidden]{display:none!important}
+    .dashboard{margin-top:22px}
+    .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+    .metric{padding:17px 18px;border:1px solid #e5e0ef;border-radius:15px;background:#fff}
+    .metric span{display:block;color:#858098;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+    .metric strong{display:block;margin-top:7px;color:#322b4c;font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}
+    .table-panel{padding:0;overflow:hidden}
+    .table-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-bottom:1px solid #eeeaf4}
+    .table-head h2{margin:0;font-size:18px}
+    .table-meta{color:#88839c;font-size:12px}
+    .table-scroll{overflow:auto}
+    table{width:100%;min-width:1060px;border-collapse:collapse}
+    th,td{padding:13px 15px;border-bottom:1px solid #f0edf5;text-align:left;white-space:nowrap;font-size:12px}
+    th{color:#77728c;background:#faf9fd;font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+    td{color:#3d3854;font-variant-numeric:tabular-nums}
+    td:first-child{font-weight:800;color:#302b48}
+    .negative{color:#bd4c5b}.positive{color:#26936a}
+    .empty{padding:28px;text-align:center;color:#89849d;font-size:13px}
+    .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px}
+    .pager span{color:#89849d;font-size:12px}
+    .pager-actions{display:flex;gap:8px}
+    .pager button{padding:9px 13px;font-size:12px}
+    @media(max-width:700px){.page{width:calc(100% - 22px);padding-top:18px}.summary{grid-template-columns:1fr}.login-row{flex-direction:column}.panel{padding:16px}.table-head{align-items:flex-start;flex-direction:column}.top{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="./">
+        <span class="brand-mark">L</span>
+        <span><strong>LUCKY CLUB</strong><small>ADMINISTRATION</small></span>
+      </a>
+      <a class="back" href="./">← Вернуться в игру</a>
+    </header>
+
+    <h1 class="heading">Пользователи и статистика</h1>
+    <p class="description">Закрытая панель. Доступ к списку аккаунтов защищён отдельным ключом администратора.</p>
+
+    <section class="panel login-panel">
+      <label class="login-label" for="admin-key">Ключ администратора</label>
+      <div class="login-row">
+        <input id="admin-key" type="password" autocomplete="off" spellcheck="false" placeholder="Введите ADMIN_API_KEY">
+        <button id="load-button" type="button">Открыть статистику</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <p class="hint">Ключ хранится только в памяти этой открытой страницы и не записывается в localStorage или cookies. Чтобы получить ключ, откройте Render → lucky-club-api → Environment → ADMIN_API_KEY.</p>
+    </section>
+
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="summary">
+        <article class="metric"><span>Всего аккаунтов</span><strong id="total-users">—</strong></article>
+        <article class="metric"><span>Баланс на странице</span><strong id="page-balance">—</strong></article>
+        <article class="metric"><span>Игр на странице</span><strong id="page-spins">—</strong></article>
+      </div>
+
+      <section class="panel table-panel">
+        <div class="table-head">
+          <h2>Зарегистрированные игроки</h2>
+          <span id="range" class="table-meta"></span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Игрок</th>
+                <th>Баланс, CR</th>
+                <th>Игр</th>
+                <th>Побед</th>
+                <th>Ставки, CR</th>
+                <th>Выплаты, CR</th>
+                <th>Итог, CR</th>
+                <th>Регистрация</th>
+                <th>Последний вход</th>
+              </tr>
+            </thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+        <div id="empty" class="empty" hidden>Пользователей пока нет.</div>
+        <div class="pager">
+          <span id="page-label">Страница 1</span>
+          <div class="pager-actions">
+            <button id="prev" type="button" disabled>Назад</button>
+            <button id="next" type="button" disabled>Вперёд</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const API = 'https://lucky-club-api.onrender.com';
+      const PAGE_SIZE = 50;
+      let adminKey = '';
+      let offset = 0;
+      let total = 0;
+      const el = {
+        key: document.getElementById('admin-key'),
+        load: document.getElementById('load-button'),
+        error: document.getElementById('error'),
+        dashboard: document.getElementById('dashboard'),
+        total: document.getElementById('total-users'),
+        balance: document.getElementById('page-balance'),
+        spins: document.getElementById('page-spins'),
+        range: document.getElementById('range'),
+        body: document.getElementById('users-body'),
+        empty: document.getElementById('empty'),
+        page: document.getElementById('page-label'),
+        prev: document.getElementById('prev'),
+        next: document.getElementById('next')
+      };
+      const number = (value) => Number(value || 0).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+      const date = (value) => value ? new Date(value).toLocaleString('ru-RU') : '—';
+
+      function cell(row, value, className) {
+        const td = row.insertCell();
+        td.textContent = value;
+        if (className) td.className = className;
+        return td;
+      }
+
+      async function loadUsers() {
+        el.load.disabled = true;
+        el.error.textContent = '';
+        try {
+          const response = await fetch(API + '/api/admin/users?limit=' + PAGE_SIZE + '&offset=' + offset, {
+            method: 'GET',
+            headers: { 'X-Admin-Key': adminKey },
+            cache: 'no-store'
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data?.error?.message || 'Не удалось загрузить статистику.');
+          total = Number(data.pagination?.total || 0);
+          const users = Array.isArray(data.users) ? data.users : [];
+          el.body.replaceChildren();
+          let pageBalance = 0;
+          let pageSpins = 0;
+          for (const user of users) {
+            const tr = document.createElement('tr');
+            const net = Number(user.net || 0);
+            pageBalance += Number(user.balance || 0);
+            pageSpins += Number(user.spins || 0);
+            cell(tr, user.username || '—');
+            cell(tr, number(user.balance));
+            cell(tr, number(user.spins));
+            cell(tr, number(user.wins));
+            cell(tr, number(user.totalBet));
+            cell(tr, number(user.totalPayout));
+            cell(tr, (net > 0 ? '+' : '') + number(net), net > 0 ? 'positive' : (net < 0 ? 'negative' : ''));
+            cell(tr, date(user.registeredAt));
+            cell(tr, date(user.lastLoginAt));
+            el.body.append(tr);
+          }
+          el.dashboard.hidden = false;
+          el.total.textContent = number(total);
+          el.balance.textContent = number(pageBalance);
+          el.spins.textContent = number(pageSpins);
+          const from = total ? offset + 1 : 0;
+          const to = Math.min(offset + users.length, total);
+          el.range.textContent = 'Показаны ' + from + '–' + to + ' из ' + number(total);
+          el.page.textContent = 'Страница ' + (Math.floor(offset / PAGE_SIZE) + 1);
+          el.prev.disabled = offset <= 0;
+          el.next.disabled = offset + users.length >= total;
+          el.empty.hidden = users.length !== 0;
+        } catch (error) {
+          el.error.textContent = error.message;
+          if (error.message.includes('ключ')) {
+            adminKey = '';
+            el.dashboard.hidden = true;
+          }
+        } finally {
+          el.load.disabled = false;
+        }
+      }
+
+      el.load.addEventListener('click', () => {
+        if (!adminKey) adminKey = el.key.value.trim();
+        if (!adminKey) {
+          el.error.textContent = 'Введите ключ администратора.';
+          return;
+        }
+        offset = 0;
+        loadUsers();
+      });
+      el.key.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') el.load.click();
+      });
+      el.prev.addEventListener('click', () => {
+        offset = Math.max(0, offset - PAGE_SIZE);
+        loadUsers();
+      });
+      el.next.addEventListener('click', () => {
+        offset += PAGE_SIZE;
+        loadUsers();
+      });
+    })();
+  </script>
+</body>
+</html>
