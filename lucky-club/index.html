@@ -552,16 +552,25 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
 .roulette-number.green-number, .roulette-number.zero-number { grid-column: span 12; background: #21845f; }
 .roulette-number.selected { outline: 3px solid #d5a744; outline-offset: 1px; box-shadow: 0 0 0 4px rgba(213,167,68,.17); }
 .roulette-number:hover { filter: brightness(1.13); }
-.roulette-result-stage { width: min(430px,100%); min-height: 180px; display: grid; justify-items: center; align-content: center; gap: 10px; padding: 10px; text-align: center; }
+.roulette-result-stage { width: min(540px,100%); min-height: 345px; display: grid; justify-items: center; align-content: center; gap: 9px; padding: 8px; text-align: center; }
 .roulette-stage-kicker { color: #5f5a87; font-size: 13px; font-weight: 900; letter-spacing: .22em; }
-.roulette-result-number { width: 104px; height: 104px; display: grid; place-items: center; border: 5px solid #d6c69d; border-radius: 50%; color: #fff; font-size: 42px; font-weight: 900; box-shadow: 0 5px 18px rgba(32,36,58,.18),inset 0 0 0 4px rgba(255,255,255,.16); }
-.roulette-result-number.red-number { background: #bf4050; }
-.roulette-result-number.black-number { background: #303447; }
-.roulette-result-number.green-number { background: #21845f; }
-.roulette-result-number.neutral-number { color: #4e5570; background: #e7e8f1; }
-.roulette-result-number.spinning { animation: roulettePulse .35s ease-in-out infinite alternate; }
-.roulette-stage-caption { color: #58617b; font-size: 14px; font-weight: 800; }
-@keyframes roulettePulse { from { transform: rotate(-8deg) scale(.97); } to { transform: rotate(8deg) scale(1.03); } }
+.roulette-wheel-wrap { position: relative; width: min(288px,76vw); aspect-ratio: 1; margin: 8px auto 4px; filter: drop-shadow(0 10px 16px rgba(25,29,47,.2)); }
+.roulette-wheel-pointer { position: absolute; z-index: 8; top: -5px; left: 50%; width: 0; height: 0; transform: translateX(-50%); border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 25px solid #f7d98b; filter: drop-shadow(0 2px 2px rgba(0,0,0,.42)); }
+.roulette-wheel-rotor { position: absolute; inset: 0; overflow: hidden; border: 10px solid #986d35; border-radius: 50%; background: #173d31; box-shadow: inset 0 0 0 3px #e0c17b, inset 0 0 20px rgba(0,0,0,.55), 0 0 0 3px #d9bd7d; transform: rotate(0deg); }
+.roulette-wheel-sectors { position: absolute; inset: 8px; border: 2px solid #e2c889; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.16); }
+.roulette-pocket-number { position: absolute; z-index: 2; top: 50%; left: 50%; width: 22px; height: 17px; display: grid; place-items: center; margin: -8px 0 0 -11px; color: #fff5d8; font: 800 10px/1 ISOCPEUR,sans-serif; text-shadow: 0 1px 2px rgba(0,0,0,.75); }
+.roulette-wheel-center { position: absolute; z-index: 4; top: 50%; left: 50%; width: 35%; aspect-ratio: 1; display: grid; place-items: center; transform: translate(-50%,-50%); border: 6px solid #c79c53; border-radius: 50%; color: #fff2cc; background: radial-gradient(circle at 35% 30%,#2c7857,#10402f 70%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.4); }
+.roulette-wheel-center strong { font-size: clamp(27px,7vw,42px); line-height: 1; }
+.roulette-wheel-center small { margin-top: -8px; color: #e5d3a5; font-size: 8px; letter-spacing: .16em; }
+.roulette-ball-orbit { position: absolute; z-index: 6; inset: 12px; border-radius: 50%; pointer-events: none; }
+.roulette-ball { position: absolute; top: 1px; left: 50%; width: 12px; height: 12px; transform: translateX(-50%); border: 1px solid #dedede; border-radius: 50%; background: radial-gradient(circle at 32% 28%,#fff,#d9dce2 68%,#82868e); box-shadow: 0 1px 5px rgba(0,0,0,.8); }
+.roulette-stage-caption { min-height: 19px; color: #58617b; font-size: 14px; font-weight: 800; }
+.roulette-wheel-wrap.is-spinning .roulette-wheel-rotor { transition: transform 4.1s cubic-bezier(.12,.82,.16,1); will-change: transform; }
+.roulette-wheel-wrap.is-spinning .roulette-ball-orbit { transition: transform 4.1s cubic-bezier(.18,.72,.2,1); will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .roulette-wheel-wrap.is-spinning .roulette-wheel-rotor,
+  .roulette-wheel-wrap.is-spinning .roulette-ball-orbit { transition-duration: .01ms; }
+}
 
 @media (max-width: 700px) {
   .table-action-heading { align-items: flex-start; flex-direction: column; }
@@ -588,7 +597,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
       </a>
       <div class="topbar-right">
         <span class="mode-pill"><span class="mode-dot"></span> DEMO MODE</span>
-        <a class="admin-link" href="./admin.html">Панель пользователей</a>
+        <a class="admin-link" href="./players.html">Игроки</a>
         <div class="balance-card" aria-live="polite">
           <span class="balance-label">ВАШ БАЛАНС</span>
           <strong id="balance">1 000</strong>
@@ -1579,6 +1588,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
 });
 
   </script>
+  <script src="./roulette-wheel-core.js"></script>
   <script>
 (() => {
   'use strict';
@@ -1586,6 +1596,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
   const STORAGE_KEY = 'lucky-club-demo-v2';
   const LEGACY_STORAGE_KEY = 'lucky-club-demo-v1';
   const SPIN_DURATION_MS = 1050;
+  const ROULETTE_SPIN_DURATION_MS = 4400;
   const SPIN_FRAME_MS = 80;
   const CLASSIC_MACHINE = {
     id: 'classic', title: 'LUCKY SPIN', name: 'Классический слот', kicker: 'CLASSIC SLOT',
@@ -2049,23 +2060,89 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     }));
   }
 
-  function renderRouletteStage(result = state.lastRoulette) {
+  function renderRouletteStage(result = state.lastRoulette, spinningTo = null) {
     elements.tableGameStage.replaceChildren();
-    const wheel = document.createElement('div');
-    wheel.className = 'roulette-result-stage';
+    const stage = document.createElement('div');
+    stage.className = 'roulette-result-stage';
+
     const title = document.createElement('span');
     title.className = 'roulette-stage-kicker';
     title.textContent = 'EUROPEAN ROULETTE';
-    const number = document.createElement('strong');
-    number.className = `roulette-result-number ${result ? `${result.color}-number` : 'neutral-number'}${isSpinning ? ' spinning' : ''}`;
-    number.textContent = result ? String(result.number) : '0';
+
+    const wheelWrap = document.createElement('div');
+    wheelWrap.className = `roulette-wheel-wrap${isSpinning && spinningTo !== null ? ' is-spinning' : ''}`;
+    wheelWrap.setAttribute('role', 'img');
+    wheelWrap.setAttribute('aria-label', 'Европейское колесо рулетки с 37 секторами');
+
+    const pointer = document.createElement('span');
+    pointer.className = 'roulette-wheel-pointer';
+    pointer.setAttribute('aria-hidden', 'true');
+
+    const rotor = document.createElement('div');
+    rotor.className = 'roulette-wheel-rotor';
+
+    const sectors = document.createElement('div');
+    sectors.className = 'roulette-wheel-sectors';
+    const wheelCore = window.LuckyClubRouletteWheelCore;
+    const order = wheelCore.EUROPEAN_WHEEL_ORDER;
+    const sectorAngle = 360 / order.length;
+    const stops = order.map((value, index) => {
+      const color = TableGames.rouletteColor(value) === 'green' ? '#19825c' : (TableGames.rouletteColor(value) === 'red' ? '#bd3548' : '#252b3d');
+      return `${color} ${index * sectorAngle}deg ${(index + 1) * sectorAngle}deg`;
+    });
+    sectors.style.background = `conic-gradient(from ${-sectorAngle / 2}deg, ${stops.join(',')})`;
+    rotor.append(sectors);
+
+    const diameter = Math.min(288, Math.max(190, Math.min(window.innerWidth * 0.76, 288)));
+    const pocketRadius = Math.round(diameter * 0.365);
+    order.forEach((value, index) => {
+      const label = document.createElement('span');
+      label.className = 'roulette-pocket-number';
+      label.textContent = String(value);
+      const angle = index * sectorAngle;
+      label.style.transform = `rotate(${angle}deg) translateY(-${pocketRadius}px) rotate(-${angle}deg)`;
+      rotor.append(label);
+    });
+
+    const settledNumber = result ? result.number : spinningTo;
+    const center = document.createElement('div');
+    center.className = 'roulette-wheel-center';
+    const centerNumber = document.createElement('strong');
+    centerNumber.textContent = settledNumber === null || settledNumber === undefined ? 'LC' : String(settledNumber);
+    const centerLabel = document.createElement('small');
+    centerLabel.textContent = 'LUCKY CLUB';
+    center.append(centerNumber, centerLabel);
+    rotor.append(center);
+
+    const ballOrbit = document.createElement('div');
+    ballOrbit.className = 'roulette-ball-orbit';
+    const ball = document.createElement('span');
+    ball.className = 'roulette-ball';
+    ballOrbit.append(ball);
+
+    wheelWrap.append(pointer, rotor, ballOrbit);
     const caption = document.createElement('span');
     caption.className = 'roulette-stage-caption';
     caption.textContent = result
       ? `${result.number === 0 ? 'ЗЕЛЁНОЕ ZERO' : result.color === 'red' ? 'КРАСНОЕ' : 'ЧЁРНОЕ'} · ${result.won ? `ВЫПЛАТА ${formatCredits(result.payout)} CR` : 'ВЫПЛАТЫ НЕТ'}`
-      : 'Выберите ставку на поле ниже';
-    wheel.append(title, number, caption);
-    elements.tableGameStage.append(wheel);
+      : (spinningTo !== null ? 'ШАРИК ВРАЩАЕТСЯ ПО КОЛЕСУ…' : 'Выберите ставку на поле ниже');
+
+    stage.append(title, wheelWrap, caption);
+    elements.tableGameStage.append(stage);
+
+    if (settledNumber !== null && settledNumber !== undefined) {
+      const turns = isSpinning && spinningTo !== null ? 7 : 7;
+      const stopAngle = wheelCore.getRouletteWheelStopAngle(settledNumber, turns);
+      if (isSpinning && spinningTo !== null) {
+        window.requestAnimationFrame(() => {
+          rotor.style.transform = `rotate(${stopAngle}deg)`;
+          ballOrbit.style.transform = 'rotate(-2160deg)';
+        });
+      } else {
+        rotor.style.transition = 'none';
+        rotor.style.transform = `rotate(${stopAngle}deg)`;
+      }
+    }
   }
 
   function renderSelectedTableGame() {
@@ -2178,7 +2255,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     updateBetControls();
     elements.rouletteNumberBoard.querySelectorAll('button').forEach((button) => { button.disabled = true; });
     setResult('РУЛЕТКА ВРАЩАЕТСЯ…', '');
-    renderRouletteStage(null);
+    renderRouletteStage(null, outcome.number);
     spinTimer = window.setTimeout(() => {
       isSpinning = false;
       elements.topUp.disabled = false;
@@ -2203,7 +2280,7 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
       window.dispatchEvent(new CustomEvent('lucky-club-turn-complete', {
         detail: { ...state, machineId: selectedMachine, selectedBet, selectedSpinCount }
       }));
-    }, SPIN_DURATION_MS);
+    }, ROULETTE_SPIN_DURATION_MS);
   }
 
   function renderBalance() {
