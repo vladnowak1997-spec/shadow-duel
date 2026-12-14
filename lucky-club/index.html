@@ -2104,11 +2104,11 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
       rotor.append(label);
     });
 
-    const settledNumber = result ? result.number : spinningTo;
+    const targetNumber = result ? result.number : spinningTo;
     const center = document.createElement('div');
     center.className = 'roulette-wheel-center';
     const centerNumber = document.createElement('strong');
-    centerNumber.textContent = settledNumber === null || settledNumber === undefined ? 'LC' : String(settledNumber);
+    centerNumber.textContent = result ? String(result.number) : (spinningTo !== null ? '…' : 'LC');
     const centerLabel = document.createElement('small');
     centerLabel.textContent = 'LUCKY CLUB';
     center.append(centerNumber, centerLabel);
@@ -2130,9 +2130,8 @@ button, input, select, textarea { font-family: 'ISOCPEUR', 'Isocpeur', 'Arial Na
     stage.append(title, wheelWrap, caption);
     elements.tableGameStage.append(stage);
 
-    if (settledNumber !== null && settledNumber !== undefined) {
-      const turns = isSpinning && spinningTo !== null ? 7 : 7;
-      const stopAngle = wheelCore.getRouletteWheelStopAngle(settledNumber, turns);
+    if (targetNumber !== null && targetNumber !== undefined) {
+      const stopAngle = wheelCore.getRouletteWheelStopAngle(targetNumber, 7);
       if (isSpinning && spinningTo !== null) {
         window.requestAnimationFrame(() => {
           rotor.style.transform = `rotate(${stopAngle}deg)`;
