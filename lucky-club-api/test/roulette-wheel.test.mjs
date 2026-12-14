@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { EUROPEAN_WHEEL_ORDER, getRouletteWheelStopAngle } from '../roulette-wheel-core.js';
+
+test('European wheel order contains all numbers 0 through 36 exactly once', () => {
+  assert.equal(EUROPEAN_WHEEL_ORDER.length, 37);
+  assert.deepEqual([...EUROPEAN_WHEEL_ORDER].sort((a, b) => a - b), Array.from({ length: 37 }, (_, index) => index));
+});
+
+test('European wheel follows the standard single-zero pocket order', () => {
+  assert.deepEqual(EUROPEAN_WHEEL_ORDER, [
+    0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10,
+    5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26
+  ]);
+});
+
+test('wheel target angle makes the selected pocket stop under the top pointer', () => {
+  const sector = 360 / 37;
+  assert.equal(getRouletteWheelStopAngle(0), 7 * 360);
+  assert.ok(Math.abs(getRouletteWheelStopAngle(32) - (7 * 360 - sector)) < 1e-9);
+  assert.ok(Math.abs(getRouletteWheelStopAngle(26) - (7 * 360 - 36 * sector)) < 1e-9);
+});
+
+test('wheel target calculation rejects invalid outcomes and turn counts', () => {
+  assert.throws(() => getRouletteWheelStopAngle(-1), RangeError);
+  assert.throws(() => getRouletteWheelStopAngle(37), RangeError);
+  assert.throws(() => getRouletteWheelStopAngle(12, 0), RangeError);
+});
