@@ -31,7 +31,7 @@ function initializeCasinoMotion() {
     '.slot-board .slot-cell.is-winning{border-color:rgba(255,218,139,.96);box-shadow:inset 0 0 0 2px rgba(255,214,125,.4),0 0 23px rgba(255,203,100,.3)}',
     '.result-message.win.motion-result-burst{animation:casinoResultBurst .62s cubic-bezier(.2,.75,.25,1) both;text-shadow:0 0 14px rgba(255,211,123,.3)}',
     '.balance-card.motion-credit-pulse{animation:casinoBalancePulse .85s ease-out}',
-    '.balance-card.motion-credit-pulse strong{color:#ffe2a3;text-shadow:0 0 15px rgba(255,208,119,.55)}',
+    '.balance-card.motion-credit-pulse strong{color:#111111!important;text-shadow:0 0 8px rgba(17,17,17,.12)}',
     '.spin-button{overflow:hidden}',
     '.spin-button::after{content:"";position:absolute;top:-40%;left:-80%;width:42%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);transform:skewX(-18deg);pointer-events:none}',
     '.spin-button:hover:not(:disabled)::after{animation:casinoButtonShine .62s ease-out}',
@@ -219,6 +219,7 @@ function initializeCasinoMotion() {
       balance.parentElement.classList.remove('motion-credit-pulse');
       void balance.parentElement.offsetWidth;
       balance.parentElement.classList.add('motion-credit-pulse');
+      window.setTimeout(() => balance.parentElement.classList.remove('motion-credit-pulse'), 900);
     }
     const coinCount = getWinCoinCount(tier);
     animateCoins(source, coinCount);
