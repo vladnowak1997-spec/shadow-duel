@@ -12,12 +12,29 @@
       throw new RangeError('Wheel turns must be an integer from 1 to 25.');
     }
     const index = EUROPEAN_WHEEL_ORDER.indexOf(number);
-    const sectorAngle = 360 / EUROPEAN_WHEEL_ORDER.length;
-    return turns * 360 - index * sectorAngle;
+    return turns * 360 - index * (360 / EUROPEAN_WHEEL_ORDER.length);
+  }
+
+  function getRouletteSpinPlan(number, turns = 6, durationMs = 4600) {
+    if (!Number.isInteger(turns) || turns < 1 || turns > 25) {
+      throw new RangeError('Wheel turns must be an integer from 1 to 25.');
+    }
+    if (!Number.isInteger(durationMs) || durationMs < 100 || durationMs > 12000) {
+      throw new RangeError('Animation duration must be an integer from 100 to 12000 milliseconds.');
+    }
+    return Object.freeze({
+      number,
+      durationMs,
+      wheelStartAngle: 0,
+      wheelEndAngle: getRouletteWheelStopAngle(number, turns),
+      ballStartAngle: 0,
+      ballEndAngle: -turns * 360
+    });
   }
 
   root.LuckyClubRouletteWheelCore = Object.freeze({
     EUROPEAN_WHEEL_ORDER,
-    getRouletteWheelStopAngle
+    getRouletteWheelStopAngle,
+    getRouletteSpinPlan
   });
 })(typeof window !== 'undefined' ? window : globalThis);
