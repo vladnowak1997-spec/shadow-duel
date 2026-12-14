@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: lucky-club-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    repo: https://github.com/vladnowak1997-spec/shadow-duel
+    branch: lucky-club-public
+    autoDeployTrigger: commit
+    buildCommand: npm install --prefix lucky-club-api --omit=dev
+    startCommand: npm --prefix lucky-club-api start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lucky-club-users
+          property: connectionString
+      - key: IP_HASH_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        value: https://lucky-club-demo.onrender.com
+
+databases:
+  - name: lucky-club-users
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "18"
+    databaseName: lucky_club_users
+    user: lucky_club_users_user
