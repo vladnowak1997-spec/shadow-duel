@@ -5,7 +5,7 @@ import {
   INITIAL_BALANCE, TOP_UP_AMOUNT, SESSION_TTL_MS, normalizeUsername, validatePassword,
   hashIp, hashPassword, verifyPassword, hashSessionToken, sanitizeGameState, makePublicUser
 } from './auth-core.mjs';
-import { safeCompareSecret, summarizeUser, normalizePagination } from './admin-core.mjs';
+import { safeCompareSecret, summarizeUser, summarizePublicUser, normalizePagination } from './admin-core.mjs';
 
 const Pool = pg.Pool;
 const app = express();
@@ -272,6 +272,34 @@ app.post('/api/game/state', requireAuth, async (req, res) => {
   } catch (error) {
     console.error('game state save error:', error.message);
     sendError(res, 500, 'SAVE_FAILED', 'Не удалось сохранить игровой прогресс.');
+  }
+});
+
+app.get('/api/players', async (req, res) => {
+  if (!checkDependencies(res)) return;
+  const { limit, offset } = normalizePagination(req.query.limit, req.query.offset);
+  try {
+    const [playersResult, countResult] = await Promise.all([
+      pool.query(
+        'SELECT username, balance, game_state FROM users ' +
+        'ORDER BY balance DESC, registered_at ASC, username_key ASC LIMIT $1 OFFSET $2',
+        [limit, offset]
+      ),
+      pool.query('SELECT COUNT(*)::int AS total FROM users')
+    ]);
+    const total = Number(countResult.rows[0]?.total || 0);
+    res.setHeader('Cache-Control', 'public, max-age=15, stale-while-revalidate=30');
+    res.json({
+      players: playersResult.rows.map(summarizePublicUser),
+      pagination: {
+        limit, offset, total,
+        hasPrevious: offset > 0,
+        hasNext: offset + playersResult.rows.length < total
+      }
+    });
+  } catch (error) {
+    console.error('public players list error:', error.message);
+    sendError(res, 500, 'PLAYERS_LIST_FAILED', 'Не удалось загрузить список игроков.');
   }
 });
 
