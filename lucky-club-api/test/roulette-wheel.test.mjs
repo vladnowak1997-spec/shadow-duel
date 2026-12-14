@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { EUROPEAN_WHEEL_ORDER, getRouletteWheelStopAngle } from '../roulette-wheel-core.js';
+import '../lucky-club/roulette-wheel-core.js';
+
+const { EUROPEAN_WHEEL_ORDER, getRouletteWheelStopAngle } = globalThis.LuckyClubRouletteWheelCore;
 
 test('European wheel order contains all numbers 0 through 36 exactly once', () => {
   assert.equal(EUROPEAN_WHEEL_ORDER.length, 37);
