@@ -19,8 +19,11 @@ test('European wheel follows the standard single-zero pocket order', () => {
 test('wheel target angle makes the selected pocket stop under the top pointer', () => {
   const sector = 360 / 37;
   assert.equal(getRouletteWheelStopAngle(0), 7 * 360);
-  assert.ok(Math.abs(getRouletteWheelStopAngle(32) - (7 * 360 - sector)) < 1e-9);
-  assert.ok(Math.abs(getRouletteWheelStopAngle(26) - (7 * 360 - 36 * sector)) < 1e-9);
+  assert.ok(Math.abs(getRouletteWheelStopAngle(32) - (7 * 360 + 36 * sector)) < 1e-9);
+  assert.ok(Math.abs(getRouletteWheelStopAngle(26) - (7 * 360 + sector)) < 1e-9);
+  for (let number = 0; number <= 36; number += 1) {
+    assert.ok(getRouletteWheelStopAngle(number, 6) >= 6 * 360);
+  }
 });
 
 test('wheel target calculation rejects invalid outcomes and turn counts', () => {
