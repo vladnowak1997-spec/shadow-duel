@@ -21,7 +21,7 @@ import { shouldShowZeroBalanceChoices, ZERO_BALANCE_CHOICES } from './zero-balan
     '.zero-choice-done{width:100%;padding:13px 14px;border:0;border-radius:12px;color:#fff;background:linear-gradient(135deg,#7557d8,#9a7bff);font:800 15px ISOCPEUR,sans-serif;cursor:pointer}',
     '@media(max-width:480px){.zero-choice-dialog{padding:24px 18px}.zero-choice-list{grid-template-columns:1fr}.zero-choice-option{min-height:54px}}',
     '@media(prefers-reduced-motion:reduce){.zero-choice-option{transition:none}}'
-  ].join('\\n');
+  ].join('\n');
   document.head.append(style);
 
   const overlay = document.createElement('div');
@@ -81,13 +81,16 @@ import { shouldShowZeroBalanceChoices, ZERO_BALANCE_CHOICES } from './zero-balan
     done.focus();
   }
 
-  for (const choice of ZERO_BALANCE_CHOICES) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'zero-choice-option';
-    button.textContent = choice;
-    button.addEventListener('click', () => showResponse(choice));
-    list.append(button);
+  function renderChoices() {
+    list.replaceChildren();
+    for (const choice of ZERO_BALANCE_CHOICES) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'zero-choice-option';
+      button.textContent = choice;
+      button.addEventListener('click', () => showResponse(choice));
+      list.append(button);
+    }
   }
 
   close.addEventListener('click', closeModal);
@@ -106,6 +109,8 @@ import { shouldShowZeroBalanceChoices, ZERO_BALANCE_CHOICES } from './zero-balan
     if (shouldShowZeroBalanceChoices(state)) {
       if (alreadyShown) return;
       alreadyShown = true;
+      subtitle.textContent = 'Баланс закончился или не покрывает выбранную ставку. Выберите свой вариант:';
+      renderChoices();
       overlay.hidden = false;
       overlay.setAttribute('aria-hidden', 'false');
       const firstButton = list.querySelector('button');
