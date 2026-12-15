@@ -1022,6 +1022,20 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
   .machine-tab, .machine-tab-icon, .top-up-button, .spin-button { transition: none !important; }
 }
 
+  .custom-bet-row { display:grid; gap:7px; margin-top:13px; }
+  .custom-bet-label { color:#e0bd8d; font:800 9px var(--mono); letter-spacing:.14em; }
+  .custom-bet-fields { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px; }
+  .custom-bet-input { min-width:0; width:100%; min-height:40px; padding:9px 11px; border:1px solid rgba(227,174,97,.42); border-radius:7px; outline:none; color:#fff0d1; background:linear-gradient(180deg,#19070b,#310b11); font:700 13px var(--mono); box-shadow:inset 0 1px 8px rgba(0,0,0,.35); }
+  .custom-bet-input::placeholder { color:#987b62; font-weight:400; }
+  .custom-bet-input:focus { border-color:#ffdc8e; box-shadow:0 0 0 2px rgba(255,205,115,.15),0 0 13px rgba(255,190,79,.13),inset 0 1px 8px rgba(0,0,0,.35); }
+  .custom-bet-input[aria-invalid="true"] { border-color:#f17b75; box-shadow:0 0 0 2px rgba(241,123,117,.13); }
+  .custom-bet-input:disabled { opacity:.48; cursor:not-allowed; }
+  .custom-bet-apply { min-height:40px; padding:8px 12px; border:1px solid #ffdc8e; border-radius:7px; color:#54100f; background:linear-gradient(180deg,#ffe6a9,#d99a42); font:900 9px var(--mono); letter-spacing:.06em; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.72); transition:filter .18s ease,transform .18s ease; }
+  .custom-bet-apply:hover:not(:disabled) { filter:brightness(1.1); transform:translateY(-1px); }
+  .custom-bet-apply:disabled { opacity:.45; cursor:not-allowed; }
+  .custom-bet-hint { color:#c3a37a; font:8px/1.4 var(--mono); }
+  .win-line-overlay { position:absolute; inset:0; z-index:6; width:100%; height:100%; overflow:visible; pointer-events:none; }
+  @media(max-width:700px) { .custom-bet-fields { grid-template-columns:minmax(0,1fr) auto; } .custom-bet-input,.custom-bet-apply { min-height:42px; } }
   </style>
 </head>
 <body>
@@ -1091,11 +1105,19 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
           <div class="controls-panel">
             <div class="bet-block">
               <div class="control-label-row"><span class="control-label">ВАША СТАВКА</span><span class="bet-value" id="bet-value">20 <small>CR</small></span></div>
-              <div class="bet-options" role="group" aria-label="Выбор ставки">
+              <div class="bet-options" role="group" aria-label="Быстрый выбор ставки">
                 <button class="bet-option" type="button" data-bet="10">10</button>
                 <button class="bet-option active" type="button" data-bet="20">20</button>
                 <button class="bet-option" type="button" data-bet="50">50</button>
                 <button class="bet-option" type="button" data-bet="100">100</button>
+              </div>
+              <div class="custom-bet-row">
+                <label class="custom-bet-label" for="bet-input">СВОЙ РАЗМЕР СТАВКИ</label>
+                <div class="custom-bet-fields">
+                  <input class="custom-bet-input" id="bet-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Например, 125,50" aria-describedby="bet-input-hint">
+                  <button class="custom-bet-apply" id="apply-bet-button" type="button">ПРИМЕНИТЬ</button>
+                </div>
+                <small class="custom-bet-hint" id="bet-input-hint">От 0,01 CR до текущего баланса · до 2 знаков после запятой</small>
               </div>
             </div>
             <div class="spin-actions">
@@ -2029,6 +2051,7 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
   </script>
   <script src="./roulette-wheel-core.js"></script>
   <script src="./balance-actions-core.js"></script>
+  <script src="./bet-controls-core.js"></script>
   <script>
 (() => {
   'use strict';
@@ -2059,6 +2082,9 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
     zeroBalance: document.getElementById('zero-balance-button'),
     spin: document.getElementById('spin-button'),
     betValue: document.getElementById('bet-value'),
+    betInput: document.getElementById('bet-input'),
+    applyBet: document.getElementById('apply-bet-button'),
+    betInputHint: document.getElementById('bet-input-hint'),
     betOptions: [...document.querySelectorAll('.bet-option')],
     spinCountOptions: [...document.querySelectorAll('.spin-count-option')],
     result: document.getElementById('result-message'),
@@ -2155,7 +2181,7 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
       if (!saved || !Number.isFinite(saved.balance) || saved.balance < 0) return freshState();
       const stats = saved.stats || {};
       const machineId = machineById.has(saved.machineId) ? saved.machineId : 'classic';
-      const selectedBet = BET_OPTIONS.includes(saved.selectedBet) ? saved.selectedBet : 20;
+      const selectedBet = window.LuckyClubBetControls.isValidStoredStake(saved.selectedBet) ? SlotGame.roundCredits(saved.selectedBet) : 20;
       return {
         balance: SlotGame.roundCredits(saved.balance),
         machineId,
@@ -2854,7 +2880,7 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
     return result;
   }
 
-  function renderStage(grid, highlighted = new Set(), spinning = false) {
+  function renderStage(grid, highlighted = new Set(), spinning = false, winningPaths = []) {
     currentGrid = grid.map((row) => [...row]);
     const machine = machineById.get(selectedMachine);
     elements.stage.style.setProperty('--cols', machine.columns);
@@ -2891,6 +2917,12 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
 
   function updateBetControls() {
     elements.betValue.innerHTML = `${formatCredits(selectedBet)} <small>CR</small>`;
+    if (document.activeElement !== elements.betInput) {
+      elements.betInput.value = window.LuckyClubBetControls.formatStakeInput(selectedBet);
+    }
+    elements.betInput.disabled = isSpinning || (selectedMachine === 'blackjack' && Boolean(state.activeBlackjack));
+    elements.applyBet.disabled = elements.betInput.disabled;
+    elements.betInputHint.textContent = `Доступно: ${formatCredits(state.balance)} CR · от 0,01 CR`;
     for (const button of elements.betOptions) {
       const active = Number(button.dataset.bet) === selectedBet;
       button.classList.toggle('active', active);
@@ -2961,7 +2993,11 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
       summary
     });
     state.history = state.history.slice(0, 20);
-    renderStage(savedGrid, winningCells(selectedMachine, outcome, savedGrid));
+    const highlighted = winningCells(selectedMachine, outcome, savedGrid);
+    const winningPaths = window.LuckyClubCasinoMotionCore
+      ? window.LuckyClubCasinoMotionCore.getWinningPaths(selectedMachine, outcome, savedGrid)
+      : [];
+    renderStage(savedGrid, highlighted, false, winningPaths);
     setResult(summary, outcome.net > 0 ? 'win' : (outcome.payout === 0 ? 'loss' : ''));
     saveState();
     render();
@@ -3110,6 +3146,33 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
     renderBalance();
     showToast(`Баланс пополнен на ${formatCredits(SlotGame.TOP_UP_AMOUNT)} кредитов.`);
   });
+
+  function applyCustomBet() {
+    if (isSpinning || (selectedMachine === 'blackjack' && state.activeBlackjack)) return;
+    try {
+      selectedBet = window.LuckyClubBetControls.parseStakeInput(elements.betInput.value, state.balance);
+      saveState();
+      updateBetControls();
+      elements.betInput.removeAttribute('aria-invalid');
+      window.dispatchEvent(new CustomEvent('lucky-club-state-loaded', {
+        detail: { ...state, machineId: selectedMachine, selectedBet, selectedSpinCount }
+      }));
+      showToast(`Ставка установлена: ${formatCredits(selectedBet)} CR.`);
+    } catch (error) {
+      elements.betInput.setAttribute('aria-invalid', 'true');
+      showToast(error.message);
+      elements.betInput.focus();
+    }
+  }
+
+  elements.betInput.addEventListener('input', () => elements.betInput.removeAttribute('aria-invalid'));
+  elements.betInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      applyCustomBet();
+    }
+  });
+  elements.applyBet.addEventListener('click', applyCustomBet);
 
   elements.betOptions.forEach((button) => button.addEventListener('click', () => {
     if (isSpinning) return;
