@@ -43,3 +43,11 @@ test('sanitizes game state and rejects invalid or oversized state', () => {
   assert.equal(sanitizeGameState({ balance: 10000001 }), null);
   assert.equal(sanitizeGameState({ balance: 1000, history: ['x'.repeat(30000)] }), null);
 });
+
+test('preserves valid custom stakes with cents and replaces invalid stored stakes', () => {
+  assert.equal(sanitizeGameState({ balance: 250.75, selectedBet: 12.35 }).selectedBet, 12.35);
+  assert.equal(sanitizeGameState({ balance: 250.75, selectedBet: 0.01 }).selectedBet, 0.01);
+  assert.equal(sanitizeGameState({ balance: 250.75, selectedBet: 0 }).selectedBet, 20);
+  assert.equal(sanitizeGameState({ balance: 250.75, selectedBet: 12.345 }).selectedBet, 20);
+  assert.equal(sanitizeGameState({ balance: 250.75, selectedBet: 10000001 }).selectedBet, 20);
+});
