@@ -9,7 +9,7 @@
 
   function parseStakeInput(value, balance) {
     const raw = String(value ?? '').trim().replace(',', '.');
-    if (!/^\\d+(?:\\.\\d{1,2})?$/.test(raw)) {
+    if (!/^\d+(?:\.\d{1,2})?$/.test(raw)) {
       throw new TypeError('Введите ставку числом: от 0,01 до 10 000 000 кредитов.');
     }
     const amount = Number(raw);
@@ -26,7 +26,7 @@
   function formatStakeInput(value) {
     const amount = Number(value);
     if (!Number.isFinite(amount) || amount <= 0) return '20';
-    return amount.toFixed(2).replace(/\\.?0+$/, '');
+    return amount.toFixed(2).replace(/\.?0+$/, '');
   }
 
   root.LuckyClubBetControls = Object.freeze({
