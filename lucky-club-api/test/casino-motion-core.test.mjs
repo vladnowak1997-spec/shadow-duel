@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getWinTier, getWinCoinCount, getCellRevealDelay } from '../../lucky-club/casino-motion-core.mjs';
+import { getWinTier, getWinCoinCount, getCellRevealDelay, getWinningPaths } from '../../lucky-club/casino-motion-core.mjs';
 
 test('classifies positive virtual wins by payout multiplier', () => {
   assert.equal(getWinTier(15, 10, 5), 'small');
@@ -36,9 +36,6 @@ test('rejects invalid reveal positions and column counts', () => {
   assert.throws(() => getCellRevealDelay(0, 0), RangeError);
 });
 
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { getWinningPaths } from '../../lucky-club/casino-motion-core.mjs';
 
 test('returns the exact winning cells for each neon payline', () => {
   const grid = Array.from({ length: 3 }, () => Array(5).fill('coin'));
