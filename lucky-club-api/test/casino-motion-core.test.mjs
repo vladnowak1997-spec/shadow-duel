@@ -35,3 +35,46 @@ test('rejects invalid reveal positions and column counts', () => {
   assert.throws(() => getCellRevealDelay(-1, 3), RangeError);
   assert.throws(() => getCellRevealDelay(0, 0), RangeError);
 });
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getWinningPaths } from '../../lucky-club/casino-motion-core.mjs';
+
+test('returns the exact winning cells for each neon payline', () => {
+  const grid = Array.from({ length: 3 }, () => Array(5).fill('coin'));
+  const paths = getWinningPaths('neon', {
+    wins: [
+      { cells: [[0, 0], [1, 1], [2, 2], [1, 3], [0, 4]] },
+      { cells: [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4]] }
+    ]
+  }, grid);
+  assert.deepEqual(paths, [
+    [[0, 0], [1, 1], [2, 2], [1, 3], [0, 4]],
+    [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4]]
+  ]);
+});
+
+test('builds line paths for sevens and wheel line wins', () => {
+  const sevensGrid = Array.from({ length: 3 }, () => Array(3).fill('seven'));
+  assert.deepEqual(getWinningPaths('sevens', { linePayout: 10 }, sevensGrid), [
+    [[1, 0], [1, 1], [1, 2]]
+  ]);
+
+  const wheelGrid = Array.from({ length: 3 }, () => Array(3).fill('coin'));
+  assert.deepEqual(getWinningPaths('wheel', { lineWins: [{ row: 0 }, { row: 2 }] }, wheelGrid), [
+    [[0, 0], [0, 1], [0, 2]],
+    [[2, 0], [2, 1], [2, 2]]
+  ]);
+});
+
+test('ignores malformed, duplicate-only and out-of-grid winning paths', () => {
+  const grid = Array.from({ length: 2 }, () => Array(3).fill('coin'));
+  assert.deepEqual(getWinningPaths('neon', {
+    wins: [
+      { cells: [[0, 0], [1, 1]] },
+      { cells: [[0, 0], [0, 0]] },
+      { cells: [[0, 0], [5, 5]] },
+      { cells: 'invalid' }
+    ]
+  }, grid), [[[0, 0], [1, 1]]]);
+});
