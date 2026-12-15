@@ -2052,6 +2052,7 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
   <script src="./roulette-wheel-core.js"></script>
   <script src="./balance-actions-core.js"></script>
   <script src="./bet-controls-core.js"></script>
+  <script src="./game-results-core.js"></script>
   <script>
 (() => {
   'use strict';
@@ -3031,9 +3032,7 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
     });
     state.history = state.history.slice(0, 20);
     const highlighted = winningCells(selectedMachine, outcome, savedGrid);
-    const winningPaths = window.LuckyClubCasinoMotionCore
-      ? window.LuckyClubCasinoMotionCore.getWinningPaths(selectedMachine, outcome, savedGrid)
-      : [];
+    const winningPaths = window.LuckyClubGameResultsCore.getWinningPaths(selectedMachine, outcome, savedGrid);
     renderStage(savedGrid, highlighted, false, winningPaths);
     setResult(summary, outcome.net > 0 ? 'win' : (outcome.payout === 0 ? 'loss' : ''));
     saveState();
