@@ -66,7 +66,13 @@ export function sanitizeGameState(value) {
   const state = {
     balance: Math.round(balance * 100) / 100,
     machineId: typeof value.machineId === 'string' ? value.machineId.slice(0, 24) : 'classic',
-    selectedBet: [10, 20, 50, 100].includes(Number(value.selectedBet)) ? Number(value.selectedBet) : 20,
+    selectedBet: (() => {
+      const bet = Number(value.selectedBet);
+      return Number.isFinite(bet) && bet >= 0.01 && bet <= 10000000
+        && Math.abs(bet * 100 - Math.round(bet * 100)) < 1e-7
+        ? Math.round(bet * 100) / 100
+        : 20;
+    })(),
     selectedSpinCount: [1, 2, 5, 10].includes(Number(value.selectedSpinCount)) ? Number(value.selectedSpinCount) : 1,
     stats: {
       spins: finiteNonNegative(stats.spins),
