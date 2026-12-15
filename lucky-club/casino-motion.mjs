@@ -56,7 +56,7 @@ function initializeCasinoMotion() {
     '.win-line-overlay{position:absolute;inset:0;z-index:6;width:100%;height:100%;overflow:visible;pointer-events:none}',
     '.win-line-glow,.win-line-path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--line-length);stroke-dashoffset:var(--line-length);animation:casinoWinLineDraw .78s cubic-bezier(.16,.8,.25,1) var(--win-line-delay,0ms) forwards}',
     '.win-line-glow{stroke:rgba(255,211,112,.94);stroke-width:14;filter:blur(5px);opacity:.85}',
-    '.win-line-path{stroke:#ff263f;stroke-width:4.5;filter:drop-shadow(0 0 3px rgba(255,24,56,.95)) drop-shadow(0 0 8px rgba(255,193,72,.48);animation:casinoWinLineDraw .78s cubic-bezier(.16,.8,.25,1) var(--win-line-delay,0ms) forwards,casinoWinLinePulse 1s ease-in-out calc(var(--win-line-delay,0ms) + .78s) 3}',
+    '.win-line-path{stroke:#ff263f;stroke-width:4.5;filter:drop-shadow(0 0 3px rgba(255,24,56,.95)) drop-shadow(0 0 8px rgba(255,193,72,.48));animation:casinoWinLineDraw .78s cubic-bezier(.16,.8,.25,1) var(--win-line-delay,0ms) forwards,casinoWinLinePulse 1s ease-in-out calc(var(--win-line-delay,0ms) + .78s) 3}',
     '.slot-board.has-winning-combo .slot-cell.is-winning.motion-reveal{animation:casinoWinReveal .72s cubic-bezier(.16,.75,.25,1) both,casinoCombinationFlash .88s ease-in-out calc(var(--motion-reveal-delay,0ms) + 650ms) 3}',
     '.motion-combo-particle{position:fixed;z-index:13002;width:10px;height:10px;border-radius:2px;background:var(--spark-color,#ffe19a);box-shadow:0 0 11px 3px var(--spark-glow,rgba(255,207,104,.55));clip-path:polygon(50% 0,63% 34%,100% 50%,63% 66%,50% 100%,37% 66%,0 50%,37% 34%);pointer-events:none;will-change:transform,opacity}',
 
