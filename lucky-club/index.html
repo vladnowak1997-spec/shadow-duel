@@ -2926,6 +2926,7 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
           line.setAttribute('points', pointString);
           line.setAttribute('stroke-dasharray', String(pathLength));
           line.setAttribute('stroke-dashoffset', String(pathLength));
+          line.style.setProperty('--line-length', String(pathLength));
           line.style.setProperty('--win-line-delay', (pathIndex * 130) + 'ms');
           svg.append(line);
         }
