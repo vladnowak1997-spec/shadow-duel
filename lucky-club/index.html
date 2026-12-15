@@ -2896,6 +2896,42 @@ h1 span { color: #ffc96f; text-shadow: 0 0 18px rgba(255,184,69,.2); }
       cell.title = nameFor(selectedMachine, id);
       elements.stage.append(cell);
     }));
+
+    if (!spinning && Array.isArray(winningPaths) && winningPaths.length) {
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      const boardRect = elements.stage.getBoundingClientRect();
+      const svg = document.createElementNS(svgNamespace, 'svg');
+      svg.setAttribute('class', 'win-line-overlay');
+      svg.setAttribute('viewBox', `0 0 ${Math.max(1, boardRect.width)} ${Math.max(1, boardRect.height)}`);
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+
+      winningPaths.forEach((path, pathIndex) => {
+        const points = path.map(([row, column]) => {
+          const cell = elements.stage.querySelector(`.slot-cell[data-row="${row}"][data-col="${column}"]`);
+          if (!cell) return null;
+          const rect = cell.getBoundingClientRect();
+          return [rect.left - boardRect.left + rect.width / 2, rect.top - boardRect.top + rect.height / 2];
+        }).filter(Boolean);
+        if (points.length < 2) return;
+
+        const pointString = points.map(([x, y]) => `${x},${y}`).join(' ');
+        let pathLength = 0;
+        for (let index = 1; index < points.length; index += 1) {
+          pathLength += Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]);
+        }
+        for (const className of ['win-line-glow', 'win-line-path']) {
+          const line = document.createElementNS(svgNamespace, 'polyline');
+          line.setAttribute('class', className);
+          line.setAttribute('points', pointString);
+          line.setAttribute('stroke-dasharray', String(pathLength));
+          line.setAttribute('stroke-dashoffset', String(pathLength));
+          line.style.setProperty('--win-line-delay', (pathIndex * 130) + 'ms');
+          svg.append(line);
+        }
+      });
+      if (svg.childElementCount) elements.stage.append(svg);
+    }
     elements.reelFrame.setAttribute('aria-busy', String(spinning));
   }
 
