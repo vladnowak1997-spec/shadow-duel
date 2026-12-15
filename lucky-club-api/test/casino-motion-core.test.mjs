@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getWinTier, getWinCoinCount, getCellRevealDelay, getWinningPaths } from '../../lucky-club/casino-motion-core.mjs';
+import { getWinTier, getWinCoinCount, getCellRevealDelay } from '../../lucky-club/casino-motion-core.mjs';
+import '../../lucky-club/game-results-core.js';
+const { getWinningPaths } = globalThis.LuckyClubGameResultsCore;
 
 test('classifies positive virtual wins by payout multiplier', () => {
   assert.equal(getWinTier(15, 10, 5), 'small');
