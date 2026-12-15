@@ -1,4 +1,6 @@
-import { getWinTier, getWinCoinCount, getCellRevealDelay } from './casino-motion-core.mjs';
+import { getWinTier, getWinCoinCount, getCellRevealDelay, getWinningPaths } from './casino-motion-core.mjs';
+
+if (typeof window !== 'undefined') window.LuckyClubCasinoMotionCore = Object.freeze({ getWinningPaths });
 
 function initializeCasinoMotion() {
   if (document.documentElement.dataset.luckyMotionReady === '1') return;
@@ -9,6 +11,7 @@ function initializeCasinoMotion() {
   const reelFrame = document.querySelector('#reel-frame');
   const stage = document.querySelector('#machine-stage');
   const balance = document.querySelector('#balance');
+  let comboTimer = null;
 
   const style = document.createElement('style');
   style.textContent = [
@@ -50,6 +53,13 @@ function initializeCasinoMotion() {
     '.motion-win-banner strong{color:#ffe3a6;font-size:clamp(17px,2.5vw,23px);font-weight:900;letter-spacing:.12em;text-shadow:0 0 17px rgba(255,213,132,.3)}',
     '.motion-win-banner span{color:#fff7e5;font:800 13px var(--mono);letter-spacing:.12em}',
     '.motion-win-banner small{color:#c9b996;font:8px var(--mono);letter-spacing:.16em}',
+    '.win-line-overlay{position:absolute;inset:0;z-index:6;width:100%;height:100%;overflow:visible;pointer-events:none}',
+    '.win-line-glow,.win-line-path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--line-length);stroke-dashoffset:var(--line-length);animation:casinoWinLineDraw .78s cubic-bezier(.16,.8,.25,1) var(--win-line-delay,0ms) forwards}',
+    '.win-line-glow{stroke:rgba(255,211,112,.94);stroke-width:14;filter:blur(5px);opacity:.85}',
+    '.win-line-path{stroke:#ff263f;stroke-width:4.5;filter:drop-shadow(0 0 3px rgba(255,24,56,.95)) drop-shadow(0 0 8px rgba(255,193,72,.48);animation:casinoWinLineDraw .78s cubic-bezier(.16,.8,.25,1) var(--win-line-delay,0ms) forwards,casinoWinLinePulse 1s ease-in-out calc(var(--win-line-delay,0ms) + .78s) 3}',
+    '.slot-board.has-winning-combo .slot-cell.is-winning.motion-reveal{animation:casinoWinReveal .72s cubic-bezier(.16,.75,.25,1) both,casinoCombinationFlash .88s ease-in-out calc(var(--motion-reveal-delay,0ms) + 650ms) 3}',
+    '.motion-combo-particle{position:fixed;z-index:13002;width:10px;height:10px;border-radius:2px;background:var(--spark-color,#ffe19a);box-shadow:0 0 11px 3px var(--spark-glow,rgba(255,207,104,.55));clip-path:polygon(50% 0,63% 34%,100% 50%,63% 66%,50% 100%,37% 66%,0 50%,37% 34%);pointer-events:none;will-change:transform,opacity}',
+
     '@keyframes casinoIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}',
     '@keyframes casinoReelShine{0%{left:-65%;opacity:0}20%{opacity:1}100%{left:135%;opacity:0}}',
     '@keyframes casinoStopReveal{0%{opacity:.55;transform:translateY(-8px) scale(.96);filter:blur(1px)}70%{transform:translateY(2px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}',
@@ -62,6 +72,10 @@ function initializeCasinoMotion() {
     '@keyframes casinoRouletteResult{0%{transform:scale(.55);opacity:.35}75%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}',
     '@keyframes casinoAmbientParticle{0%,100%{opacity:0;transform:translate3d(0,12px,0) scale(.6)}35%{opacity:.45}65%{opacity:.18;transform:translate3d(10px,-25px,0) scale(1)}}',
     '@keyframes casinoBannerEnter{0%{opacity:0;transform:translate(-50%,-12px) scale(.92)}70%{opacity:1;transform:translate(-50%,3px) scale(1.02)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}',
+    '@keyframes casinoWinLineDraw{to{stroke-dashoffset:0}}',
+    '@keyframes casinoWinLinePulse{0%,100%{opacity:.86;stroke-width:4.5}50%{opacity:1;stroke-width:7}}',
+    '@keyframes casinoCombinationFlash{0%,100%{filter:brightness(1);transform:scale(1)}45%{filter:brightness(1.85) saturate(1.35);transform:scale(1.1);box-shadow:inset 0 0 0 2px rgba(255,242,175,.85),0 0 26px rgba(255,192,70,.88),0 0 42px rgba(255,37,60,.38)}}',
+
     '@media(max-width:700px){.motion-win-banner{top:78px;width:90%;padding:12px 14px}.motion-win-banner strong{font-size:16px}}',
     '@media(prefers-reduced-motion:reduce){.machine-tab.active .machine-tab-icon,.motion-ambient-layer span,.roulette-wheel-wrap.is-spinning::after{animation:none!important}.machine-tab,.machine-tab-icon,.machine-card{transition:none!important}.motion-flying-coin,.motion-win-spark{display:none!important}.motion-win-banner{animation:none!important;opacity:1!important}}'
   ].join('\n');
@@ -174,6 +188,60 @@ function initializeCasinoMotion() {
     }
   }
 
+  function animateCombinationBurst(cells, record) {
+    if (!stage || !cells.length) return;
+    stage.classList.add('has-winning-combo');
+    if (comboTimer) window.clearTimeout(comboTimer);
+    comboTimer = window.setTimeout(() => stage.classList.remove('has-winning-combo'), 2900);
+
+    if (reducedMotion) return;
+    const tier = record ? getWinTier(record.payout, record.bet, record.net) : 'none';
+    const particleCount = tier === 'mega' ? 34 : (tier === 'big' ? 30 : Math.min(28, 16 + cells.length * 2));
+    const palette = [
+      ['#ffe6a1', 'rgba(255,211,112,.72)'],
+      ['#ff4855', 'rgba(255,48,67,.68)'],
+      ['#ffffff', 'rgba(255,255,255,.7)'],
+      ['#4fe4f0', 'rgba(64,223,240,.65)'],
+      ['#f7a43d', 'rgba(255,163,57,.7)']
+    ];
+
+    for (let index = 0; index < particleCount; index += 1) {
+      const cell = cells[index % cells.length];
+      const rect = cell.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+      const angle = (index * 137.508) * Math.PI / 180;
+      const distance = 42 + (index % 5) * 17 + Math.min(18, cells.length);
+      const color = palette[index % palette.length];
+      const particle = document.createElement('span');
+      particle.className = 'motion-combo-particle';
+      particle.style.left = originX + 'px';
+      particle.style.top = originY + 'px';
+      particle.style.setProperty('--spark-color', color[0]);
+      particle.style.setProperty('--spark-glow', color[1]);
+      particle.style.width = (7 + (index % 3) * 2) + 'px';
+      particle.style.height = particle.style.width;
+      document.body.append(particle);
+
+      try {
+        const animation = particle.animate([
+          { transform: 'translate(-50%,-50%) scale(.35) rotate(0deg)', opacity: 0 },
+          { transform: 'translate(' + (Math.cos(angle) * distance * .48) + 'px,' + (Math.sin(angle) * distance * .48) + 'px) scale(1.25) rotate(100deg)', opacity: 1, offset: .3 },
+          { transform: 'translate(' + (Math.cos(angle) * distance) + 'px,' + (Math.sin(angle) * distance) + 'px) scale(.1) rotate(240deg)', opacity: 0 }
+        ], {
+          duration: 620 + (index % 5) * 65,
+          delay: (index % 7) * 24,
+          easing: 'cubic-bezier(.16,.72,.22,1)',
+          fill: 'forwards'
+        });
+        animation.onfinish = () => particle.remove();
+        animation.oncancel = () => particle.remove();
+      } catch (error) {
+        particle.remove();
+      }
+    }
+  }
+
   function showWinBanner(record, tier) {
     if (!machineCard) return;
     machineCard.querySelectorAll('.motion-win-banner').forEach((item) => item.remove());
@@ -265,6 +333,10 @@ function initializeCasinoMotion() {
     window.requestAnimationFrame(() => {
       if (detail.machineId !== 'blackjack' && detail.machineId !== 'roulette') revealStoppedSlots();
       const record = Array.isArray(detail.history) ? detail.history[0] : null;
+      const winningCells = detail.machineId !== 'blackjack' && detail.machineId !== 'roulette' && stage
+        ? Array.from(stage.querySelectorAll('.slot-cell.is-winning'))
+        : [];
+      if (winningCells.length) animateCombinationBurst(winningCells, record);
       if (record && record.machineId === detail.machineId && Number(record.net) > 0) {
         playWinEffects(record, detail.machineId);
       }
