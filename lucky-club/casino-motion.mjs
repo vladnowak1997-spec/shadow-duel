@@ -1,6 +1,4 @@
-import { getWinTier, getWinCoinCount, getCellRevealDelay, getWinningPaths } from './casino-motion-core.mjs';
-
-if (typeof window !== 'undefined') window.LuckyClubCasinoMotionCore = Object.freeze({ getWinningPaths });
+import { getWinTier, getWinCoinCount, getCellRevealDelay } from './casino-motion-core.mjs';
 
 function initializeCasinoMotion() {
   if (document.documentElement.dataset.luckyMotionReady === '1') return;
